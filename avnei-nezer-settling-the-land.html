@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌾 שדה בארץ הקודש: האבני נזר ומצוות יישוב הארץ</title>
+<meta name="description" content="תשובה יסודית של האדמו״ר מסוכטשוב: האם יש היום מצווה לגור בארץ ישראל, למה לא עלו כל גדולי הדורות, מה פירוש שלוש השבועות, ומה יוצא מכל זה לדורנו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 28.11.2026 🍯</div>
+  <h1 class="hero-title">🌾 שדה בארץ הקודש: האבני נזר ומצוות יישוב הארץ</h1>
+  <p class="hero-subtitle">תשובה יסודית של האדמו״ר מסוכטשוב: האם יש היום מצווה לגור בארץ ישראל, למה לא עלו כל גדולי הדורות, מה פירוש שלוש השבועות, ומה יוצא מכל זה לדורנו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/T5DvGJ454pc" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">✉️ השאלה שהגיעה לסוכטשוב</a><ul class="toc-stories"><li><a href="#story-1">מי היה האבני נזר</a></li><li><a href="#story-2">&quot;התרבו קוני האדמה&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">📜 מצווה גם בימינו</a><ul class="toc-stories"><li><a href="#story-3">&quot;הכל מעלין לארץ ישראל&quot;</a></li><li><a href="#story-4">הרמב״ן: לרשת את הארץ</a></li><li><a href="#story-5">הדמעות בפלטיה</a></li><li><a href="#story-6">למה בכו? המחלוקת עם ה&quot;מגילת אסתר&quot;</a></li><li><a href="#story-7">קשיים טכניים אינם מבטלים מצווה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🤔 אז למה הגדולים לא עלו?</a><ul class="toc-stories"><li><a href="#story-8">סכנות ופרנסה</a></li><li><a href="#story-9">חידוש עצום: מי משפיע עליך?</a></li><li><a href="#story-10">האבני נזר לא מרוצה מהתירוץ</a></li><li><a href="#story-11">כמה גדולה המצווה לקנות שדה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🧱 שלוש השבועות: מצווה ולא חובה</a><ul class="toc-stories"><li><a href="#story-12">סודות האגדה</a></li><li><a href="#story-13">למה אין היום חובה</a></li><li><a href="#story-14">כמו ציצית</a></li><li><a href="#story-15">כשהממשלה נותנת רשות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🌱 הארץ שמתחזקת במצוות</a><ul class="toc-stories"><li><a href="#story-16">לארץ יש נשמה</a></li><li><a href="#story-17">נחלה למי שבחוץ לארץ</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🕊️ ומה יוצא מזה היום?</a><ul class="toc-stories"><li><a href="#story-18">השיטה בקיצור</a></li><li><a href="#story-19">לא נשאר אף תירוץ</a></li><li><a href="#story-20">ופדויי ה&#x27; ישובון</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">✉️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">השאלה שהגיעה לסוכטשוב</h2></div></div>
+<p class="chapter-intro">הכול מתחיל בשאלה מעשית מאוד: יהודים התחילו לקנות אדמות בארץ ישראל. האם זה דבר טוב?</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מי היה האבני נזר</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי אברהם בורנשטיין, האדמו״ר הראשון מסוכטשוב, נקרא על שם ספר השו״ת שלו: "אבני נזר". הוא היה דמות נדירה: גם אדמו״ר חסידי שהנהיג קהל גדול, וגם רב ופוסק הלכות מובהק, שאליו פנו בשאלות הקשות ביותר מכל רחבי פולין.</p>
+<p>בין התשובות שלו יש אחת שתופסת מקום מיוחד: בחלק יורה דעה, סימן תנ״ד. זו תשובה ארוכה מאוד, ובה הוא מברר מן היסוד את כל סוגיית מצוות יישוב ארץ ישראל. אי אפשר ללמוד כאן את כולה, אבל אפשר לעבור על החלקים החשובים שלה ולראות איך פוסק גדול חושב על השאלה הזו – צעד אחר צעד.</p>
+<div class="honey-box">🍯 כשרוצים להבין דעה של גדול, לא מסתפקים במסקנה. הולכים איתו בדרך, ורואים מה הכריע אותו.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: &quot;התרבו קוני האדמה&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;התרבו קוני האדמה&quot;</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השאלה עצמה פותחת בתיאור של המציאות באותם ימים: בזמן האחרון התרבו יהודים שקונים אדמה בארץ ישראל, אדמה שבתוך כמה שנים אפשר יהיה להתפרנס ממנה. השואל רוצה לדעת: האם כשר הדבר לעשות כן? האם יש בזה מצווה, או שזה סתם עסק? והאם מי שיכול – צריך לקנות קרקע בארץ?</p>
+<p>זו שאלה שנראית צנועה, כמעט כלכלית. אבל כדי לענות עליה, האבני נזר מבין שצריך לברר שאלה גדולה הרבה יותר: האם בזמן הזה, בגלות, יש בכלל מצווה לשבת בארץ ישראל? כי אם יש מצווה – קניית שדה בארץ היא חלק ממנה. ואם אין – זו רק השקעה.</p>
+<p class="bold-para">שאלה על חלקת אדמה הופכת לשאלה על הקשר של עם ישראל לארצו.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: &quot;הכל מעלין לארץ ישראל&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מצווה גם בימינו</h2></div></div>
+<p class="chapter-intro">הצעד הראשון: להוכיח שמצוות ישיבת ארץ ישראל נוהגת גם אחרי החורבן, גם בזמן הגלות.</p>
+<article class="story-card" id="story-3" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;הכל מעלין לארץ ישראל&quot;</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הראיה הראשונה של האבני נזר באה מהלכה מפורשת במשנה בסוף מסכת כתובות:</p>
+<blockquote>"הכל מעלין לארץ ישראל, ואין הכל מוציאין" (כתובות קי, ב)</blockquote>
+<p>כלומר, בן זוג שרוצה לעלות לארץ ישראל יכול לחייב את בן זוגו לעלות איתו. ההלכה הזו נפסקה בשולחן ערוך, בהלכות אישות, בלי לחלק בין זמן הבית לזמן הגלות.</p>
+<p>אומר האבני נזר: ברור שזו מצווה. לא ייתכן שההלכה תיתן לאחד מבני הזוג כוח לכפות על השני לעקור את כל חייו ולעבור לארץ אחרת, אם לא הייתה בזה מצווה. רק מצווה יכולה להצדיק כפייה כזו.</p>
+<div class="honey-box">🍯 הלכה קטנה בדיני משפחה מגלה עיקרון גדול: הרצון לגור בארץ ישראל הוא רצון של מצווה.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: הרמב״ן: לרשת את הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הרמב״ן: לרשת את הארץ</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הראיה הבאה היא מהרמב״ן. בהשגותיו על ספר המצוות של הרמב״ם הוא מונה מצוות עשה לרשת את הארץ ולשבת בה, ומאריך להוכיח שהמצווה נוהגת בכל הדורות, גם בזמן הזה.</p>
+<p>האבני נזר מקבל את דברי הרמב״ן כיסוד, ומביא לחיזוקם את אחת הראיות היפות ביותר בסוגיה כולה – סיפור מן הספרי, שבו רואים תנאים שחיו אחרי החורבן מתייחסים לארץ ישראל כאל מצווה חיה ובוערת.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: הדמעות בפלטיה ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הדמעות בפלטיה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הספרי (פרשת ראה) מספר על כמה מגדולי התנאים – רבי יהודה בן בתירא, רבי מתיא בן חרש, רבי נתן ועוד – שיצאו מן הארץ לחוץ לארץ. כשהגיעו לפלטיה, עיר רחוקה מעבר לים, נזכרו בארץ ישראל. הם זקפו את עיניהם, זלגו דמעותיהם, קרעו את בגדיהם, וקראו את הפסוק:</p>
+<blockquote>"וִירִשְׁתֶּם אֹתָהּ וִישַׁבְתֶּם בָּהּ. וּשְׁמַרְתֶּם לַעֲשׂוֹת אֵת כָּל הַחֻקִּים וְאֶת הַמִּשְׁפָּטִים" (דברים יא, לא–לב)</blockquote>
+<p>ואמרו: <strong>ישיבת ארץ ישראל שקולה כנגד כל המצוות שבתורה.</strong></p>
+<p>אלה תנאים שחיו אחרי חורבן הבית. אם הם בוכים על היציאה מן הארץ, ואומרים שהישיבה בה שקולה כנגד כל המצוות – ברור שהמצווה נוהגת גם בלי בית מקדש.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: למה בכו? המחלוקת עם ה&quot;מגילת אסתר&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה בכו? המחלוקת עם ה&quot;מגילת אסתר&quot;</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ה"מגילת אסתר", מפרשי ספר המצוות, ניסה ליישב את שיטת הרמב״ם, שלא מנה את מצוות ישיבת הארץ בין המצוות. לדעתו, לפי הרמב״ם זו מצווה שאינה נוהגת בזמן הגלות, אלא רק לימות המשיח. ואם כן, מה עושים עם הסיפור בספרי? הוא מסביר: הם בכו דווקא משום שלא יכלו לקיים את המצווה בזמנם.</p>
+<p>האבני נזר דוחה את ההסבר בתוקף. לדבריו, כנראה שה"מגילת אסתר" לא ראה את הספרי בפנים. כי בגרסה של המעשה בספרי כתוב שבסוף <strong>חזרו ובאו למקומם</strong> – חזרו לארץ ישראל. הם יצאו ללמוד תורה אצל רבם בחוץ לארץ, ובכל זאת ויתרו על הלימוד הזה וחזרו לארץ, משום שישיבת ארץ ישראל שקולה כנגד כל המצוות.</p>
+<p>אם הם עזבו לימוד תורה כדי לחזור – זו מצווה שאפשר לקיים, ושהם קיימו בפועל. <strong>ברור כשמש שמצוות יישוב ארץ ישראל נוהגת גם בזמננו.</strong></p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: קשיים טכניים אינם מבטלים מצווה ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">קשיים טכניים אינם מבטלים מצווה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האבני נזר ממשיך ומפרק את שאר הראיות שהביאו לכך שאין מצווה בזמן הזה.</p>
+<p>יש מי שכתבו שבזמן הזה אין הבעל יכול לכפות את אשתו לעלות, משום סכנת הדרכים. אומר האבני נזר: זה לא קשור לשאלה אם יש מצווה. זו בעיה מעשית – הדרך מסוכנת – אבל המצווה עצמה קיימת.</p>
+<p>כך גם דברי רבנו חיים כהן, המובאים בתוספות בסוף כתובות, שאמר שאין מצווה לדור בארץ ישראל בזמן הזה כי אי אפשר לקיים את המצוות התלויות בה כראוי. גם זו בעיה טכנית, ולא קביעה שאין מצווה כלל. ובנוסף, האבני נזר מעיר שדברים אלו כבר נדחו בידי הפוסקים.</p>
+<p>ולבסוף, ראיה מן הרמב״ם עצמו: הרמב״ם פוסק בהלכות עבדים שעבד יכול לכפות את רבו לעלות לארץ ישראל – ואין שם שום חילוק בין זמן הבית לזמן הזה. משמע שגם הרמב״ם סובר שהמצווה נוהגת היום.</p>
+<div class="honey-box">🍯 סכנה בדרך יכולה לפטור אדם, אבל היא לא מוחקת את המצווה. כשהסכנה עוברת – המצווה עומדת במקומה.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: סכנות ופרנסה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🤔</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">אז למה הגדולים לא עלו?</h2></div></div>
+<p class="chapter-intro">אם הכול כל כך ברור, נשאלת שאלה כואבת: איך ייתכן שרוב גדולי הדורות נשארו בחוץ לארץ?</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">סכנות ופרנסה</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>זו השאלה שכל מי שלומד את הסוגיה נתקל בה. אם ישיבת ארץ ישראל היא מצווה כל כך גדולה, ששקולה כנגד כל המצוות – למה גדולי ישראל לדורותיהם לא עלו?</p>
+<p>התשובה הוותיקה, שכבר נאמרה בדורות הקודמים בספר תרומת הדשן, היא שהיו שתי סיבות מעשיות: הסכנה – יושבי הארץ הישמעאלים עשו צרות רבות ליהודים – ודוחק הפרנסה, שלא היה ממה להתקיים.</p>
+<p>אבל האבני נזר אומר: בימינו (כלומר בימיו) הטעמים האלה כבר לא שייכים. אין שם מוסרים, המלכות משגיחה על הסדר, והצרות אינן כמו שהיו. וגם הפרנסה – הרי זו בדיוק השאלה ששאלו אותו: התחילו לקנות אדמות שאפשר להתפרנס מהן. הטעמים הישנים אינם מסבירים את המצב בדורו.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: חידוש עצום: מי משפיע עליך? ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">חידוש עצום: מי משפיע עליך?</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן האבני נזר מחדש חידוש עצום ונורא. למה, הוא שואל, יש מעלה כל כך גדולה לישיבת ארץ ישראל?</p>
+<p>כי עם ישראל הוא חלקו של ה', ולא נמסר ביד שר ממונה. וכך גם ארץ ישראל – לא נמסרה לשליח. עליה נאמר:</p>
+<blockquote>"עֵינֵי ה' אֱלֹקֶיךָ בָּהּ מֵרֵאשִׁית הַשָּׁנָה וְעַד אַחֲרִית שָׁנָה" (דברים יא, יב)</blockquote>
+<p>את כל העולם הקדוש ברוך הוא משקה ומפרנס על ידי שליחים, ואת ארץ ישראל – הוא בעצמו. ממילא, יהודי שגר בארץ ישראל זוכה לקבל את השפע שלו ישירות מן הקדוש ברוך הוא. לעומת זאת, הדר בחוץ לארץ נתון כביכול להשפעת השר של אותה ארץ.</p>
+<p>ומכאן החידוש: אדם שגר בארץ ישראל אבל אין לו פרנסה ממנה, וכל מחייתו באה מחוץ לארץ – הוא מקבל את השפע שלו כביכול דרך השר, ולא הרוויח את מלוא המעלה של הישיבה בארץ.</p>
+<p class="bold-para">הכתובת היא בארץ ישראל, אבל צינור השפע עדיין מגיע מבחוץ.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: האבני נזר לא מרוצה מהתירוץ ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">האבני נזר לא מרוצה מהתירוץ</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לכאורה יש כאן תירוץ לשאלה הקודמת: אולי גדולי הדורות לא עלו כי ידעו שגם אם יעלו, יתפרנסו מכספי החלוקה שנשלחו מחוץ לארץ, וממילא לא ייחשב להם כאילו הם יושבים בארץ באמת.</p>
+<p>אבל האבני נזר עצמו לא מקבל את זה. הכסף שנשלח לחכמי ארץ ישראל אינו צדקה שהם מקבלים, אלא כבוד שנותנים להם. בני חוץ לארץ שולחים אותו לכבודם, וכאילו הם אלה שנותנים – נותנים את לימודם ואת ישיבתם בארץ בשביל כל העם.</p>
+<p>ומעבר לזה, גם אם יש מעלה יתרה למי שמתפרנס מארץ ישראל – זו השלמות של המצווה, לא תנאי לקיומה. מי שגר בארץ ומתפרנס מחוץ לארץ עדיין מקיים מצווה. לכן זה לא תירוץ לשאלה למה לא עלו.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: כמה גדולה המצווה לקנות שדה ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כמה גדולה המצווה לקנות שדה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן האבני נזר חוזר לשאלה ששאלו אותו, ועונה עליה בהתלהבות: כמה גדולה המצווה לקנות שדות בארץ ישראל ולהתפרנס מהרווח שיצמח מהם! מי שעושה כן מקיים את מצוות ישיבת הארץ בשלמות – לא רק גר בארץ, אלא גם מקבל את מחייתו מן האדמה שהקדוש ברוך הוא בעצמו משגיח עליה.</p>
+<p>זו תשובה מפתיעה לשאלה שנראתה בהתחלה כלכלית. קניית קרקע איננה רק השקעה. היא הדרך לחבר את כל החיים – הבית, העבודה, הלחם – לארץ ישראל.</p>
+<div class="honey-box">🍯 מי שאוכל מפרי אדמתו בארץ ישראל, מקבל את לחמו ישר מידו של הקדוש ברוך הוא.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: סודות האגדה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🧱</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">שלוש השבועות: מצווה ולא חובה</h2></div></div>
+<p class="chapter-intro">אחרי שכל התירוצים הרגילים נפלו, האבני נזר מגיע ליסוד של התשובה כולה: שלוש השבועות.</p>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">סודות האגדה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפני שהוא נכנס לעניין, האבני נזר כותב הקדמה מיוחדת. קשה מאוד, הוא אומר, לעמוד על בירור הדבר, כי הוא תלוי בדברי האגדה שבגמרא ובמדרש שיר השירים. בדברי האגדה יש הרבה מאוד דברים גנוזים, הרבה סודות, וחז״ל סתמו את דבריהם. ומי יוכל לעמוד על האגדה הזו כדי להוציא ממנה הלכה?</p>
+<p>הוא מאריך שם בעומק פנימי של השבועות, ואין כאן מקום להיכנס לכך. מה שחשוב הוא המסקנה ההלכתית שהוא מוציא מהן.</p>
+<div class="honey-box">🍯 ענווה של פוסק: גם כשהוא מכריע, הוא אומר בגלוי שהנושא עמוק ממנו.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: למה אין היום חובה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה אין היום חובה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא בכתובות מספרת על שלוש שבועות שהשביע הקדוש ברוך הוא, ואחת מהן היא שלא יעלו ישראל "בחומה" – כולם יחד, בכוח, כעם שלם.</p>
+<p>מכאן בונה האבני נזר את היסוד שלו. יחיד יכול לעלות לארץ ישראל, ומקיים בזה מצווה. אבל חובה – אין. למה? כי אם הייתה חובה, היא הייתה חלה על כל אחד ואחד. ואם כל יהודי חייב – כולם חייבים יחד. והרי אסור לעלות בחומה, כולם ביחד! ואם תאמר שיעלו בזה אחר זה – מי יקדים ומי יאחר?</p>
+<p>ממילא, כל זמן שאנחנו בגלות, המצווה הזו איננה חובה אלא מצווה של רשות: מי שעולה – מקיים מצווה גדולה; מי שלא עולה – אינו עובר על חיוב.</p>
+<p>ובזה מתורצת השאלה הגדולה: זו הסיבה שגדולי הדורות לא חויבו לעלות.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: כמו ציצית ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כמו ציצית</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האבני נזר מביא משל ממצווה אחרת: עלייה לארץ ישראל בזמן הגלות דומה ללבישת בגד של ארבע כנפות. מי שלובש בגד כזה – חייב בציצית ומקיים מצווה. מי שאינו לובש – אינו חייב.</p>
+<p>אבל יש כאן נקודה עדינה. חז״ל אמרו שבשעת עידן ריתחא, בזמן של דין, מענישים גם את מי שנמנע מללבוש ארבע כנפות כדי להיפטר מציצית. כך גם בארץ ישראל: אין זו חובה גמורה, אבל מי שמתחמק ממנה בכוונה – אין זה דבר של מה בכך.</p>
+<p class="bold-para">מצווה של רשות היא עדיין מצווה – והקדוש ברוך הוא רואה מי מחפש אותה ומי בורח ממנה.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: כשהממשלה נותנת רשות ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כשהממשלה נותנת רשות</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואז האבני נזר מוסיף, כאילו ראה ברוח קודשו את מה שעתיד לקרות: כל מה שאמרנו נכון רק כשאין רשות מן הממשלה לעלות. אבל אם אדם השיג רשות לעלות ולהתיישב – שוב יש מצווה גמורה לעלות.</p>
+<p>למה? כי האיסור לעלות בחומה הוא בציבור, לא ביחיד. אם הממשלה נתנה רשות, הרי שאם כולם יעשו כמו היחיד הזה – יעלו ברשות, ולא בחומה. ממילא נופלת הסיבה שבגללה אין חובה, ויחיד שקיבל רשות – חובה עליו לעלות.</p>
+<p>ומכאן קל וחומר: אם תינתן רשות לכל ישראל לעלות, הרי זו כמו פקידה – הקדוש ברוך הוא פוקד את עמו ופותח להם את השער. ואז ברור כשמש שיש חיוב לכולם, ליחיד ולציבור.</p>
+<p>ולכן הוא מסיים: מצווה גדולה להשתדל אצל הממשלה שתיתן רשות לעלות, כדי שכל אחד יוכל לקיים את המצווה להיות בארץ.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: לארץ יש נשמה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🌱</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הארץ שמתחזקת במצוות</h2></div></div>
+<p class="chapter-intro">בסוף התשובה האבני נזר מוסיף שני רעיונות יפים: מה קורה לארץ כשמקיימים בה מצוות, ומה יכול לעשות מי שעדיין גר בחוץ לארץ.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">לארץ יש נשמה</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האבני נזר כותב שעל ידי שעם ישראל יקיימו את המצוות התלויות בארץ, הארץ תרבה בקדושה ובברכה. למה? כי המצוות התלויות בארץ נקראות "חובת קרקע" – חובה של האדמה עצמה.</p>
+<p>וכמו שאדם שמקיים מצוות – נשמתו מתחזקת, כך גם הארץ: כשמקיימים בה את מצוותיה – תרומות ומעשרות, שמיטה, ערלה – רבה קדושתה, ועמה גם ברכתה.</p>
+<p>זה רעיון מרגש: הארץ איננה רק מקום שעליו עומדים. היא כמו נשמה שמחכה למצוות שלנו. כל ענף שמפרישים ממנו מעשר, כל שדה ששובת בשמיטה, מוסיף לה חיים.</p>
+<div class="honey-box">🍯 מי שמקיים מצווה התלויה בארץ, מחזק לא רק את עצמו – הוא מחזק את הארץ.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: נחלה למי שבחוץ לארץ ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">נחלה למי שבחוץ לארץ</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ולבסוף חידוש מעניין במיוחד: גם לאנשים שיושבים בחוץ לארץ יש מצווה גדולה לקנות נחלה בארץ ישראל – ובפרט אם תהיה להם ממנה פרנסה. גם אם הם עדיין יושבים קצת בחוץ לארץ, על ידי זה הם נחשבים קצת כאילו יושבים בארץ ישראל.</p>
+<p>כלומר, הקשר לארץ אינו רק "כן" או "לא". גם מי שעוד לא עלה יכול לקשור את עצמו אליה, להעביר לשם חלק מחייו ומפרנסתו, ולהתחיל לקבל את השפע שלו משם.</p>
+<p>וזו בדיוק התשובה לשאלה ששאלו אותו בהתחלה: כן, קניית קרקע בארץ ישראל היא מצווה גדולה – גם לבני ארץ ישראל וגם לבני חוץ לארץ.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: השיטה בקיצור ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🕊️</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">ומה יוצא מזה היום?</h2></div></div>
+<p class="chapter-intro">סיכום שיטת האבני נזר, והשאלה הגדולה: מה היה הוא אומר על המציאות שלנו?</p>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השיטה בקיצור</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך נראית תשובת האבני נזר כולה, בקיצור:</p>
+<ul class="story-list"><li>ישיבת ארץ ישראל היא מצווה לפי כל הדעות, גם בימינו. הראיה: התנאים בספרי, שבכו על היציאה מן הארץ וחזרו אליה בגלל המצווה.</li><li>הטעמים שנאמרו בעבר למה לא עלו – סכנות ודוחק פרנסה – כבר אינם שייכים.</li><li>מי שגר בארץ ומתפרנס מחוץ לארץ חסר לו בשלמות המצווה, אבל עדיין מקיים אותה; לכן זה לא תירוץ.</li><li>היסוד: בזמן גזירת הגלות, כשאי אפשר לעלות בחומה, אין חובה לעלות, גם לא ליחיד. מי שעולה – מקיים מצווה.</li><li>אם יתנו ליחיד רשות – יש עליו חובה. וקל וחומר אם יתנו רשות לכל ישראל, שאז זו פקידה, והחובה על כולם.</li><li>גם לבני חוץ לארץ יש מצווה לקנות קרקע בארץ ולהתפרנס ממנה, ונחשבים קצת כיושבים בה.</li></ul>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: לא נשאר אף תירוץ ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לא נשאר אף תירוץ</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועכשיו נשאל: מה קורה כשמחילים את דברי האבני נזר על הימים שלנו?</p>
+<p>פרנסה – יש בארץ ישראל. סכנת דרכים – אין; טסים לארץ בשעות ספורות. העלייה בחומה – אין כאן חומה ואין כאן כוח נגד העמים; האומות נתנו רשות לעם ישראל לשבת בארצו, כמו שכתב גם בעל ה"משך חכמה". ובלשון האבני נזר עצמו – זו הפקידה שעליה דיבר.</p>
+<p>יש שהביאו בשם הריטב״א שנגזר עלינו להיות נדחים בכל קצוות הארץ, ולכן אין חיוב לעלות. אבל היום – מי גוזר? כל יהודי יכול לעלות ממקומו.</p>
+<p>לכן נמצא שלפי דעת האבני נזר אין היום שום טעם שפוטר, אין אף תירוץ שנשאר. <strong>לדעת האבני נזר, כיום יש חיוב גמור לעלות לארץ ישראל.</strong></p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: ופדויי ה&#x27; ישובון ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ופדויי ה&#x27; ישובון</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשובה של האבני נזר נכתבה בזמן שבו עלייה לארץ ישראל הייתה עוד חלום רחוק לרוב היהודים. הוא כתב אותה בעיניים פקוחות לעתיד: מה יהיה כשהשער ייפתח. והשער נפתח.</p>
+<p>יהי רצון שנזכה בקרוב שכל עם ישראל יעלה לארצנו הקדושה מתוך שמחה, ויתקיים בנו הפסוק:</p>
+<blockquote>"וּפְדוּיֵי ה' יְשֻׁבוּן וּבָאוּ צִיּוֹן בְּרִנָּה וְשִׂמְחַת עוֹלָם עַל רֹאשָׁם" (ישעיהו לה, י)</blockquote>
+<div class="honey-box">🍯 הארץ מחכה לנו, והקדוש ברוך הוא בעצמו משגיח עליה מראשית השנה ועד אחרית שנה. כל צעד אליה – הוא צעד אל קרבתו.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
