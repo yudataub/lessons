@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📜 חוב גמור: הרב עובדיה יוסף ומצוות העלייה לארץ ישראל</title>
+<meta name="description" content="ארבע ראיות מן ההלכה שמצוות יישוב ארץ ישראל נוהגת גם בימינו, השאלה העמוקה אם הקדושה באה מן המצוות או המצוות מן הקדושה, והמסקנה המפתיעה של הרב עובדיה: חובה על כל ירא שמים לעלות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 28.11.2026 🍯</div>
+  <h1 class="hero-title">📜 חוב גמור: הרב עובדיה יוסף ומצוות העלייה לארץ ישראל</h1>
+  <p class="hero-subtitle">ארבע ראיות מן ההלכה שמצוות יישוב ארץ ישראל נוהגת גם בימינו, השאלה העמוקה אם הקדושה באה מן המצוות או המצוות מן הקדושה, והמסקנה המפתיעה של הרב עובדיה: חובה על כל ירא שמים לעלות.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-11 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/W-kPgyIoVsI" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🏠 הראיה מן הבית: בעל, אשה ועלייה</a><ul class="toc-stories"><li><a href="#story-1">מה פוסק הרמב״ם</a></li><li><a href="#story-2">לא עצה, אלא פסק</a></li><li><a href="#story-3">שידוך בחוץ לארץ</a></li><li><a href="#story-4">תעלול הכתובה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">⚖️ אולי זה רק בגלל המצוות?</a><ul class="toc-stories"><li><a href="#story-5">הצעה לדחות את הראיה</a></li><li><a href="#story-6">הרשב״ם</a></li><li><a href="#story-7">משה רבנו ופירות הארץ</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">✨ מי מקדש את מי?</a><ul class="toc-stories"><li><a href="#story-8">תלמיד חכם וספר תורה</a></li><li><a href="#story-9">שאלה מעשית מאוד</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🌍 הארץ קדושה בעצמה</a><ul class="toc-stories"><li><a href="#story-10">ממה פחד יעקב?</a></li><li><a href="#story-11">כל שעה היא קנייה</a></li><li><a href="#story-12">כחיה וכעוף</a></li><li><a href="#story-13">הנהר הגדול</a></li><li><a href="#story-14">רבי שלמה אלקבץ: שלמות הארץ בעצמותה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🔑 עוד שלוש ראיות מן ההלכה</a><ul class="toc-stories"><li><a href="#story-15">חוזה בשבת</a></li><li><a href="#story-16">השדה שנקנה ביום הכיפורים</a></li><li><a href="#story-17">מזוזה מהיום הראשון</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🇮🇱 רשות או חובה? המסקנה</a><ul class="toc-stories"><li><a href="#story-18">שיטת רבי משה פיינשטיין</a></li><li><a href="#story-19">&quot;הכל מעלין&quot;</a></li><li><a href="#story-20">חוב גמור</a></li><li><a href="#story-21">סיכום: ארבע ראיות ומסקנה אחת</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🏠</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הראיה מן הבית: בעל, אשה ועלייה</h2></div></div>
+<p class="chapter-intro">הרב עובדיה יוסף לא פותח בשאלה למה הרמב״ם לא מנה את המצווה. הוא פותח בהלכה למעשה: מה פוסקים הרמב״ם והשולחן ערוך.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה פוסק הרמב״ם</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ידוע שהרמב״ם לא מנה את יישוב ארץ ישראל במניין המצוות שלו, ויש מי שלמדו מכך שלדעתו אין זו מצווה בזמן הזה. הרב עובדיה יוסף, בתשובה ארוכה, טוען שגם הרמב״ם מודה לרמב״ן בעיקר הדין: מצוות יישוב ארץ ישראל נוהגת גם בימינו. למה לא מנה אותה? על כך נאמרו תירוצים רבים. אבל ההלכה המעשית שהוא פוסק מדברת בעד עצמה.</p>
+<p>הרמב״ם פוסק בהלכות אישות: בעל שאומר לעלות לארץ ישראל ואשתו אינה רוצה – תצא בלא כתובה. אשה שאומרת לעלות ובעלה אינו רוצה – יוציא ויתן כתובה. וכך נפסק גם בשולחן ערוך.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: לא עצה, אלא פסק ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לא עצה, אלא פסק</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>צריך להבין נכון את ההלכה הזו. אין כאן עצה לגרש. אם אדם בא לרב ושואל: אני רוצה לעלות ואשתי לא רוצה, מה לעשות? – ודאי שהרב לא יאמר לו ״לך תתגרש״. הוא ינסה לשכנע, לפשר, למצוא דרך.</p>
+<p>ההלכה עוסקת במקרה אחר לגמרי: זוג שכבר הגיע לבית הדין במחלוקת. אחד מהם קבע עובדה – אני עולה בכל מחיר – והשני מסרב. כאן ההלכה קובעת מי צודק כלפי הכתובה. מי שרוצה לעלות – ידו על העליונה.</p>
+<p>במשך הדורות היו לא מעט מקרים כאלה. לעלות לארץ ישראל היה קשה מאוד, ולא תמיד שני בני הזוג רצו באותה מידה.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שידוך בחוץ לארץ ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שידוך בחוץ לארץ</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלה קרובה מצויה מאוד גם היום, במיוחד בקהילות חסידיות שחציין כאן וחציין באמריקה: בחור מארץ ישראל שמציעים לו שידוך עם בת מאמריקה, והוא יודע שאם יתחתן, כנראה יישאר לגור שם. האם מותר?</p>
+<p>לנסוע ולחזור – ודאי מותר. הרמב״ם מתיר לצאת מארץ ישראל לשלושה דברים: ללמוד תורה, לשאת אשה ולעסוק בפרנסה, ובלבד שיחזור. מותר אפילו לכמה חודשים. אבל לעבור לגור בקביעות בחוץ לארץ זו כבר שאלה הלכתית גדולה, שצריכה בירור לכל מקרה לגופו.</p>
+<div class="honey-box">🍯 לפני שמחליטים על מגורים בחוץ לארץ, גם בשביל שידוך טוב – כדאי לשאול שאלת חכם. זו לא החלטה טכנית.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: תעלול הכתובה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תעלול הכתובה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מסופר על מקרה שהגיע לרמב״ם. אדם רצה לגרש את אשתו, והכתובה הייתה גדולה מאוד. יועץ ערמומי אמר לו: יש לי פתרון. תודיע לבית הדין שאתה רוצה לעלות לארץ ישראל. ברור שאשתך לא תסכים, ואז תהיה פטור מהכתובה.</p>
+<p>הוא עשה כך, ובאמצע ההליך התברר לדיינים שאין לו שום עניין בארץ ישראל, אלא רק תחבולה להיפטר מתשלום. שלחו את השאלה לרמב״ם, והרמב״ם פסק שהדין הזה נאמר רק באדם שמוחזק כישר ושאין סכסוך ביניהם. מי שידוע כמסוכסך ומחפש תירוץ – לא נאמר בו הדין.</p>
+<p>מאז דיינים צריכים לבדוק תמיד: האם הוא באמת רוצה לעלות, או מחפש פתח מילוט?</p>
+<p class="bold-para">ומכאן הראיה: הרמב״ם דן ופוסק בזה הלכה למעשה, בזמן הגלות. סימן שהמצווה קיימת גם בימינו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: הצעה לדחות את הראיה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">אולי זה רק בגלל המצוות?</h2></div></div>
+<p class="chapter-intro">לפני שממשיכים, הרב עובדיה מציג דחייה אפשרית לראיה, ודרכה נפתחת שאלה עמוקה מאוד.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הצעה לדחות את הראיה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בעל ״מגילת אסתר״ על ספר המצוות סובר שמצוות יישוב הארץ אינה נוהגת לדורות. אם כן, איך הוא יסביר את ההלכה שבעל כופה את אשתו לעלות?</p>
+<p>אפשר לומר, מציע הרב עובדיה, שהכפייה אינה בגלל עצם מצוות יישוב הארץ, אלא בגלל המצוות התלויות בארץ. בארץ ישראל יש מצוות רבות שאי אפשר לקיים בשום מקום אחר: תרומות ומעשרות, שמיטה, ערלה, ועוד. מי שעולה לארץ ישראל מכניס את עצמו לעול כל המצוות האלה. אולי זה מה שמצדיק כפייה – לא הישיבה עצמה, אלא ההכשר למצוות.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: הרשב״ם ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הרשב״ם</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>להצעה הזו יש סמך. הגמרא במסכת בבא בתרא (צא ע״א) אומרת שאין יוצאים מארץ ישראל לחוץ לארץ אלא אם כן הגיע רעב כבד, ומחירי התבואה הוכפלו. הרשב״ם מסביר את הטעם: לפי שמפקיע עצמו מן המצוות.</p>
+<p>משמע מדבריו שהבעיה ביציאה מן הארץ היא אובדן המצוות התלויות בה. לפי זה אפשר היה לומר שישיבת ארץ ישראל בזמן הזה אינה מצווה בפני עצמה, אלא רק הכשר מצווה: דרך להכניס את עצמך לעול מצוות הארץ.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: משה רבנו ופירות הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">משה רבנו ופירות הארץ</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>וראיה נוספת לאותו כיוון. הגמרא במסכת סוטה (יד ע״א) שואלת: למה נתאווה משה רבנו להיכנס לארץ ישראל? וכי לאכול מפריה הוא צריך, או לשבוע מטובה הוא צריך? אלא כך אמר משה: הרבה מצוות נצטוו ישראל ואין מתקיימות אלא בארץ ישראל, אכנס אני לארץ כדי שיתקיימו כולן על ידי.</p>
+<p>משה לא אמר ״בגלל מצוות יישוב הארץ״. הוא אמר: בגלל המצוות שיש בה. אם כן, אולי באמת כל מעלת הארץ היא המצוות התלויות בה?</p>
+<p>כאן נפתחת שאלה שהיא אחת השאלות המעשיות ביותר עד היום.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: תלמיד חכם וספר תורה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">✨</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">מי מקדש את מי?</h2></div></div>
+<p class="chapter-intro">האם המצוות התלויות בארץ הן שעושות אותה קדושה, או שהקדושה שלה היא שגורמת שיהיו בה מצוות?</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">תלמיד חכם וספר תורה</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כדי להבין את השאלה, נסתכל על שתי דוגמאות הפוכות.</p>
+<p>תלמיד חכם, אפילו בן עשרים, צריך לקום מפניו. למה? מה הפך אותו לקדוש? התורה שלמד והמצוות שקיים. כאן ברור: <strong>המצוות יצרו את הקדושה.</strong></p>
+<p>ספר תורה – יש סביבו הלכות רבות: קמים מפניו, לא נוגעים בקלף, לא מניחים אותו סתם על השולחן, לא עומדים מאחוריו בזלזול. האם ההלכות האלה הן שעושות אותו קדוש? ודאי שלא. הוא קדוש, ולכן יש הלכות. כאן ברור: <strong>הקדושה יצרה את המצוות.</strong></p>
+<p>בארץ ישראל נחלקו בזה הפוסקים: האם בגלל המצוות הרבות יש בה קדושה, או שבגלל שהיא קדושה מטבעה יש בה מצוות רבות?</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: שאלה מעשית מאוד ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שאלה מעשית מאוד</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>זו לא שאלה תיאורטית. היו שנים שבהן אדם שעבד בהעלאת יהודים לארץ פנה לרבנים ושאל: רוב האנשים שאני מעלה אינם שומרים תורה ומצוות. האם יש מצווה להעלות אותם?</p>
+<p>התשובה תלויה בדיוק בשאלה הזו. אם הארץ קדושה בגלל המצוות – מה ירוויח כאן מי שאינו מקיים אותן? אבל אם הארץ קדושה בעצמה, והמצוות הן תוצאה של קדושתה – עצם הבאתו לכאן היא דבר גדול. הקדושה של המקום עצמו תשפיע עליו. ויש גם שמוסיפים שרבים מאלה שבאו התקרבו בסוף לתורה ולמצוות.</p>
+<div class="honey-box">🍯 מי שנמצא בארץ ישראל נמצא במקום שקדושתו פועלת עליו, גם בשעות שהוא לא מרגיש זאת.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: ממה פחד יעקב? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🌍</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">הארץ קדושה בעצמה</h2></div></div>
+<p class="chapter-intro">הרב עובדיה מביא ראיות מחז״ל שהקדושה של ארץ ישראל איננה תלויה במצוות. היא קדושה בעצם מהותה.</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ממה פחד יעקב?</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשיעקב שמע שעשו בא לקראתו, נאמר: ״וַיִּירָא יַעֲקֹב מְאֹד״ (בראשית לב, ח). במדרש מבואר שיעקב אמר: כל השנים האלה עשו יושב בארץ ישראל, שמא יבוא עלי בכוח ישיבת ארץ ישראל.</p>
+<p>עכשיו נחשוב: אילו ישיבת הארץ הייתה רק הכשר למצוות התלויות בה, מה כוח היה לעשו? הוא לא קיים שום מצווה! אדרבה, הוא עשה כל מיני מעשים רעים. ובכל זאת יעקב פחד מן הזכות שלו.</p>
+<p>מכאן מוכיח הרב עובדיה: <strong>ישיבת ארץ ישראל בעצמה היא מצווה.</strong> לא בגלל המצוות שיש בה, אלא עצם הישיבה. ולכן חשש יעקב שמא תעמוד זכות ישיבתה לעשו.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: כל שעה היא קנייה ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כל שעה היא קנייה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם עצם הישיבה היא זכות, הרי שכל רגע ורגע בארץ ישראל הוא מצווה. כך כתב האדמו״ר מקלויזנבורג ליהודי ששאל אותו מתי לעלות: מהר, מהר, כי כל רגע ורגע בארץ ישראל הוא בבחינת ״יש קונה עולמו בשעה אחת״.</p>
+<p>מי שגר כאן עשרים שנה צבר מצווה בכל דקה. ומי שמחכה עשרים שנה, הפסיד אותן. חשבון פשוט, ומפעים.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: כחיה וכעוף ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כחיה וכעוף</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עוד ראיה נפלאה. משה רבנו, כשנגזר עליו שלא ייכנס לארץ, התפלל תפילות רבות. במדרש מובא שביקש: ריבונו של עולם, אם איני נכנס כמו שאני, אכנס לפחות כחיה של השדה, כעוף השמים.</p>
+<p>שואלים המפרשים: מה ירוויח משה אם ייכנס כעוף? איזו מצווה יקיים ציפור? אף אחת! אלא מכאן רואים שעצם המציאות בארץ ישראל היא דבר גדול. אפילו מי שאינו יכול לקיים בה מצוות, אפילו עוף, עצם הימצאותו בה היא מעלה.</p>
+<p class="bold-para">משה רבנו היה מוכן להיות ציפור, רק כדי להיות בארץ ישראל.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: הנהר הגדול ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הנהר הגדול</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התורה קוראת לפרת ״הַנָּהָר הַגָּדֹל נְהַר פְּרָת״. רש״י (דברים א, ז) שואל: הרי פרת הוא הקטן מארבעת הנהרות שיוצאים מעדן! ומשיב: מפני שנזכר עם ארץ ישראל קורהו גדול. משל הדיוט אומר: עבד מלך – מלך.</p>
+<p>מסופר שאחד האדמו״רים חזר מביקור בארץ ישראל והביא איתו חלה קטנה מן הארץ. בשבת, בשעת השולחן, עמדו לפניו החלה הגדולה של שבת והחלה הקטנה מארץ ישראל, והוא לא ידע על איזו מהן לבצוע. שאל את רב הקהילה. אמר לו הרב: רש״י מפורש – הנהר הקטן נקרא ״גדול״ כי הוא סמוך לארץ ישראל. החלה הזו קטנה רק בעיניים. היא באה מארץ ישראל, והיא חלה גדולה מאוד. והאדמו״ר בצע עליה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: רבי שלמה אלקבץ: שלמות הארץ בעצמותה ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">רבי שלמה אלקבץ: שלמות הארץ בעצמותה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי שלמה אלקבץ, מחבר ״לכה דודי״, שישב בצפת בימי הבית יוסף, כתב בספרו ״ברית הלוי״ דברים ברורים מאוד. רבים חשבו, כתב, שמעלת ארץ ישראל היא בזמן שבני ישראל בתוכה ושומרים את מצוותיה, ושבזה תלוי כל הדרה. וזו טעות בידם. שלמות הארץ היא בעצמותה ממש, כי היא הנקודה הראשונה, כעניין אבן השתייה שממנה הושתת העולם.</p>
+<p>ארץ ישראל היא נחלת ה׳, המקום שהקדוש ברוך הוא בחר לו. מחמת קדושתה יש בה מצוות, אבל קדושתה אינה תלויה בהן.</p>
+<p>מכאן חוזר הרב עובדיה להלכה: אם הבעל כופה את אשתו לעלות, זה לא בגלל המצוות התלויות בארץ, אלא בגלל קדושת הארץ עצמה. סימן שהרמב״ם פוסק שיש מצוות יישוב ארץ ישראל.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: חוזה בשבת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🔑</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">עוד שלוש ראיות מן ההלכה</h2></div></div>
+<p class="chapter-intro">לראיה מהלכות אישות מצטרפות עוד ראיות מהשולחן ערוך: קניית בית בשבת, מזוזה, ועבד שכופה את רבו.</p>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">חוזה בשבת</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אמירה לגוי לעשות מלאכה דאורייתא בשבת אסורה, ורבים מן הפוסקים כתבו שאין לכך שום היתר. יש מקום אחד יחיד שבו חז״ל התירו: הקונה בית בארץ ישראל, מותר לומר לגוי לכתוב את שטר הקנייה אפילו בשבת. הגמרא במסכת גיטין (ח ע״ב) מבארת: משום יישוב ארץ ישראל לא גזרו. וכך נפסק בשולחן ערוך.</p>
+<p>הריב״ש מסביר למה דווקא כאן: זו אינה מצווה רגילה. זו מצווה שמתקיימת לדורות, מצווה של כלל ישראל, שלא תשתקע ארץ ישראל הקדושה ביד אחרים. ואם השולחן ערוך פוסק כך להלכה, הרי שהמצווה נוהגת גם בזמן הזה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: השדה שנקנה ביום הכיפורים ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">השדה שנקנה ביום הכיפורים</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מסופר על ירושלים של לפני דורות: יהודים רצו לקנות שטח ליד העיר העתיקה כדי להקים שכונה חדשה. השכנים הערבים התנגדו, והציבו שומר ליד המשרד שבו נחתמו עסקאות, כדי להזעיק את כולם אם יהודי יתקרב לקנות.</p>
+<p>הגיע יום הכיפורים. אמרו הערבים: היום אין צורך בשומר, אף יהודי לא יבוא לקנות ביום הקדוש. כשנודע הדבר, פנו אל רב העיר. הוא פסק: לכו ותזמינו גוי שיחתום בשמכם ויקנה את השדה. ואכן, ביום הכיפורים נקנה השדה.</p>
+<p>גם בדורנו קרו מקרים שבהם רבנים הורו, על סמך אותה הלכה, להתיר עבודת גויים בשבת כדי שלא יאבדו קרקעות וזכויות בנייה בארץ ישראל.</p>
+<div class="honey-box">🍯 יש מעט מאוד דברים שחז״ל התירו בשבילם אמירה לגוי במלאכה דאורייתא. קניין בארץ ישראל הוא אחד מהם. זה מלמד כמה הוא חשוב.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: מזוזה מהיום הראשון ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מזוזה מהיום הראשון</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השולחן ערוך פוסק: השוכר בית בחוץ לארץ פטור ממזוזה שלושים יום. השוכר בית בארץ ישראל – חייב במזוזה מיד. הגמרא במסכת מנחות (מד ע״א) מבארת: משום יישוב ארץ ישראל.</p>
+<p>רש״י מסביר: מזוזה אסור להוריד כשיוצאים מהבית. מי שקבע מזוזות יחשוב פעמיים לפני שיעזוב, וכך הבית יישאר מיושב.</p>
+<p>כמה אחרונים מסבירים באופן אחר, בדרך משל מהלכות מעשרות: פרי שאוכלים אכילת עראי פטור ממעשר, אבל שבת קובעת למעשר, כי השבת הופכת את האכילה לקבועה. כך גם כאן: בחוץ לארץ, שלושים יום הם עדיין ישיבת עראי. אבל בארץ ישראל, כל יום הוא מצווה, והמצווה הופכת את הישיבה לקבע מן היום הראשון.</p>
+<p class="bold-para">בארץ ישראל אין ישיבת עראי. כל יום כאן הוא קביעות של מצווה.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: שיטת רבי משה פיינשטיין ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🇮🇱</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">רשות או חובה? המסקנה</h2></div></div>
+<p class="chapter-intro">גם אחרי שהוכח שהמצווה נוהגת בימינו, נשארת שאלה: האם היא חובה, או רק מצווה למי שבוחר בה?</p>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שיטת רבי משה פיינשטיין</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי משה פיינשטיין סבר שגם אם יש מצוות יישוב ארץ ישראל בזמן הזה, אין זו מצווה חיובית המוטלת על הגוף, אלא מצווה קיומית. כמו ציצית: מי שלובש בגד בן ארבע כנפות חייב בציצית, אבל מי שאינו לובש – לא עבר על שום דבר. כך, לדעתו, מי שגר בארץ ישראל מקיים מצווה, ואסור לו לצאת ממנה. אבל מי שגר בחוץ לארץ אינו חייב לעלות. אילו הייתה זו חובה, טען, היה כל מי שלא עלה עובר על מצוות עשה, ולא מצאנו שהוזכר איסור כזה.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: &quot;הכל מעלין&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;הכל מעלין&quot;</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב עובדיה יוסף אינו מקבל את הדברים. משנה מפורשת היא (כתובות קי ע״ב): הכל מעלין לארץ ישראל, ואין הכל מוציאין. אשה שרוצה לעלות ובעלה מסרב – כופים אותו להוציא וליתן כתובה. בעל שרוצה לעלות ואשתו מסרבת – כופים אותה לצאת בלא כתובה. ועוד: עבד שרוצה לעלות ורבו מסרב – כופים את רבו.</p>
+<p>אילו הייתה זו מצווה של רשות בלבד, טוען הרב עובדיה, איך אפשר היה לכפות בגללה? איך יכול עבד לכפות את רבו בשביל דבר שהוא רק ״מצווה למי שרוצה״? לא ייתכן. סימן שזו מצווה חיובית.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: חוב גמור ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חוב גמור</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ולכן מסכם הרב עובדיה יוסף להלכה, בלשון ברורה מאוד: חוב גמור על כל מי שחרד לדבר ה׳ ומצוותיו לעלות לארץ ישראל, ובפרט בזמן הזה.</p>
+<p>זו דעה לא פשוטה, ויש לדעת שזו שיטתו: לא רשות, לא הידור, אלא חובה גמורה על כל יהודי ירא שמים שבחוץ לארץ.</p>
+<p>ואם תשאל: אם כן, למה דורות רבים לא עלו? משיב הרב עובדיה: בדורות הקודמים לא הייתה פרנסה בארץ, והייתה סכנה גדולה, ולכן לא עלו. אבל היום, כשיש ברוך ה׳ ממה להתפרנס, אין עוד היתר לשבת בחוץ לארץ.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: סיכום: ארבע ראיות ומסקנה אחת ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">סיכום: ארבע ראיות ומסקנה אחת</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך בנויה שיטת הרב עובדיה יוסף:</p>
+<ul class="story-list"><li><strong>אישות:</strong> הבעל כופה את אשתו לעלות, והאשה את בעלה. והכפייה אינה בגלל המצוות התלויות בארץ, אלא בגלל קדושת הארץ עצמה.</li><li><strong>קניית בית בשבת:</strong> מותר לומר לגוי לכתוב שטר, משום יישוב ארץ ישראל.</li><li><strong>מזוזה:</strong> השוכר בית בארץ ישראל חייב מיד, משום יישוב ארץ ישראל.</li><li><strong>עבד ורבו:</strong> אפילו עבד כופה את רבו לעלות, ומכאן שזו חובה ולא רשות.</li></ul>
+<p>ומן הצד השני: ארץ ישראל קדושה בעצמותה, ולכן כל רגע של ישיבה בה הוא מצווה.</p>
+<p class="bold-para">המסקנה: חובה גמורה על כל ירא שמים לעלות לארץ ישראל, ובפרט בזמן הזה.</p>
+<p>יזכנו ה׳ לראות בשוב ה׳ את שיבת ציון, ובא לציון גואל.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
