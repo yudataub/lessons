@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧱 שלא יעלו בחומה: שיטת ה&quot;מגילת אסתר&quot; ומצוות העלייה</title>
+<meta name="description" content="הרמב״ן מונה מצווה לרשת את הארץ ולשבת בה, הרמב״ם שותק, וה&quot;מגילת אסתר&quot; מחדש שהמצווה פוסקת בזמן הגלות. כאן לומדים את השיטה, את הקושיות עליה, ואת המסקנה המפתיעה: היום גם לשיטתו יש מצווה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 28.11.2026 🍯</div>
+  <h1 class="hero-title">🧱 שלא יעלו בחומה: שיטת ה&quot;מגילת אסתר&quot; ומצוות העלייה</h1>
+  <p class="hero-subtitle">הרמב״ן מונה מצווה לרשת את הארץ ולשבת בה, הרמב״ם שותק, וה&quot;מגילת אסתר&quot; מחדש שהמצווה פוסקת בזמן הגלות. כאן לומדים את השיטה, את הקושיות עליה, ואת המסקנה המפתיעה: היום גם לשיטתו יש מצווה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-10 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/4Rs29QGJqi4" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">📜 הרמב״ן: מצווה לכל הדורות</a><ul class="toc-stories"><li><a href="#story-1">&quot;והורשתם את הארץ וישבתם בה&quot;</a></li><li><a href="#story-2">לציבור או ליחיד?</a></li><li><a href="#story-3">&quot;ולא נעזבנה ביד זולתנו&quot;</a></li><li><a href="#story-4">&quot;ישיבת ארץ ישראל שקולה כנגד כל המצוות&quot;</a></li><li><a href="#story-5">&quot;כל היוצא&quot;: מה נחשב יציאה?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">📖 חידושו של ה&quot;מגילת אסתר&quot;</a><ul class="toc-stories"><li><a href="#story-6">מי היה ה&quot;מגילת אסתר&quot;</a></li><li><a href="#story-7">&quot;עד עת בא המשיח&quot;</a></li><li><a href="#story-8">השבועה: &quot;שלא יעלו בחומה&quot;</a></li><li><a href="#story-9">למה דווקא &quot;חומה&quot;?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">❓ הקושיה שכולם שואלים</a><ul class="toc-stories"><li><a href="#story-10">הכלל של הרמב״ם</a></li><li><a href="#story-11">ומה עם בית המקדש?</a></li><li><a href="#story-12">שני סוגים של &quot;לא נוהג&quot;</a></li><li><a href="#story-13">הראיה מבית שני</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">⛵ המעפילים: אז והיום</a><ul class="toc-stories"><li><a href="#story-14">דור המדבר: אין מצווה</a></li><li><a href="#story-15">&quot;והיא לא תצלח&quot; – הפעם</a></li><li><a href="#story-16">סן רמו: הרשות שניתנה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🕊️ המסקנה: היום גם ה&quot;מגילת אסתר&quot; מודה</a><ul class="toc-stories"><li><a href="#story-17">&quot;עד עת בא המשיח&quot; – מה הכוונה?</a></li><li><a href="#story-18">המדינה שקמה בהצבעה</a></li><li><a href="#story-19">אין היום דעה שחולקת</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הרמב״ן: מצווה לכל הדורות</h2></div></div>
+<p class="chapter-intro">כדי להבין את השיטה שחולקת, צריך להתחיל בשיטה שהיא חולקת עליה: הרמב״ן, שכתב במפורש שיש מצווה לשבת בארץ ישראל בכל הדורות.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;והורשתם את הארץ וישבתם בה&quot;</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת מסעי נאמר: "והורשתם את הארץ וישבתם בה, כי לכם נתתי את הארץ לרשת אתה" (במדבר לג, נג). רש״י ומפרשים אחרים הבינו את הפסוק כהבטחה או כעצה: אם תגרשו את יושבי הארץ, תוכלו להתקיים בה.</p>
+<p>הרמב״ן קורא את הפסוק אחרת לגמרי. הוא כותב: "ועל דעתי זו מצות עשה היא, יצוה אותם שישבו בארץ ויירשו אותה, כי הוא נתנה להם, ולא ימאסו בנחלת ה'".</p>
+<p>לדבריו, אילו עלה על דעת ישראל ללכת ולכבוש ארץ אחרת ולהתיישב בה במקום ארץ ישראל, היו עוברים על מצוות עשה. וכל מה שהפליגו חז״ל במעלת הישיבה בארץ ישראל, ובחומרת היציאה ממנה – הכול נובע מהמצווה הזו.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: לציבור או ליחיד? ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לציבור או ליחיד?</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כבר כאן עולה שאלה גדולה, שכל הסוגיה תלויה בה: על מי נאמרה המצווה? "והורשתם את הארץ" נשמע כמו ציווי לעם כולו – לכבוש, לרשת, להתיישב כאומה. האם יש בזה גם מצווה על אדם יחיד, שיקום ויעלה לארץ לבדו?</p>
+<p>לשאלה הזו יש השלכה עצומה. במשך כל דורות הגלות העם כולו לא יכול היה לעלות. לא נתנו לנו. יחידים עלו: משפחה אחת, עוד שבעים, עוד מאה. אם המצווה מוטלת רק על הציבור, ייתכן שבכל הדורות האלה לא הייתה מצווה כלל – כי הציבור לא היה מסוגל לקיים אותה. אם היא מוטלת גם על כל יחיד, כל יהודי שיכול לעלות מחויב בה.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: &quot;ולא נעזבנה ביד זולתנו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;ולא נעזבנה ביד זולתנו&quot;</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהשגותיו על ספר המצוות לרמב״ם, הרמב״ן מונה את המצוות שלדעתו הרמב״ם שכח למנות. אחת מהן היא המצווה הזו. הוא כותב שנצטווינו לרשת את הארץ שנתן ה' לאבותינו, לאברהם, ליצחק וליעקב, "ולא נעזבנה ביד זולתנו מן האומות או לשממה".</p>
+<p>מעניין במיוחד איך הרמב״ן מגדיר את גבולות הארץ שנצטווינו לרשת. הוא אינו מסתפק בגבולות שבפרשת מסעי, אלא מביא את הפסוק: "בערבה בהר ובשפלה ובנגב ובחוף הים, ארץ הכנעני והלבנון, עד הנהר הגדול נהר פרת" (דברים א, ז). משמע שלדעתו המצווה כוללת את כל גבולות ההבטחה לאברהם אבינו, "מנהר מצרים עד הנהר הגדול נהר פרת".</p>
+<div class="honey-box">🍯 השאלה היכן בדיוק עוברים גבולות הארץ איננה רק שאלה היסטורית. יש לה השלכות הלכתיות גם היום, למשל לגבי אילת ומקומות אחרים בדרום.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: &quot;ישיבת ארץ ישראל שקולה כנגד כל המצוות&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;ישיבת ארץ ישראל שקולה כנגד כל המצוות&quot;</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מתוך דברי הרמב״ן עולה שהמצווה אמנם נאמרה לעם כולו, אבל יוצאת ממנה מצווה גם לכל יחיד ויחיד. לכך הוא מביא ראיה מן הספרי (פרשת ראה).</p>
+<p>מסופר על כמה תנאים, ובהם רבי יהודה בן בתירא ורבי חנניה בן אחי רבי יהושע, שהיו יוצאים לחוץ לארץ. כשהגיעו לפלטיה, נזכרו בארץ ישראל. זקפו את עיניהם, זלגו דמעותיהם, קרעו את בגדיהם וקראו את המקרא "וירשתם אתה וישבתם בה, ושמרתם לעשות את כל החקים ואת המשפטים". אמרו: ישיבת ארץ ישראל שקולה כנגד כל המצוות שבתורה.</p>
+<p>אלה היו אנשים יחידים, אחרי חורבן הבית. ובכל זאת בכו על שעזבו. מכאן, אומר הרמב״ן, שהמצווה חלה גם על היחיד ובכל הדורות.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: &quot;כל היוצא&quot;: מה נחשב יציאה? ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;כל היוצא&quot;: מה נחשב יציאה?</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרמב״ן מוסיף שמכאן גם חומרת דברי חז״ל (כתובות קי, ב): כל היוצא מארץ ישראל לחוץ לארץ כאילו עובד עבודה זרה, שנאמר בדברי דוד המלך "כי גרשוני היום מהסתפח בנחלת ה', לאמר לך עבד אלהים אחרים" (שמואל א כו, יט).</p>
+<p>מה פירוש "יוצא"? האם גם מי שנוסע לשבוע? כאן צריך לדייק. מן הלשון ומן הדוגמה של דוד נראה שמדובר במי שיוצא לגור במקום אחר. דוד לא נסע לטיול. הוא נאלץ לברוח מפני שאול, ישב שם חודשים ארוכים, ולא ידע מתי יחזור.</p>
+<p>אפשר להשוות לסוכה. בחג הסוכות הסוכה היא הדירה הקבועה, ובכל זאת מותר ללכת ממנה לבית הכנסת או לעבודה. היציאה לשעה אינה מבטלת את הדירה. כך גם בארץ ישראל: המצווה היא שהבית הקבוע יהיה כאן. (יש מחמירים שאינם יוצאים מן הארץ כלל, אך זה כבר עניין אחר.)</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: מי היה ה&quot;מגילת אסתר&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">📖</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">חידושו של ה&quot;מגילת אסתר&quot;</h2></div></div>
+<p class="chapter-intro">הרמב״ם לא מנה את המצווה, ולא הסביר למה. אחד ההסברים המפורסמים ביותר נכתב בספר שנקרא, למרבה הפלא, "מגילת אסתר".</p>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מי היה ה&quot;מגילת אסתר&quot;</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יצחק די ליאון חי במאה השש עשרה, אחרי גירוש ספרד, ונמנה על צאצאי חכמי ספרד. הוא חיבר ספר בשם "מגילת אסתר" – ולא, אין לו קשר לפורים. זהו פירוש על ספר המצוות לרמב״ם, ומטרתו העיקרית להגן על הרמב״ם מפני השגות הרמב״ן: בכל מקום שהרמב״ן שואל "למה לא מנה הרמב״ם מצווה זו", ה"מגילת אסתר" מחפש תשובה.</p>
+<p>כאן הקושיה חזקה במיוחד. הרי הרמב״ם עצמו פוסק בהלכותיו שאסור לצאת מארץ ישראל לחוץ לארץ, ומאריך במעלת הארץ. אם כן, למה לא מנה את המצווה במניין תרי״ג?</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: &quot;עד עת בא המשיח&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;עד עת בא המשיח&quot;</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תשובתו של ה"מגילת אסתר" היא חידוש עצום. הוא כותב שהרמב״ם סובר שמצוות ירושת הארץ וישיבתה לא נהגה אלא בימי משה, יהושע ודוד, וכל זמן שלא גלו ישראל מארצם. אבל לאחר שגלו מעל אדמתם, אין מצווה זו נוהגת לדורות עד עת בא המשיח.</p>
+<p class="bold-para">כלומר: לפי ה"מגילת אסתר", בזמן הגלות אין בכלל מצווה לגור בארץ ישראל.</p>
+<p>לכן הרמב״ם לא מנה אותה. מניין המצוות כולל רק מצוות שנוהגות לדורות, וזו לדעתו מצווה שמופסקת מאז החורבן.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: השבועה: &quot;שלא יעלו בחומה&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">השבועה: &quot;שלא יעלו בחומה&quot;</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה מקורו? ה"מגילת אסתר" מביא את דברי הגמרא בסוף מסכת כתובות (קיא, א). על הפסוק החוזר בשיר השירים, "השבעתי אתכם בנות ירושלם", דרשו חז״ל ששלוש שבועות השביע ה' את העולם, ואחת מהן שלא יעלו ישראל "בחומה".</p>
+<p>לכן, כותב ה"מגילת אסתר", בזמן הזה אסור לנו ללכת לכבוש את הארץ בכוח מיד האומות. ומה שאמרו חז״ל שכיבוש הארץ הוא מלחמת מצווה, ומה שהפליגו בשבח הדירה בארץ – זה דווקא בזמן שבית המקדש קיים, או כשאין שעבוד מלכויות. אבל עכשיו, אין מצווה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: למה דווקא &quot;חומה&quot;? ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה דווקא &quot;חומה&quot;?</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה נקראת עלייה בכוח "עלייה בחומה"? אפשר להבין זאת מלשון הנביא יואל, המתאר צבא כובש: "כגבורים ירצון, כאנשי מלחמה יעלו חומה" (יואל ב, ז).</p>
+<p>בעולם העתיק כל עיר הוקפה חומה. הגיבורים שרצו לכבוש עיר נתקלו קודם כול בחומה, והיו מטפסים עליה בסולמות ובחבלים, נאחזים בה ומתגברים על המגינים. "לעלות בחומה" היה הביטוי למבצע צבאי בכוח הזרוע.</p>
+<p>עד לפני כמאה וחמישים שנה, גם בירושלים כולם גרו בתוך החומות, ופחדו לצאת מהן. כשהוקמו השכונות הראשונות מחוץ לחומות – משכנות שאננים של מונטיפיורי ונחלת שבעה – כמעט אף אחד לא רצה לגור שם, אפילו בחינם. רבי יוסף ריבלין יצא לגור מחוץ לחומות במסירות נפש, ושילם על כך מחיר כבד, ורק לאט לאט הצטרפו אליו אחרים. היום? "פרזות תשב ירושלם" (זכריה ב, ח) – העיר כולה מחוץ לחומות.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: הכלל של הרמב״ם ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">❓</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הקושיה שכולם שואלים</h2></div></div>
+<p class="chapter-intro">על חידושו של ה"מגילת אסתר" עומדת קושיה גדולה, שהעלו רבים, ובהם הרב עובדיה יוסף.</p>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הכלל של הרמב״ם</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהקדמה לספר המצוות כותב הרמב״ם "שורשים" – כללים שלפיהם הוא מונה את המצוות. השורש השלישי קובע: אין מונים מצוות שאינן נוהגות לדורות.</p>
+<p>למשל, לפני מתן תורה נצטוו ישראל "והגבלת את העם סביב" – שלא לעלות להר סיני; ונאמר להם "היו נכנים לשלשת ימים, אל תגשו אל אשה" (שמות יט, טו). אלה ציוויים מן התורה, אבל הם נאמרו לשעה אחת, לפני מעמד הר סיני, ולא יחזרו לעולם. לכן אינם נמנים בתרי״ג.</p>
+<p>לעומת זאת, מצווה שנוהגת לדורות אלא שאי אפשר לקיים אותה מחמת מניעה חיצונית – נמנית. אפשר להמחיש זאת במצוות מחיית עמלק: היא קיימת גם היום, אלא שאיננו יודעים מי הוא עמלק. הבעיה טכנית, והמצווה במקומה עומדת.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: ומה עם בית המקדש? ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ומה עם בית המקדש?</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן מגיעה הקושיה, כפי שמנסח אותה הרב עובדיה יוסף בתשובה שאמר באחד מכנסי "תורה שבעל פה": דברי ה"מגילת אסתר" מופלאים מאוד. הרי הרמב״ם מנה מצוות רבות שאינן נוהגות בזמן הזה, כמו מצוות עשה לבנות את בית המקדש – "ועשו לי מקדש" (שמות כה, ח) – שתתקיים על ידי מלך המשיח, וכן את כל מצוות הקרבנות.</p>
+<p>אם הרמב״ם מונה את בניין המקדש, אף על פי שאינו נוהג עד ביאת המשיח, מדוע לא ימנה גם את כיבוש הארץ ויישובה, שגם הם ייעשו בימות המשיח? מה ההבדל בין מקדש לבין ארץ ישראל?</p>
+<p>זו קושיה עצומה, ויש שנשארו בה בלא תירוץ.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: שני סוגים של &quot;לא נוהג&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שני סוגים של &quot;לא נוהג&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>צריך לזכור שה"מגילת אסתר" היה גאון עצום, ולא נעלמה ממנו קושיה פשוטה כזו. הוא ראה היטב שהרמב״ם מונה את המקדש ואת הקרבנות. אם כן, מה חשב?</p>
+<p>בחיבור מקיף שסיכם את כל הסוגיה מובא תירוץ יפה מאוד: יש שני סוגים של מצווה שאינה מתקיימת.</p>
+<ul class="story-list"><li><strong>בית המקדש</strong> – המצווה נוהגת תמיד. היא קיימת גם היום, עכשיו. אלא שיש מניעה טכנית: איננו יודעים בוודאות את מקום המזבח, אין לנו מלך, חסרים פרטים רבים. זו בעיה בביצוע, לא בחיוב.</li><li><strong>ישיבת ארץ ישראל</strong> – המצווה מלכתחילה ניתנה רק לזמנים מסוימים. כשה' פותח את הדרך – היא חלה. כשה' גוזר גלות – היא פשוט איננה.</li></ul>
+<p class="bold-para">מצווה שנולדה עם תנאי של זמן – אינה נמנית. מצווה קבועה שנתקלת במכשול – נמנית.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: הראיה מבית שני ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הראיה מבית שני</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלה אחת מבהירה את ההגדרה: האם בימי בית שני נהגה מצוות ישיבת ארץ ישראל? הרי הם לא היו בימי משה, יהושע ודוד, וגם לא בימות המשיח.</p>
+<p>התשובה היא כן. ולמה? כי כורש מלך פרס נתן רשות מפורשת: כל מי שרוצה יכול לעלות. לא היה צורך לעלות "בחומה" – הדרך נפתחה ברשות.</p>
+<p>מכאן ההגדרה המדויקת של שיטת ה"מגילת אסתר": זוהי מצווה שפעם נוהגת ופעם אינה נוהגת. כשה' נותן לעם ישראל אפשרות לעלות ברשות האומות – המצווה חלה. כשאין אפשרות כזו – אין מצווה.</p>
+<p>ואפשר שזה גם עומק קריאתו בפסוק "והורשתם את הארץ וישבתם בה": הירושה והישיבה הן מצווה אחת. אם אי אפשר לרשת – אין גם מצווה לשבת.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: דור המדבר: אין מצווה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">⛵</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">המעפילים: אז והיום</h2></div></div>
+<p class="chapter-intro">פעמיים בהיסטוריה היו מעפילים לארץ ישראל. ההבדל ביניהם מאיר את השיטה כולה.</p>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">דור המדבר: אין מצווה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי חטא המרגלים גזר ה' שדור המדבר לא ייכנס לארץ. האם באותה שעה הייתה לאותו דור מצוות יישוב ארץ ישראל? ודאי שלא. ולא משום שהייתה "בעיה טכנית" כמו בבית המקדש, אלא משום שה' סגר את הדלת. המצווה פשוט לא חלה עליהם.</p>
+<p>לכן כשהמעפילים ניסו לעלות בכל זאת, אמר להם משה: "והוא לא תצלח. אל תעלו כי אין ה' בקרבכם" (במדבר יד, מא–מב). ואכן נכשלו.</p>
+<p>זה בדיוק מה שהבין ה"מגילת אסתר" לגבי הגלות: בזמן שה' סוגר את הארץ, אין זו מצווה שאי אפשר לקיים אלא מצווה שאינה קיימת.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: &quot;והיא לא תצלח&quot; – הפעם ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;והיא לא תצלח&quot; – הפעם</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מובא בשם רבי צדוק הכהן מלובלין דיוק נפלא בפסוק הזה. משה אמר "והוא לא תצלח" – זו, העלייה הזו, לא תצליח. משמע שתבוא עלייה אחרת של מעפילים, ואותה עלייה תצליח.</p>
+<p>ובאמת, מאז המעפילים של דור המדבר ועד המאה העשרים, לא היה בהיסטוריה היהודית מאורע שנקרא "העפלה". ואז, בשנות הארבעים, כשהבריטים סגרו את שערי הארץ, יצאו אלפי יהודים בספינות רעועות והעפילו לחופי הארץ, למרות כל המכשולים.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: סן רמו: הרשות שניתנה ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">סן רמו: הרשות שניתנה</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נשאלת השאלה: האם המעפילים של שנות הארבעים עברו על השבועה "שלא יעלו בחומה"? הרי הם עלו בכוח, נגד רצון הבריטים, ולעיתים אף נאבקו בהם.</p>
+<p>תשובה מעניינת עולה מדברי בעל "משך חכמה", רבי מאיר שמחה מדווינסק. הוא כתב את דבריו כבר אחרי ועידת סן רמו (תר״פ, 1920), שבה אישרו מעצמות העולם את הצהרת בלפור ונתנו רשות להקים בית לאומי ליהודים בארץ ישראל. לדבריו, ברגע שהמלכויות נתנו רשות, נסתלק החשש מן השבועה.</p>
+<p>ואחר כך? הבריטים חזרו בהם וסגרו את השערים. אבל לפי דרך זו, כיוון שפקע האיסור – הוא אינו חוזר. ה' הוא שסובב שהעולם ייתן רשות, ומאותו רגע הדלת נחשבת פתוחה.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: &quot;עד עת בא המשיח&quot; – מה הכוונה? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🕊️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">המסקנה: היום גם ה&quot;מגילת אסתר&quot; מודה</h2></div></div>
+<p class="chapter-intro">וכאן מגיע החידוש הגדול: השיטה היחידה שאמרה שאין מצווה – לפי ההגדרה שלה עצמה – מחייבת היום לעלות.</p>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;עד עת בא המשיח&quot; – מה הכוונה?</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ה"מגילת אסתר" כתב שהמצווה פוסקת "עד עת בא המשיח". אבל ראינו שבימי בית שני היא נהגה, אף שלא היה משיח. אם כן, המשיח איננו התנאי עצמו. התנאי הוא שאפשר לעלות ברשות, בלי "לעלות בחומה".</p>
+<p>למה בכל זאת כתב "עד עת בא המשיח"? פשוט מאוד: במשך כל הדורות היה ברור לכולם שהדרך היחידה שבה יחזור עם ישראל לארצו היא ביאת המשיח. איש לא העלה על דעתו – לא דתיים ולא אחרים – שהעמים יתנו רשות, והעם ישוב לארצו עוד לפני שיבוא משיח.</p>
+<p>אבל לבורא עולם יש דרכים רבות, והוא בחר לבנות את ימות המשיח בהדרגה, שלב אחר שלב.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: המדינה שקמה בהצבעה ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">המדינה שקמה בהצבעה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכ״ט בנובמבר 1947 התכנסו אומות העולם והצביעו ברוב של שני שלישים על הקמת מדינה יהודית בארץ ישראל. זה מאורע כמעט חסר תקדים: עמי העולם, באסיפה אחת, נתנו רשות לעם ישראל לשוב לארצו ולהקים בה בית.</p>
+<p>מאז – אין עוד מניעה. מי שרוצה לעלות לא נתקל בחומה. אדרבה: מחכים לו בנמל התעופה, נותנים לו סל קליטה, עוזרים לו להתיישב. יש מתנגדים פה ושם – תמיד יש – אבל אין שום שלטון שאוסר על יהודים לבוא.</p>
+<p class="bold-para">אם התנאי של ה"מגילת אסתר" הוא רשות האומות – התנאי התקיים.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: אין היום דעה שחולקת ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אין היום דעה שחולקת</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן המסקנה, והיא מפליאה: הרמב״ן ורוב הראשונים סוברים שהמצווה נוהגת תמיד. ה"מגילת אסתר", שהייתה הדעה העיקרית שאמרה שאין מצווה בזמן הגלות, אמרה זאת רק לזמן שבו הגויים לא נתנו רשות. היום, כשהרשות ניתנה, גם לשיטתו יש מצווה.</p>
+<p>יוצא שבימינו, לפי כל הדעות, יש מצווה לשבת בארץ ישראל. אין היום דעה שחולקת.</p>
+<div class="honey-box">🍯 השאלה כבר איננה "האם יש מצווה", אלא "האם אני שומע את הקריאה".</div>
+<p>ה' פתח את השערים לרווחה, והוא קורא לכל אחד ואחד: עלו, ורשו את הארץ.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
