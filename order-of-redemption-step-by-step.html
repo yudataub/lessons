@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌱 מגדיל ישועות: סדר הגאולה שלב אחר שלב</title>
+<meta name="description" content="הגמרא מסדרת את שלבי הגאולה לפי ברכות שמונה עשרה, ומלמדת שאפשר שהגאולה תבוא כמו ענני שמים ואפשר שתבוא כעני רוכב על חמור. כאן לומדים איך לזהות באיזה שלב אנחנו, ולמה ההבנה הזו נותנת כוח ושמחה במקום ייאוש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 28.11.2026 🍯</div>
+  <h1 class="hero-title">🌱 מגדיל ישועות: סדר הגאולה שלב אחר שלב</h1>
+  <p class="hero-subtitle">הגמרא מסדרת את שלבי הגאולה לפי ברכות שמונה עשרה, ומלמדת שאפשר שהגאולה תבוא כמו ענני שמים ואפשר שתבוא כעני רוכב על חמור. כאן לומדים איך לזהות באיזה שלב אנחנו, ולמה ההבנה הזו נותנת כוח ושמחה במקום ייאוש.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/fYML1nHrqLM" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🗺️ מפת הגאולה שבתוך התפילה</a><ul class="toc-stories"><li><a href="#story-1">שמונה עשרה ברכות, שמונה עשרה שלבים</a></li><li><a href="#story-2">קודם כול: הארץ פורחת</a></li><li><a href="#story-3">גאולה, ועדיין יש רשעים</a></li><li><a href="#story-4">הצדיקים, ירושלים, ובית דוד</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🏛️ קודם המקדש, ואחר כך המשיח?</a><ul class="toc-stories"><li><a href="#story-5">על מה מתפללים ב&quot;ולירושלים&quot;?</a></li><li><a href="#story-6">הירושלמי, והשיר שכולם שרים</a></li><li><a href="#story-7">אל תנסה לדמיין</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🫏 ענני שמים או חמור?</a><ul class="toc-stories"><li><a href="#story-8">&quot;אחכה לו בכל יום שיבוא&quot;</a></li><li><a href="#story-9">שני פסוקים, שתי דרכים</a></li><li><a href="#story-10">לכן מחכים בכל יום</a></li><li><a href="#story-11">&quot;טועים רבים בחושבם&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">⚡ גם בדרך האיטית יש רגעים של פתאום</a><ul class="toc-stories"><li><a href="#story-12">&quot;ופתאום יבוא אל היכלו&quot;</a></li><li><a href="#story-13">שישה ימים</a></li><li><a href="#story-14">כמו בגאולת מצרים: דווקא על ידי הרשעים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🌿 שלושה רמזים בתפילה ובשירה</a><ul class="toc-stories"><li><a href="#story-15">מגדיל ומגדול</a></li><li><a href="#story-16">למה מגדול דווקא בשבת?</a></li><li><a href="#story-17">צמח דוד</a></li><li><a href="#story-18">שיר המעלות: חולמים וגם מבקשים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🌅 למה הגאולה לא באה בבת אחת?</a><ul class="toc-stories"><li><a href="#story-19">כמו אור השחר</a></li><li><a href="#story-20">מאתיים שנה זה לא הסתנוורות</a></li><li><a href="#story-21">למה לא דיברו על זה בכל הדורות?</a></li><li><a href="#story-22">אחת, שתיים, שלוש – כבר קרה</a></li><li><a href="#story-23">בחיפזון, או לא בחיפזון?</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מפת הגאולה שבתוך התפילה</h2></div></div>
+<p class="chapter-intro">התלמוד הירושלמי אומר שהגאולה באה "קמעא קמעא". התלמוד הבבלי הולך צעד אחד הלאה: הוא מתאר את סדר השלבים עצמו.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שמונה עשרה ברכות, שמונה עשרה שלבים</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל אדם רוצה לדעת: איך תיראה הגאולה? באיזה שלב אנחנו נמצאים? מה יבוא אחר כך? הגמרא במסכת מגילה (יז, ב) נותנת תשובה מפתיעה: התשובה נמצאת בסידור, בתפילה שאנחנו אומרים שלוש פעמים ביום.</p>
+<p>אנשי כנסת הגדולה סידרו את ברכות האמצע של תפילת שמונה עשרה לפי סדר הגאולה. הגמרא שואלת על כל ברכה: למה היא באה אחרי הקודמת? והתשובה בכל פעם היא – כי כך יתרחשו הדברים.</p>
+<p class="bold-para">מי שמתפלל שמונה עשרה, מתפלל בכל יום על מפת הגאולה, שלב אחר שלב.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: קודם כול: הארץ פורחת ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">קודם כול: הארץ פורחת</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השלב הראשון הוא ברכת השנים – "ברך עלינו". הגמרא שואלת: למה קיבוץ גלויות בא אחרי ברכת השנים? ועונה, שנאמר:</p>
+<blockquote>"ואתם הרי ישראל ענפכם תתנו ופריכם תשאו לעמי ישראל, כי קרבו לבוא" (יחזקאל לו, ח)</blockquote>
+<p>כשהארץ מתחילה לתת את פריה, זה הסימן שהגלויות קרבו לבוא. קודם הארץ שהייתה שוממה מתעוררת ונעשית ארץ מבורכת, ורק אחר כך – "תקע בשופר גדול לחרותנו", קיבוץ גלויות.</p>
+<p>ואחרי קיבוץ הגלויות, "השיבה שופטינו כבראשונה": חזרה של שופטים ומשפט צדק בעם ישראל.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: גאולה, ועדיין יש רשעים ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גאולה, ועדיין יש רשעים</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומה בא אחר כך? הגמרא ממשיכה: וכיוון שנעשה דין ברשעים, כלו הפושעים, וכולל זדים עמהם, שנאמר "ושבר פושעים וחטאים יחדו" (ישעיה א, כח). זו ברכת "ולמלשינים".</p>
+<p>כאן מתגלה דבר מעניין מאוד. רבים בטוחים שבגאולה כולם יהיו צדיקים, הכול יהיה טוב ונפלא מיד. אבל הגמרא מלמדת שאפשר שכבר יהיו ברכת השנים, קיבוץ גלויות ושופטים – ועדיין יהיו רשעים בעולם, וגם מלשינים ומזיקים שעושים צרות לעם ישראל.</p>
+<div class="honey-box">🍯 שלב שעוד לא הושלם איננו הוכחה שהגאולה לא התחילה. כך בדיוק תיארו אותה חז״ל מראש.</div>
+<p>יעבור זמן עד שכל הרשעה תעבור מן העולם. אבל זה שלב מאוחר יותר במפה.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: הצדיקים, ירושלים, ובית דוד ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הצדיקים, ירושלים, ובית דוד</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי שכלו המינים, מתרוממת קרן הצדיקים: "וכל קרני רשעים אגדע, תרוממנה קרנות צדיק" (תהלים עה, יא). סוף סוף אנשים מתחילים להעריך את הצדיקים ולכבד אותם. זו ברכת "על הצדיקים".</p>
+<p>היכן מתרוממת קרנם? בירושלים, שנאמר "שאלו שלום ירושלם, ישליו אהביך" (תהלים קכב, ו). ולכן הברכה הבאה היא "ולירושלים עירך ברחמים תשוב, ותשכון בתוכה כאשר דברת".</p>
+<p>ומה אחר כך? הגמרא אומרת: וכיוון שנבנית ירושלים – בא דוד. ולכן אחרי "בונה ירושלים" באה הברכה "את צמח דוד עבדך מהרה תצמיח".</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: על מה מתפללים ב&quot;ולירושלים&quot;? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🏛️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">קודם המקדש, ואחר כך המשיח?</h2></div></div>
+<p class="chapter-intro">מסדר הברכות עולה שאלה מרתקת: מה יבוא קודם – בית המקדש או מלך המשיח?</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">על מה מתפללים ב&quot;ולירושלים&quot;?</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשאדם אומר בכל יום "ולירושלים עירך ברחמים תשוב, ותשכון בתוכה כאשר דברת", על מה הוא מתפלל? שיהיו בתים בירושלים, שהעיר תהיה בנויה ומלאה? או שייבנה בה בית המקדש?</p>
+<p>המילים "ותשכון בתוכה" מכוונות לשכינה. השכינה שבה לירושלים – משמע, בית המקדש נבנה. ובהמשך הברכה: "ובנה אותה בקרוב בימינו בנין עולם". בניין עולם – זה המקדש.</p>
+<p>אם כך, פשטות הגמרא היא: קודם נבנית ירושלים ובית המקדש, ורק אחר כך "וכיוון שנבנית ירושלים – בא דוד", מגיע משיח בן דוד. אמנם אפשר לפרש אחרת, ואין זה מוכרח במאה אחוז, אבל זו משמעות הדברים הפשוטה.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: הירושלמי, והשיר שכולם שרים ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הירושלמי, והשיר שכולם שרים</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שאומר את הדברים במפורש הוא התלמוד הירושלמי (מעשר שני פרק ה, הלכה ב): בית המקדש עתיד להיבנות קודם למלכות בית דוד.</p>
+<p>וכך עולה גם מן המדרש (פסיקתא רבתי), שממנו לקוח שיר שרבים מכירים ושרים: "בשעה שמלך המשיח נגלה, בא ועומד על הגג בבית המקדש". מלך המשיח לא בונה את המקדש בשיר הזה – הוא עומד על גגו. המקדש כבר עומד כשהוא מגיע.</p>
+<p>זה מפתיע, כי רבים חושבים שהמשיח יבוא ויבנה את בית המקדש. לפי המקורות האלה, הסדר עשוי להיות הפוך.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: אל תנסה לדמיין ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אל תנסה לדמיין</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך זה יקרה? מי יבנה את בית המקדש לפני שיבוא משיח? איך יידעו את המקום המדויק? מי יחליט? הדמיון לא מסוגל לצייר את זה. אין סיכוי.</p>
+<p>אבל זו בדיוק הנקודה: הדמיון שלנו מוגבל, והקדוש ברוך הוא אינו מוגבל. לפני מאה ועשרים שנה אף אחד לא הצליח לדמיין איך עם ישראל יגיע לארצו. הרצל נפטר בגיל ארבעים וארבע, שבור ומיואש. הוא הלך לסולטן הטורקי, לאנגליה, לצרפת, לכל מי שהיה לו כוח – וכולם דחו אותו. אפילו את מדבר סיני לא רצו לתת. ההצעה לאוגנדה גרמה לפיצוץ בקונגרס, ובסוף גם היא ירדה מהפרק. הוא לא ראה שום סיכוי. גם נדיבים גדולים אמרו אז: חבל על כל שקל, אין שום סיכוי.</p>
+<p>ועברו חמישים שנה, ותראו מה קרה.</p>
+<p class="bold-para">מה שאי אפשר לדמיין, אפשר לבורא עולם לעשות.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: &quot;אחכה לו בכל יום שיבוא&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🫏</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">ענני שמים או חמור?</h2></div></div>
+<p class="chapter-intro">אם הגאולה באה בשלבים רבים כל כך, איך אפשר לומר "אחכה לו בכל יום שיבוא"? התשובה נמצאת בגמרא אחת מפורסמת.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;אחכה לו בכל יום שיבוא&quot;</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בסוף הסידור, אצל אשכנזים וספרדים כאחד, מופיעים שלושה עשר עיקרי האמונה. אחד מהם: "אני מאמין באמונה שלמה בביאת המשיח, ואף על פי שיתמהמה, עם כל זה אחכה לו בכל יום שיבוא".</p>
+<p>כאן עולה קושיה גדולה. אם הגמרא מתארת שלבים כה רבים – ברכת השנים, קיבוץ גלויות, שופטים, כליון הרשעים, ירושלים, בית המקדש – ורק בסוף בא דוד, איך אפשר לחכות לו בכל יום? אולי אנחנו רחוקים עוד הרבה מאוד!</p>
+<p>התשובה היא שהסדר הזה איננו גזירה יחידה. יש יותר מדרך אחת שבה הגאולה יכולה להגיע.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: שני פסוקים, שתי דרכים ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שני פסוקים, שתי דרכים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת סנהדרין (צח, א) מביאה את דברי רבי יהושע בן לוי, שהקשה בין שני פסוקים. בדניאל כתוב: "וארו עם ענני שמיא כבר אנש אתה" (דניאל ז, יג) – המשיח בא עם ענני השמים, במהירות של ענן שנישא ברוח. ובזכריה כתוב: "עני ורכב על חמור" (זכריה ט, ט).</p>
+<p>מי שרכב פעם על חמור יודע: הוא הולך לאט. צעד ועוד צעד ועוד צעד. אפשר לדחוק בו, והוא ממשיך באותו קצב.</p>
+<p>אז איך יבוא המשיח – כמו ענן או כמו חמור? הגמרא עונה: זכו – עם ענני שמיא; לא זכו – עני ורוכב על חמור.</p>
+<p>וכך גם בפסוק "בעתה אחישנה" (ישעיה ס, כב): זכו – אחישנה, הכול מהר; לא זכו – בעתה, הכול בזמנו, לאט לאט.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: לכן מחכים בכל יום ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לכן מחכים בכל יום</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו מובן איך אפשר לחכות בכל יום. סדר השלבים הארוך מתאר את הגאולה ב"לא זכו" – הגאולה שבאה "בעתה", כעני רוכב על חמור. אבל בכל רגע אפשר שנזכה, ואז הכול יכול לקרות במהירות עצומה, כמו ענני שמים.</p>
+<p>שתי האפשרויות פתוחות. כשאין זכות מיוחדת, הגאולה מתקדמת שלב אחר שלב. וכשעם ישראל זוכה – היא יכולה לדלג ולרוץ.</p>
+<div class="honey-box">🍯 ההמתנה בכל יום איננה תמימות. היא אמונה שבכל יום יכולה לבוא הזכות שתהפוך את החמור לענן.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: &quot;טועים רבים בחושבם&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;טועים רבים בחושבם&quot;</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי צבי הירש קלישר, מגדולי הרבנים שעוררו לפני כמאה וחמישים שנה ליישוב הארץ, כתב בספרו דברים חריפים: טועים רבים בחושבם שאנחנו יושבים בשלווה, כל אחד בביתו, ופתאום ייפתחו שערי הרחמים, ייעשו מופתים בשמים ובארץ, וכל נבואות הנביאים יתקיימו בבת אחת.</p>
+<p>לא כן, הוא אומר. הביטו בגאולת בית שני. אחרי שבעים שנות גלות בבל, שהיו ידועות מראש, כמה היה צריך דניאל להתאמץ, וכמה עמל נחמיה, כדי שהגאולה תתקדם בדרך טבעית. הם לא אמרו "ה' כבר ידאג". נחמיה עמד לפני המלך וביקש, התחנן, תכנן ובנה.</p>
+<p class="bold-para">מכאן, כתב, עלינו לעשות את ההשתדלות שלנו, והגאולה תבוא לאט לאט, שלב אחר שלב.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: &quot;ופתאום יבוא אל היכלו&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">⚡</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">גם בדרך האיטית יש רגעים של פתאום</h2></div></div>
+<p class="chapter-intro">אם הגאולה באה לאט, מה פירוש הפסוק "ופתאום יבוא"?</p>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;ופתאום יבוא אל היכלו&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש מי שמקשים על כל הרעיון של גאולה בשלבים מן הפסוק בנביא מלאכי:</p>
+<blockquote>"ופתאם יבוא אל היכלו האדון אשר אתם מבקשים" (מלאכי ג, א)</blockquote>
+<p>הנה כתוב "פתאום"! אם כך, איך אפשר לומר שהגאולה תבוא לאט לאט?</p>
+<p>אפשר לענות שהפסוק מדבר על "זכו" – על הגאולה המהירה. אבל יש תשובה עמוקה יותר: גם כשהגאולה באה "בעתה", לאט לאט, כעני רוכב על חמור – יש בתוכה שלבים מסוימים שקורים פתאום.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: שישה ימים ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שישה ימים</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>קחו לדוגמה את מלחמת ששת הימים. לפני המלחמה שרר בארץ פחד נורא. איש לא העלה על דעתו שעוד שבוע נעמוד ליד הכותל המערבי. ובתוך שישה ימים – הכותל, הר הבית, יהודה ושומרון. מעבר אדיר, בבת אחת.</p>
+<p>מסופר שבעיתון של גויים התנוססה אז כותרת מן התורה: "אנוסה מפני ישראל, כי ה' נלחם להם במצרים" (שמות יד, כה). אפילו הם ראו את היד.</p>
+<p>זה "ופתאום יבוא" בתוך תהליך של "בעתה". הדרך הכללית איטית, אבל מדי פעם יש קפיצה גדולה שאיש לא חלם עליה. ולכן גם הפסוק "כימי צאתך מארץ מצרים אראנו נפלאות" (מיכה ז, טו) אינו סותר: בתוך הגאולה ההדרגתית יופיעו גם נפלאות כמו של יציאת מצרים.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: כמו בגאולת מצרים: דווקא על ידי הרשעים ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כמו בגאולת מצרים: דווקא על ידי הרשעים</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש עוד צד שבו הגאולה שלנו דומה ליציאת מצרים. במצרים, הגזירה של פרעה עצמה היא שהביאה את הגאולה: בגללה הושם משה בתיבה, ובגללה גדל בבית פרעה – וכך הוכשר להיות הגואל.</p>
+<p>כך גם בגאולה האחרונה. פעמים רבות דווקא מעשי הרשעים, מה שנראה כצרה, הם שגורמים לגאולה להתקדם. גם זה "כימי צאתך מארץ מצרים": אותה יד נעלמה שהופכת את הרע עצמו לכלי של ישועה.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: מגדיל ומגדול ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🌿</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">שלושה רמזים בתפילה ובשירה</h2></div></div>
+<p class="chapter-intro">הרעיון של גאולה שצומחת שלב אחר שלב איננו רק בגמרא. הוא שזור במילים שאנחנו אומרים כל יום.</p>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מגדיל ומגדול</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בסוף ברכת המזון אנחנו אומרים בימי חול "מגדיל ישועות מלכו", ובשבת וביום טוב – "מגדול ישועות מלכו". המקור לשני הנוסחים: שירת דוד מופיעה פעמיים בתנ״ך. בתהלים כתוב "מגדל ישועות מלכו" (תהלים יח, נא), ובספר שמואל – "מגדול ישועות מלכו" (שמואל ב כב, נא).</p>
+<p>המדרש (שוחר טוב) מסביר: לפי שאין הגאולה באה לישראל בבת אחת אלא קמעא קמעא – "מגדיל", שהיא מתגדלת והולכת. הקדוש ברוך הוא מגדיל את הישועה: עוד ישועה, ועוד ישועה, ועוד אחת. ובסוף, כשמסתכלים על הכול יחד, רואים שנבנה "מגדול" – מגדל ענק.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: למה מגדול דווקא בשבת? ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה מגדול דווקא בשבת?</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה בחול אומרים "מגדיל" ובשבת "מגדול"? כל השבוע אדם עמל ומתקדם צעד אחר צעד לקראת השבת. בשבת הוא מגיע אל המנוחה, אל השלמות. השבת היא מעין עולם הבא, מעין הגאולה השלמה.</p>
+<p>בחול אנחנו חיים מצד האדם העובד – ומה שאנחנו רואים הוא "מגדיל": עוד טיפה ועוד טיפה. בשבת אנחנו מביטים מצד הקדוש ברוך הוא – ואצלו המגדל כבר עומד מוכן, שלם. רק שאי אפשר להביא אותו לבני אדם בבת אחת, כי עוד אינם מסוגלים לקבל. לכן הוא מגיע אלינו בדמות "מגדיל".</p>
+<div class="honey-box">🍯 בכל צעד קטן של ישועה, כדאי לזכור: אצל בורא עולם המגדל כבר בנוי.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: צמח דוד ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">צמח דוד</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתפילה אנחנו מבקשים "את צמח דוד עבדך מהרה תצמיח". המשיח נקרא בפי הנביאים "צמח": "הנה איש צמח שמו ומתחתיו יצמח" (זכריה ו, יב); "והקמתי לדוד צמח צדיק" (ירמיה כג, ה). למה דווקא צמח?</p>
+<p>כי הגאולה באה כמו צמח. כל אחד יודע: אין זורעים היום ומקבלים מחר עץ ענק. זורעים זרע באדמה, ובהתחלה לא רואים כלום. אחר כך מבצבץ נבט קטן, ואחריו גבעול, ענפים, עלים, ובסוף פירות. שלב ועוד שלב ועוד שלב.</p>
+<p class="bold-para">הגאולה איננה בניין שנוחת מן השמים, אלא עץ שצומח מן האדמה.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: שיר המעלות: חולמים וגם מבקשים ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שיר המעלות: חולמים וגם מבקשים</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ב"שיר המעלות" שלפני ברכת המזון יש דבר מוזר. בהתחלה נאמר: "בשוב ה' את שיבת ציון היינו כחלמים... הגדיל ה' לעשות עמנו, היינו שמחים". כבר חזרנו, כבר שמחים. ופתאום, באמצע המזמור: "שובה ה' את שביתנו כאפיקים בנגב" (תהלים קכו). כאילו חוזרים אחורה ומבקשים שוב שישובו השבויים.</p>
+<p>איפה נמצא המשורר – בגלות או בגאולה? בשתיהן. הוא מתאר תקופה כמו שלנו: חצי מעם ישראל כבר שב לציון, ואנחנו שמחים ומודים. ומצד שני, חלק גדול עדיין רחוק, ורבים מהם הולכים ומתבוללים. מי שיש לו קרובים בחוץ לארץ יודע כמה זה כואב.</p>
+<p>לכן אנחנו מבקשים "כאפיקים בנגב": כמו נחל במדבר, שבשעת שטפון הוא מתמלא בבת אחת במים רבים – כך שישובו כולם, מהר.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: כמו אור השחר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌅</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">למה הגאולה לא באה בבת אחת?</h2></div></div>
+<p class="chapter-intro">ראינו שהגאולה באה שלב אחר שלב. אבל למה? ואיך להתייחס לזה כדי שזה יוסיף לנו כוח ולא ייאוש?</p>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">כמו אור השחר</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המדרש תנחומא מסביר: כשהקדוש ברוך הוא נגלה לישראל בגאולה, הוא אינו נגלה בבת אחת, לפי שאינם יכולים לעמוד בטובה גדולה כל כך בפעם אחת. אילו גילה להם את כל טובו בבת אחת – לא היו יכולים לשאת אותה.</p>
+<p>המדרש לומד זאת מיוסף ואחיו: כשאמר להם "אני יוסף", "ולא יכלו אחיו לענות אתו כי נבהלו מפניו" (בראשית מה, ג). אם מגילוי של יוסף נבהלו כך, כל שכן מגילוי של הקדוש ברוך הוא.</p>
+<p>זה כמו אור השחר. אילו השמש הייתה זורחת בבת אחת בכל עוצמתה מתוך חושך מוחלט, האדם היה מסתנוור. לכן האור עולה לאט לאט, והעין מתרגלת. כך גם הגאולה: קודם הגשמיות – הארץ, קיבוץ הגלויות – ורק אחר כך הרוחניות וגילוי כבוד ה'.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: מאתיים שנה זה לא הסתנוורות ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מאתיים שנה זה לא הסתנוורות</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הטעם הזה כתוב כבר בספריו של הרב קלישר ושל אחרים בתחילת הדרך. אבל בימינו קשה להסתפק בו.</p>
+<p>הגאולה התחילה עוד בשנת תק״ע (1810), כשתלמידי הגר״א עלו לארץ. מאז עברו יותר ממאתיים שנה. אילו הכול היה קורה בשנה, בחודש, בשבועיים – מובן שהיה מסנוור. אבל מאתיים שנה? אף אחד מאיתנו לא הסתנוור. אפילו ששת הימים לא סנוורו אותנו.</p>
+<p>כנראה יש כאן טעם עמוק הרבה יותר, שקשור לטבע עצמו: גאולה שבאה בדרך הטבע ומשנה אותו מבפנים. זה כבר נושא בפני עצמו.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: למה לא דיברו על זה בכל הדורות? ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">למה לא דיברו על זה בכל הדורות?</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דבר מעניין: במשך כל הדורות כמעט לא דיברו על הגמרות האלה. תמיד דיברו על המשיח שבא ברגע אחד, "פתאום", כמו בפסח – בלילה אחד במצרים, ובבוקר בחוץ. למה?</p>
+<p>כי בזמן הגלות הרעיון של גאולה איטית היה מביא ייאוש. אילו היו אומרים לאנשים בבית הכנסת לפני מאתיים שנה: "קודם הארץ תפרח, אחר כך יבואו לאט לאט, ועדיין יהיו רשעים, ובית המקדש עוד רחוק" – מה היו שומעים? הארץ שוממה, אין בה כלום. מתי זה כבר יקרה? אולי כשאהיה סבא?</p>
+<p>ולכן רבי צבי הירש קלישר הפך את הגישה. בזמנו, האמונה ב"פתאום" גרמה לאנשים לשבת ולחכות בלי לעשות דבר. אמר להם: יש אפשרות נוספת, ועכשיו חשוב ללמד אותה – כי אפשר כבר להתחיל.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: אחת, שתיים, שלוש – כבר קרה ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אחת, שתיים, שלוש – כבר קרה</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היום ההבדל עצום. מי שלא נמצא בתהליך, ושומע שהגאולה רחוקה – מתייאש. אבל מי שרואה שהוא באמצע התהליך, ששלבים אחד, שתיים ושלוש כבר קרו לנגד עיניו – מרגיש אושר ושמחה גדולים.</p>
+<p>הארץ פורחת – ברכת השנים התקיימה. מיליוני יהודים התקבצו – "תקע בשופר גדול" מתגשם. מי שרואה זאת אומר: אם אחת, שתיים ושלוש כבר קרו, בעזרת ה' גם ההמשך יקרה.</p>
+<p class="bold-para">ידיעת סדר הגאולה הופכת את ההמתנה מייאוש לשמחה, ומעייפות לכוח להמשיך.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: בחיפזון, או לא בחיפזון? ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">בחיפזון, או לא בחיפזון?</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ונשארת שאלה אחת, שפותחת דלת לעומק נוסף. ישעיה הנביא מתאר את הגאולה העתידה:</p>
+<blockquote>"מה נאוו על ההרים רגלי מבשר משמיע שלום, מבשר טוב משמיע ישועה, אמר לציון מלך אלקיך" (ישעיה נב, ז)</blockquote>
+<p>וממשיך: "כי לא בחפזון תצאו ובמנוסה לא תלכון, כי הלך לפניכם ה' ומאספכם אלקי ישראל" (ישעיה נב, יב).</p>
+<p>בפסח אנחנו אוכלים מצה כדי לזכור "כי בחפזון יצאת מארץ מצרים" (דברים טז, ג) – הבצק לא הספיק להחמיץ. והגאולה האחרונה מובטחת דווקא "לא בחיפזון". מה עדיף? אם החיפזון הוא מעלה – למה ההבטחה היא לגאולה בלי חיפזון? ואם הגאולה האיטית היא דווקא המעלה – מה זה אומר על כל מה שראינו?</p>
+<div class="honey-box">🍯 התשובה לשאלה הזו מגלה שהגאולה ההדרגתית איננה פשרה ואיננה עונש, אלא מעלה מיוחדת. על כך בספר "לא בחיפזון: למה הגאולה שלנו מגיעה לאט לאט".</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
