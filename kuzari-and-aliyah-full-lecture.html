@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📖 הכוזרי ומצוות העלייה: מ&quot;ביישת אותי&quot; עד &quot;חיי נשמות אויר ארצך&quot;</title>
+<meta name="description" content="הרצאה אחת שלמה על שיטת ספר הכוזרי: השאלה החריפה של מלך כוזר והחבר שאינו מתרץ, הלקח מימי עזרא, השכינה הנסתרת שבאוויר הארץ, ההיתר להיכנס לסכנה בשביל העלייה, והקשר בין אהבת ה׳ לקיבוץ גלויות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 הרצאה · 28.11.2026 🍯</div>
+  <h1 class="hero-title">📖 הכוזרי ומצוות העלייה: מ&quot;ביישת אותי&quot; עד &quot;חיי נשמות אויר ארצך&quot;</h1>
+  <p class="hero-subtitle">הרצאה אחת שלמה על שיטת ספר הכוזרי: השאלה החריפה של מלך כוזר והחבר שאינו מתרץ, הלקח מימי עזרא, השכינה הנסתרת שבאוויר הארץ, ההיתר להיכנס לסכנה בשביל העלייה, והקשר בין אהבת ה׳ לקיבוץ גלויות.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-23 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/__3nxT48ww4" target="_blank" rel="noopener">🎬 חלק א ביוטיוב: ביישת אותי, מלך כוזר</a> <a class="video-btn" href="https://youtu.be/VF62npN6Z4A" target="_blank" rel="noopener">🎬 חלק ב ביוטיוב: חיי נשמות אויר ארצך</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">📜 ספר שארץ ישראל היא הבריח שלו</a><ul class="toc-stories"><li><a href="#story-1">מה כתב היעב״ץ על ספר הכוזרי</a></li><li><a href="#story-2">והכול הולך אחר החיתום</a></li><li><a href="#story-3">שני מקומות בספר</a></li><li><a href="#story-4">לכל עץ יש את המקום שלו</a></li><li><a href="#story-5">פריחה של תורה שלא הייתה כמותה</a></li><li><a href="#story-6">גם במדע, וגם בעיני העמים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">👑 ביישת אותי, מלך כוזר</a><ul class="toc-stories"><li><a href="#story-7">אם כך, למה אתה כאן?</a></li><li><a href="#story-8">האבות בחרו בארץ כשלא היה בה כלום</a></li><li><a href="#story-9">הרבה תירוצים היו אפשריים</a></li><li><a href="#story-10">&quot;ביישת אותי&quot;</a></li><li><a href="#story-11">התשובות שנתנו גדולי ישראל</a></li><li><a href="#story-12">היום, ברוך ה׳, הכול פתוח</a></li><li><a href="#story-13">שלוש השבועות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🚪 ימי עזרא: חומה או דלת</a><ul class="toc-stories"><li><a href="#story-14">החטא שמנע את השכינה</a></li><li><a href="#story-15">&quot;אני שונא אתכם&quot;</a></li><li><a href="#story-16">חומה או דלת</a></li><li><a href="#story-17">אני ישנה ולבי ער</a></li><li><a href="#story-18">שראשי נמלא טל</a></li><li><a href="#story-19">פשטתי את כותנתי</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">✨ כפי ההכנה, כך השפע</a><ul class="toc-stories"><li><a href="#story-20">מצווה שמשפיעה לפי ההכנה</a></li><li><a href="#story-21">שתי כיתות באותו גיל</a></li><li><a href="#story-22">כך גם הציבור כולו</a></li><li><a href="#story-23">עד יעבור, עד יעבור</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">💫 החבר יוצא לירושלים</a><ul class="toc-stories"><li><a href="#story-24">מהשאלה אל המעשה</a></li><li><a href="#story-25">החבר מחליט לצאת לירושלים</a></li><li><a href="#story-26">&quot;מה תבקש היום בירושלים?&quot;</a></li><li><a href="#story-27">שכינה גלויה ושכינה נסתרת</a></li><li><a href="#story-28">&quot;חיי נשמות אויר ארצך&quot;</a></li><li><a href="#story-29">לבבות שהתעוררו בלי הסבר</a></li><li><a href="#story-30">התעוררות של דור שלם</a></li><li><a href="#story-31">למה שעץ סרק יתן פרי?</a></li><li><a href="#story-32">בית המדרש הגדול מדי</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">⛵ סכנה בדרך לארץ ישראל</a><ul class="toc-stories"><li><a href="#story-33">&quot;לא תנסו את ה׳&quot;</a></li><li><a href="#story-34">אדם שכבר עשה חשבון נפש</a></li><li><a href="#story-35">&quot;גלות מכפרת עוון&quot;</a></li><li><a href="#story-36">התשב״ץ ורבי זירא</a></li><li><a href="#story-37">אור החיים: &quot;וסיכנתי עצמי&quot;</a></li><li><a href="#story-38">תלמידי הגר״א</a></li><li><a href="#story-39">רבי אליעזר ברגמן והחתם סופר</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🎻 ציון הלא תשאלי</a><ul class="toc-stories"><li><a href="#story-40">האגדה על שערי ירושלים</a></li><li><a href="#story-41">מתי תבוא הגאולה?</a></li><li><a href="#story-42">&quot;ציון הלא תשאלי לשלום אסיריך&quot;</a></li><li><a href="#story-43">&quot;אני כינור לשירייך&quot;</a></li><li><a href="#story-44">אהבת עולם וקיבוץ גלויות</a></li><li><a href="#story-45">ברית של אהבה וברית הארץ</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">ספר שארץ ישראל היא הבריח שלו</h2></div></div>
+<p class="chapter-intro">לפני שלומדים את שיטת הכוזרי, רואים עד כמה ארץ ישראל עוברת בספר מתחילתו ועד סופו, ולמה עם ישראל פורח דווקא בה.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה כתב היעב״ץ על ספר הכוזרי</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יעקב עמדין, היעב״ץ, כתב בהקדמה לסידור שלו דברים נלהבים על מעלת ארץ ישראל. הוא מזכיר כמה הפליגו חז״ל בשבחה בתלמוד, במדרשים ובזוהר, וכמה הזכירו אותה המפרשים, ובמיוחד הרמב״ם והאבן עזרא.</p>
+<p>אבל על ספר אחד הוא כותב שהפליג בעניין הזה יותר מכולם: ספר הכוזרי של רבי יהודה הלוי. לדבריו, אהבת ארץ ישראל היא הבריח התיכון של הספר, העובר מן הקצה אל הקצה, מתחילתו ועד חתימתו.</p>
+<p class="bold-para">ארץ ישראל איננה פרק אחד בכוזרי. היא החוט שמחבר את כל הספר.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: והכול הולך אחר החיתום ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">והכול הולך אחר החיתום</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היעב״ץ מזכיר במיוחד את סוף הספר. הכוזרי בנוי כשיחה בין מלך כוזר, שמחפש את הדת האמיתית, ובין החכם היהודי, "החבר", שמסביר לו את יסודות האמונה.</p>
+<p>בסוף הספר החבר מחליט לעלות לארץ ישראל. המלך מנסה לעכב אותו ולהניא אותו מדעתו, אבל החבר אינו נסוג. הוא מקיים בעצמו את מה שלימד.</p>
+<p>היעב״ץ אומר: אם אתה רוצה להתרגש מאהבת ארץ ישראל, פתח את ספר הכוזרי. ובסוף הספר תראה שהדברים לא נשארו על הנייר. רבי יהודה הלוי עצמו, כפי שמסופר, יצא לדרך כדי לקיים אותם.</p>
+<div class="honey-box">🍯 תורה אמיתית נמדדת בסופה: האם מי שאמר את הדברים גם הלך בהם.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שני מקומות בספר ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שני מקומות בספר</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלת העלייה לארץ ישראל מופיעה בכוזרי בשני מקומות: פעם במאמר השני ופעם במאמר החמישי, בסוף הספר. ויש ביניהם הבדל מעניין מאוד: בפעם הראשונה המלך שואל את החבר למה הוא לא עולה, ובפעם השנייה הכול מתהפך, והחבר הוא שמחליט לעלות והמלך מנסה לעצור אותו.</p>
+<p>יש שאלות רבות סביב הסיפור עצמו: האם באמת היה מלך כוזר שהתגייר, מתי ואיך. זה נושא בפני עצמו. אבל ברור שיש לסיפור בסיס היסטורי, והעיקר הוא התוכן שהספר מלמד.</p>
+<p>בחלק הזה לומדים את השאלה הראשונה, זו שבמאמר השני.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: לכל עץ יש את המקום שלו ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לכל עץ יש את המקום שלו</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר מסביר למלך שכמו שלכל צמח יש אדמה ואקלים שבהם הוא מתברך, כך יש לעם ישראל ארץ שבה הוא פורח. התמרים, למשל, גדלים היטב בחום של בקעת יריחו, עיר התמרים, ובאזור ים המלח. אפשר לשתול תמר גם בצפון, והוא יגדל, אבל לא יצמח כמו במקום שמתאים לו.</p>
+<p>על זה יש פירוש יפה לפסוק:</p>
+<blockquote>ארץ חטה ושערה וגפן ותאנה ורמון ארץ זית שמן ודבש (דברים ח, ח)</blockquote>
+<p>למה כתוב פעמיים "ארץ"? כי ארץ ישראל היא ארץ כפולה: יש בה מקומות קרים שמתאימים לחיטה ולשעורה, ויש בה מקומות חמים שמתאימים לתמר. בארץ אחת קטנה יש מקום טוב לכל צמח.</p>
+<p class="bold-para">וכמו שהעצים פורחים במקום שלהם, כך עם ישראל פורח בארצו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: פריחה של תורה שלא הייתה כמותה ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">פריחה של תורה שלא הייתה כמותה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את דברי רבי יהודה הלוי אפשר לראות היום בחוש. מאז שעם ישראל חזר לארצו, הוא פורח בכל הבחינות, ובראשן בתורה.</p>
+<p>מספר ספרי התורה שיוצאים לאור בדורנו, כשמרכז התורה נמצא בארץ ישראל, הוא עצום. במאגרים הממוחשבים של ספרי קודש יש היום יותר ממאה אלף ספרים, ומדי שנה מתווספים אליהם אלפי ספרים חדשים. מדברים על כמויות כאלה של מידע, שהעדכון השנתי עצמו כבר איננו דבר פשוט להעביר.</p>
+<p>ויש בזה עוד חסד: היום ספר שיוצא לאור כבר לא הולך לאיבוד. מי שכותב חידוש, הדבר נשמר ומגיע ללומדים בכל העולם.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: גם במדע, וגם בעיני העמים ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גם במדע, וגם בעיני העמים</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם במדע רואים את הברכה הזו. נערכו השוואות שהראו שאחוז ניכר מזוכי פרס נובל הם יהודים, בשעה שעמים גדולים פי כמה זכו בפרסים בודדים בלבד, ובתחומים רבים לא זכו כלל.</p>
+<p>ויש סימן נוסף: כמה אנשים מאומות העולם רוצים היום להצטרף לעם ישראל. במשך רוב ההיסטוריה כמעט לא נכתבו ספרים על הלכות גיור, והיום יש עליהם ספרים רבים, כי רבים מבקשים להתגייר.</p>
+<p>זה מה שאמר רבי יהודה הלוי: כמו שעץ צומח באדמה שטובה לו, כך העם היהודי צומח בארץ שטובה לו.</p>
+<div class="honey-box">🍯 כשרואים כמה עם ישראל פורח בארצו, מבינים שזה המקום שה׳ ייעד לו.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: אם כך, למה אתה כאן? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">ביישת אותי, מלך כוזר</h2></div></div>
+<p class="chapter-intro">המלך שואל את השאלה שכל יהודי בגלות היה צריך לשאול את עצמו, והחבר עונה בלי שום תירוץ.</p>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אם כך, למה אתה כאן?</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי שהחבר תיאר כמה ארץ ישראל מיוחדת, המלך מטיח בו: אם כך, אתה מקצר בחובת תורתך. אתה מדבר על הארץ, אבל אינך שם את פניך לעלות אליה, לחיות שם ולמות שם.</p>
+<p>המלך ממשיך: גם אילו לא הייתה לארץ שום מעלה אחרת חוץ מזה שהשכינה עתידה לשוב אליה, היה ראוי לנפש להשתוקק אליה. ועל אחת כמה וכמה, כשהשכינה כבר שרתה בה מאות שנים, היו בה נביאים, בית המקדש ואבות העולם.</p>
+<p>אנשים נוסעים רחוק כדי להתפלל במקום שבו היו צדיקים, כי מרגישים שיש בו סגולה. אז איך אתם לא באים למקום הקדוש מכולם?</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: האבות בחרו בארץ כשלא היה בה כלום ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האבות בחרו בארץ כשלא היה בה כלום</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המלך מוסיף טענה קשה עוד יותר: האבות הקדושים בחרו לגור בארץ ישראל כגרים, יותר משבחרו להיות אזרחים במקום הולדתם. וזה בזמן שלא היה בה דבר: לא בית מקדש, לא קברי צדיקים, לא מקומות קדושים. להפך, הארץ הייתה מלאה עבודה זרה ותועבות.</p>
+<p>ובכל זאת לא הייתה תשוקתם אלא לעמוד בה, ולא יצאו ממנה גם בשעת רעב אלא ברשות ה׳. ויעקב אבינו, שלא יכול היה לחיות בה בסוף ימיו, ביקש לפחות שיעלו את עצמותיו לקבורה בארץ.</p>
+<p>מכל זה מסיק המלך מסקנה חריפה: ההשתחוויות והתפילות שלכם לכיוון ירושלים נראות לי כחנופה, מן השפה ולחוץ, או כמנהג שעושים בלי כוונה.</p>
+<p class="bold-para">שאלה של מלך גוי, שהיא בעצם שאלה של כל יהודי אל עצמו.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: הרבה תירוצים היו אפשריים ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הרבה תירוצים היו אפשריים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>צריך לזכור באיזו תקופה נכתבו הדברים. בימי רבי יהודה הלוי ארץ ישראל הייתה שדה קרב: הצלבנים והמוסלמים נלחמו עליה שוב ושוב, ומי ששלט בה לא פעם טבח ביהודים. מקום כזה, שנתון כל הזמן במלחמות, איננו מקום שקל לבנות בו בית.</p>
+<p>החבר יכול היה לענות הרבה תירוצים, ובאמת גדולי ישראל לאורך הדורות נתנו תשובות רבות לשאלה למה לא עולים. אבל החבר בוחר בדרך אחרת לגמרי.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: &quot;ביישת אותי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;ביישת אותי&quot;</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>על כל השאלה החריפה של המלך, החבר עונה במשפט אחד של הודאה: ביישת אותי, מלך כוזר. כלומר: שאלת שאלה טובה, ואין לי עליה תשובה. אתה צודק.</p>
+<p>זו תשובה מדהימה. החבר הוא חכם, הוא יודע לענות על כל שאלה באמונה ובפילוסופיה, ודווקא כאן הוא לא מנסה להתחמק. הוא מבין שעל השאלה הזו אין תירוץ אמיתי, והדבר הישר היחיד הוא להודות.</p>
+<div class="honey-box">🍯 לפעמים התשובה הגדולה ביותר היא להודות: "אתה צודק, ואני לא בסדר".</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: התשובות שנתנו גדולי ישראל ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">התשובות שנתנו גדולי ישראל</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כדי להבין עד כמה דעת הכוזרי קיצונית, צריך לדעת שגדולי ישראל לאורך הדורות כן נתנו תשובות לשאלה הזו. מופיעים בפוסקים כמה טעמים למה לא עלו:</p>
+<ul class="story-list"><li><strong>פרנסה.</strong> חז״ל התירו לצאת מארץ ישראל בשעת רעב, וממילא אין חובה לעלות למקום שאין בו פרנסה. ובאמת בתקופות רבות אנשים בארץ מתו ממש מרעב.</li><li><strong>סכנה.</strong> הארץ הייתה מוכת מלחמות, שודדים בדרכים ורעידות אדמה. ברעידת האדמה הגדולה בצפת ובטבריה, בשנת תקצ״ז, נחרבו ערים שלמות, ומבתי העלייה החסידית בטבריה כמעט לא נשאר דבר.</li><li><strong>קושי לקיים את המצוות.</strong> כבר בתוספות (כתובות קי, ב) מובא בשם רבנו חיים כהן שיש מצוות רבות התלויות בארץ, ויחיד שעולה בלי קהילה ובלי בית מדרש עלול שלא לדעת לקיים אותן כראוי.</li></ul>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: היום, ברוך ה׳, הכול פתוח ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">היום, ברוך ה׳, הכול פתוח</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמסתכלים על התשובות האלה, רואים כמה השתנה המצב. בעבר יהודי בודד שעלה לא ידע איך להפריש תרומות ומעשרות או איך לשמור שמיטה. היום יש מכונים שלמים שעוסקים במצוות התלויות בארץ, חוברות והסברים לכל שאלה, וכשרויות רבות שמפרישות בשבילך. ילדים בבית הספר כבר יודעים להפריש תרומות ומעשרות.</p>
+<p>גם הפרנסה וגם הביטחון אינם דומים למה שהיו בימים ההם. רוב הסיבות שבגללן לא עלו בעבר, הולכות ונעלמות לנגד עינינו.</p>
+<p class="bold-para">הסיבות שעיכבו את אבותינו נפתחות אחת אחרי השנייה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: שלוש השבועות ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שלוש השבועות</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תשובה נוספת, מעניינת מאוד, אמר האדמו״ר רבי אברהם מסוכטשוב, בעל "אבני נזר". חז״ל אמרו שה׳ השביע את ישראל שלא יעלו "בחומה", כלומר שלא יעלו כולם יחד בכוח.</p>
+<p>אומר האבני נזר: בזמן הגלות אי אפשר לחייב כל אדם לעלות. כי אם כל יחיד חייב, הרי שכולם חייבים, וכולם יחד אסור לעלות בגלל השבועה. וממילא גם היחיד אינו חייב.</p>
+<p>אבל הוא עצמו מוסיף שהתשובה הזו טובה רק כל עוד אין לנו רשות מאומות העולם לעלות כולנו. כשהאומות מרשות, אין בעיה שכולם יעלו.</p>
+<p>החבר בכוזרי, לעומת כולם, לא מקבל שום תירוץ. התשובה היחידה שלו היא: אתה צודק.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: החטא שמנע את השכינה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🚪</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">ימי עזרא: חומה או דלת</h2></div></div>
+<p class="chapter-intro">החטא הזה כבר פעם אחת מנע את חזרת השכינה במלואה. ושיר השירים מתאר את מה שקרה אז.</p>
+<article class="story-card" id="story-14" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">החטא שמנע את השכינה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר ממשיך ואומר למלך: החטא הזה, שלא עלינו לארץ, הוא שמנע מאיתנו את השלמת מה שהובטח לנו בבית השני. הנביא זכריה ניבא לשבי ציון:</p>
+<blockquote>רני ושמחי בת ציון כי הנני בא ושכנתי בתוכך נאם ה׳ (זכריה ב, יד)</blockquote>
+<p>השכינה הייתה מוכנה לשרות בבית השני כמו בבית הראשון, בימי שלמה, אילו הסכימו כולם לעלות בנפש חפצה. אבל רק מקצת העם עלה. רובם, וגם רבים מגדוליהם, נשארו בבבל. הם העדיפו את הגלות ואת השעבוד, ובלבד שלא ייפרדו מבתיהם ומעסקיהם.</p>
+<p>ולכן בבית השני הייתה שכינה, אבל במדרגה נמוכה בהרבה, בלי הניסים והנפלאות של הבית הראשון.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: &quot;אני שונא אתכם&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;אני שונא אתכם&quot;</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מקור הדברים בגמרא מצמררת (יומא ט, ב). ריש לקיש היה רוחץ בירדן, ורבה בר בר חנה בא והושיט לו יד כדי לעזור לו לעלות מן המים. אמר לו ריש לקיש משפט קשה מאוד: אלוקים, אני שונא אתכם.</p>
+<p>למה? רש״י מסביר: ריש לקיש דיבר אל כל בני בבל, שלא עלו בימי עזרא ומנעו את השכינה מלשוב לבית השני.</p>
+<p>הגמרא מביאה על כך את הפסוק:</p>
+<blockquote>אם חומה היא נבנה עליה טירת כסף ואם דלת היא נצור עליה לוח ארז (שיר השירים ח, ט)</blockquote>
+<p>אילו עשיתם עצמכם כחומה ועליתם כולכם בימי עזרא, הייתם נמשלים לכסף, שאין רקב שולט בו. עכשיו שעליתם כדלתות, נמשלתם לארז, שהרקב שולט בו.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: חומה או דלת ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">חומה או דלת</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה ההבדל בין חומה לדלת? חומה היא קיר שלם, אבן על אבן, יחידה אחת חזקה. דלת היא רק פתח קטן בתוך הקיר, ואת הדלת אפשר לפרוץ בכמה דקות.</p>
+<p>אילו עלו כולם יחד, כחומה אחת, הייתה זו בנייה שאין לה סוף, כמו כסף שאינו מחליד. אבל עלו רק מעטים, כמו דלת אחת בתוך קיר חסר, והבנייה הזו הייתה פגיעה, כמו עץ שהרקב שולט בו.</p>
+<p>ריש לקיש הרגיש עד כמה כאב החורבן קשור לאותה החמצה: אילו שרתה השכינה במלואה, אולי המצב לא היה מתדרדר עד חורבן. לכן דיבר בחריפות כזו.</p>
+<div class="honey-box">🍯 כשכולם עולים יחד, הם חומה. כשרק מעטים, הם דלת.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: אני ישנה ולבי ער ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">אני ישנה ולבי ער</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר מביא את דברי שלמה בשיר השירים:</p>
+<blockquote>אני ישנה ולבי ער קול דודי דופק פתחי לי אחתי רעיתי יונתי תמתי שראשי נמלא טל (שיר השירים ה, ב)</blockquote>
+<p>"אני ישנה" – זו הגלות, שעם ישראל שקוע בה כמו בשינה. "ולבי ער" – הנבואה עדיין התמידה בתוכם, היו נביאים. "קול דודי דופק" – זו קריאת ה׳ לשוב לארץ ישראל.</p>
+<p>ואיך ה׳ קורא? לא בקול מן השמיים. הוא עושה דברים שאינם טבעיים: מלך גוי, כורש, קם וקורא ליהודים לחזור לארצם ולבנות את בית המקדש. זה "קול דודי דופק" – ה׳ קורא לנו דרך מה שהוא עושה בעולם.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: שראשי נמלא טל ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שראשי נמלא טל</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"שראשי נמלא טל" – זו השכינה, שיצאה מצל המקדש ומחכה בחוץ. היא מתלוננת על העיכוב כמו אדם שעומד בחוץ לפנות בוקר ומחכה שיפתחו לו, ובינתיים ראשו מתמלא טל.</p>
+<p>כל מי שעמד פעם בחוץ בבוקר קר, מחכה ליד דלת נעולה, מכיר את ההרגשה: נו, מתי כבר יפתחו? הקדוש ברוך הוא קרא לנו, חיכה לנו שנחזור, כדי שהשכינה תוכל לבוא, ואנחנו לא פתחנו.</p>
+<p>ויש מי שחיבר בדורנו חיבור על הקריאה האלוקית שבמאורעות הדור, וקרא לו "קול דודי דופק".</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: פשטתי את כותנתי ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">פשטתי את כותנתי</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>והמשך הפסוקים מתאר למה לא חזרו:</p>
+<blockquote>פשטתי את כתנתי איככה אלבשנה רחצתי את רגלי איככה אטנפם (שיר השירים ה, ג)</blockquote>
+<p>זו העצלות, אומר החבר. כמו אדם שמתעצל לקום מהמיטה. כל מי שמכיר בוקר של חורף יודע כמה קשה לצאת מתחת לשמיכה: חם, נעים, עוד רגע.</p>
+<p>"דודי שלח ידו מן החור" – זה עזרא, שהפציר בהם, ואחריו נחמיה והנביאים, עד שהסכימו מקצתם לשוב, ולא בלב שלם. ולכן, אומר החבר, גם מה שקיבלו היה חלקי, לפי מידת העלייה שלהם.</p>
+<p class="bold-para">אנחנו עשינו קיצורים, ולכן גם השפע הגיע בקיצור.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: מצווה שמשפיעה לפי ההכנה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">✨</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">כפי ההכנה, כך השפע</h2></div></div>
+<p class="chapter-intro">הכלל הגדול שהחבר מסיים בו: השפע האלוקי בא לפי מידת ההכנה של האדם ושל הציבור.</p>
+<article class="story-card" id="story-20" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מצווה שמשפיעה לפי ההכנה</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר מסכם בכלל גדול: הדבר האלוקי אינו חל על האדם אלא לפי מידת ההכנה שלו, אם מעט ואם הרבה.</p>
+<p>כשאדם מקיים מצווה, כמה היא תשפיע עליו? זה תלוי מאוד בו עצמו, באיך שהוא ניגש אליה. לימוד תורה, למשל, מביא את האדם לאהבת ה׳, כמו שדרשו חז״ל על הפסוק "ואהבת את ה׳ אלוקיך" שבא אחריו "והיו הדברים האלה": מתוך התורה מכירים את הקדוש ברוך הוא ונדבקים בדרכיו. אבל אם אדם לומד כמו מי שעושה עבודה מאולצת, ההשפעה תהיה בהתאם.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: שתי כיתות באותו גיל ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שתי כיתות באותו גיל</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוגמה חיה לכך: פעם למדו קבוצה של בחורים שגדלו בבתים חילוניים והתחילו להתקרב. הם באו ללמוד בהתלהבות ובשמחה, כל רגע היה להם יקר.</p>
+<p>בחור אחר באותו גיל, שלמד בבית ספר שבו לומדים מקצועות קודש לקראת בחינות בגרות, בא לראות אותם. הוא הסתכל ושאל בתמיהה: מה נפל עליהם? איך הם כל כך נהנים ללמוד? אני רק מחכה שזה ייגמר.</p>
+<p>אותו לימוד, אותו גיל, ותוצאה הפוכה לגמרי. ההבדל הוא רק ההכנה: מי שניגש לדבר כאל מצווה, כאל דבר יקר ואלוקי, הדבר משפיע עליו בהתאם. מי שניגש אליו כאל עונש, גם ההשפעה בהתאם.</p>
+<div class="honey-box">🍯 אותה מצווה יכולה לשנות חיים או לעבור בלי להשאיר סימן. ההבדל הוא בלב.</div>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: כך גם הציבור כולו ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כך גם הציבור כולו</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומהיחיד עובר החבר לציבור: אילו היינו מתכוננים לקראת אלוקי אבותינו בלב שלם ובנפש חפצה, היינו זוכים לניסים ונפלאות כמו שזכו אבותינו במצרים.</p>
+<p>כלומר: אילו עם ישראל היה מרגיש שה׳ קורא לו, מתרגש ממה שקורה, ובא כולו לארץ, הייתה הגאולה מגיעה בגלוי, בניסים כמו ביציאת מצרים.</p>
+<p>והחבר מוסיף בכאב שגם תפילותינו על ציון אינן אלא כצפצוף של ציפור, בלי כוונה אמיתית, כל עוד איננו עושים דבר כדי לבוא אליה.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: עד יעבור, עד יעבור ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">עד יעבור, עד יעבור</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ויש לכך רמז יפה בגמרא (ברכות ד, א). בשירת הים נאמר:</p>
+<blockquote>עד יעבר עמך ה׳ עד יעבר עם זו קנית (שמות טו, טז)</blockquote>
+<p>למה כפל הלשון, פעמיים "עד יעבור"? אומרת הגמרא: "עד יעבר עמך ה׳" – זו הביאה הראשונה לארץ, בימי יהושע. "עד יעבר עם זו קנית" – זו הביאה השנייה, בימי עזרא. ומכאן שראויים היו ישראל שייעשה להם נס בימי עזרא כמו שנעשה להם בימי יהושע בן נון, עם השמש שעמדה בגבעון וכל הניסים של כיבוש הארץ.</p>
+<p>ולמה לא קרה? הגמרא אומרת רק: "אלא שגרם החטא". איזה חטא? יש מי שמפרש: החטא שלא עלו כולם.</p>
+<p class="bold-para">הניסים חיכו בימי עזרא. מה שחסר היה רק שכולם יבואו.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: מהשאלה אל המעשה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">💫</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">החבר יוצא לירושלים</h2></div></div>
+<p class="chapter-intro">בסוף הספר הוויכוח מתהפך: החבר עולה, המלך מנסה לעצור אותו, והתשובה היא השכינה הנסתרת שמחזירה לבבות.</p>
+<article class="story-card" id="story-24" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מהשאלה אל המעשה</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במאמר השני של הכוזרי המלך שואל את החבר למה אינו עולה, והחבר מודה: ביישת אותי. ושם גם מתברר למה החטא הזה חמור כל כך, כשבימי עזרא הוא מנע את חזרת השכינה במלואה.</p>
+<p>אבל ספר הכוזרי אינו נגמר בהודאה. בסופו החבר קם ועושה. ההודאה של המאמר השני הופכת במאמר החמישי להחלטה: הוא יוצא לירושלים.</p>
+<p class="bold-para">שני הקטעים משלימים זה את זה: קודם מודים באמת, ואחר כך הולכים בה.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: החבר מחליט לצאת לירושלים ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">החבר מחליט לצאת לירושלים</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בקטע האחרון של ספר הכוזרי (מאמר ה, כב) מסופר שהחבר החליט לצאת מארץ כוזר וללכת לירושלים. ועכשיו התפקידים מתחלפים: המלך, שבמאמר השני הקשה עליו למה אינו עולה, מנסה לעכב אותו.</p>
+<p>כל עוד זה היה דיבור, הכול היה פשוט. אבל כשהחבר קם והולך באמת, המלך מתחיל לשאול: מה אתה מחפש שם? למה אתה מסכן את עצמך? מי יענה לי על שאלותיי?</p>
+<p class="bold-para">דיבור על ארץ ישראל קל. ללכת אליה, זה כבר מבחן.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: &quot;מה תבקש היום בירושלים?&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;מה תבקש היום בירושלים?&quot;</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המלך שואל: מה תבקש היום בירושלים ובארץ כנען, כשהשכינה כבר אינה שם? הכול חרב. בית המקדש איננו, הנבואה פסקה. ואילו הקרבה לה׳ אפשרית בכל מקום, למי שיש לו לב טהור ותשוקה חזקה. אם אתה רוצה את בורא עולם ומשתוקק אליו, תמצא אותו בכל מקום.</p>
+<p>ויש עוד טענה: למה תכניס את עצמך לסכנות המדבריות והימים, ולסכנות מהעמים המתחלפים בארץ? בימים ההם שלטו בה פעם הצלבנים ופעם המוסלמים, וכל צד שנכנס עשה בה הרג. אין לדעת מה יעשו ביהודי שמגיע.</p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: שכינה גלויה ושכינה נסתרת ←</a></div>
+</article>
+<article class="story-card" id="story-27" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שכינה גלויה ושכינה נסתרת</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר עונה: השכינה הגלויה, זו שנראית לעין כמו בימי הנביאים, אכן איננה שם עכשיו. עליה אנחנו מצפים, כמו שאמר הנביא:</p>
+<blockquote>כי עין בעין יראו בשוב ה׳ ציון (ישעיה נב, ח)</blockquote>
+<p>וכך אנחנו מתפללים בכל יום: "ותחזינה עינינו בשובך לציון".</p>
+<p>אבל יש שכינה אחרת, נסתרת ורוחנית. היא נמצאת עם כל יהודי שמעשיו זכים וליבו טהור, ונפשו נקייה לפני אלוקי ישראל. וארץ ישראל מיוחדת לאלוקי ישראל, ובה הלב נטהר ומזדכך הרבה יותר.</p>
+<p class="bold-para">בארץ ישראל הלב נעשה טהור יותר, גם כשאי אפשר להסביר למה.</p>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: &quot;חיי נשמות אויר ארצך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-28" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;חיי נשמות אויר ארצך&quot;</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יהודה הלוי ביטא את הרעיון הזה בשירו הנודע "ציון הלא תשאלי":</p>
+<blockquote>חיי נשמות אויר ארצך</blockquote>
+<p>האוויר של ארץ ישראל הוא חיים לנשמות. הנשמה של יהודי מרגישה בו קרבה לה׳, כמו שגוף מרגיש את האוויר הצח של ההרים.</p>
+<p>זו השכינה הנסתרת: לא אש מן השמיים ולא נבואה גלויה, אלא משהו שהלב מרגיש. אדם פתאום מרגיש רצון גדול מאוד להתקרב לבורא עולם, ואינו יודע להסביר למה. תשאל אותו מה קרה, והוא לא יוכל לשים על זה את האצבע.</p>
+<div class="honey-box">🍯 יש קדושה שלא רואים בעיניים, אבל הנשמה נושמת אותה.</div>
+</div><div class="story-next"><a href="#story-29">הקטע הבא: לבבות שהתעוררו בלי הסבר ←</a></div>
+</article>
+<article class="story-card" id="story-29" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">לבבות שהתעוררו בלי הסבר</h3><button class="copy-link" type="button" data-id="story-29">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את זה אפשר לראות בעיניים. יהודים רבים שעלו מברית המועצות, שלא ידעו כמעט דבר על יהדות, הרגישו בשלב מסוים בחייהם רצון עז להתקרב לבורא עולם. הם חיפשו וחיפשו, עד שנעשו יהודים שומרי תורה ומצוות. כשהם מסתכלים היום אחורה, אין להם הסבר.</p>
+<p>לפני שנים, בעיר אחת בצפון, נערים שסיימו את יום הלימודים בבית ספר רגיל התחילו להגיע בערבים לכולל כדי ללמוד גמרא. לא פעם אחת ולא פעמיים, אלא כל ערב, עד שבבית הספר שלהם פתחו מניין. היום רובם לומדים תורה. ואם תשאל אחד מהם מה בדיוק קרה לו, הוא לא ידע להסביר.</p>
+<p>זו בדיוק השכינה הנסתרת שהכוזרי מדבר עליה.</p>
+</div><div class="story-next"><a href="#story-30">הקטע הבא: התעוררות של דור שלם ←</a></div>
+</article>
+<article class="story-card" id="story-30" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">התעוררות של דור שלם</h3><button class="copy-link" type="button" data-id="story-30">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לא רק יחידים. בשנים שאחרי מלחמת יום הכיפורים התחילה התעוררות גדולה בכל עם ישראל, וקמה תנועת התשובה. רבים חיפשו פתאום רוחניות, ובתוך כמה שנים זה השפיע על כל הקהילות. בערים רבות קמו בתי ספר תורניים חדשים, כי הורים רבים החליטו שהם רוצים לילדיהם חינוך של תורה.</p>
+<p>וכשמסתכלים על ההיסטוריה כולה, התמונה מדהימה. באירופה, ההשכלה גרמה שהמצב הרוחני הלך והתדרדר, עד שרוב גדול של היהודים כבר לא שמרו תורה ומצוות. ובארץ ישראל, לאט לאט, הכיוון התהפך: אנשים לא עוזבים, אלא מתקרבים ומתקרבים.</p>
+<p class="bold-para">מה שהשכלה של מאה שנה פירקה בגלות, אוויר הארץ מתחיל לבנות מחדש.</p>
+</div><div class="story-next"><a href="#story-31">הקטע הבא: למה שעץ סרק יתן פרי? ←</a></div>
+</article>
+<article class="story-card" id="story-31" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה שעץ סרק יתן פרי?</h3><button class="copy-link" type="button" data-id="story-31">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא בסוף מסכת כתובות (קיב, ב) אומרת שעתידים כל אילני סרק שבארץ ישראל לתת פירות.</p>
+<p>לכאורה זה תמוה: למה צריך שגם עצי סרק יתנו פירות? יש מספיק עצי פרי, ולעצי הסרק יש מעלות משלהם, צל ויופי.</p>
+<p>אבל יש פירוש יפה. הצדיק נמשל לעץ שנותן פרי, כמו שאומר הנביא:</p>
+<blockquote>אמרו צדיק כי טוב כי פרי מעלליהם יאכלו (ישעיה ג, י)</blockquote>
+<p>ואם הצדיק הוא עץ פרי, אז יהודי שלצערנו עדיין אינו צדיק הוא "אילן סרק". גם הוא יהודי, אבל עוד לא נותן פרי. ועל זה אומרת הגמרא: גם אילני הסרק שבארץ ישראל עתידים לתת פירות.</p>
+<div class="honey-box">🍯 בארץ ישראל אין יהודי שאין בו פרי. יש רק פרי שעוד לא הבשיל.</div>
+</div><div class="story-next"><a href="#story-32">הקטע הבא: בית המדרש הגדול מדי ←</a></div>
+</article>
+<article class="story-card" id="story-32" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">בית המדרש הגדול מדי</h3><button class="copy-link" type="button" data-id="story-32">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מסופר על אחד מבוני הישיבות בארץ ישראל, לפני עשרות שנים, שרצה לבנות בית מדרש ענק. המכירים שלו לא הבינו: יש לך עשרים וחמישה בחורים, שלושים לכל היותר. מספיק לך חדר אחד. בשביל מה אתה צריך היכל כזה?</p>
+<p>הוא השיב להם: אתם יודעים בשביל מי אני בונה? בשביל הילדים שלכם. בעזרת ה׳ הם יחזרו בתשובה, והם יצטרכו מקום להתפלל. בשבילם אני בונה גדול.</p>
+<p>באותו זמן זה נשמע מוזר. היום, מי שבא לשם בשבת לא מוצא מקום לשבת. הוסיפו קומה, ועוד קומה, ועוד קומה מתחת לקרקע, וחולמים כבר על עוד אחת.</p>
+<p class="bold-para">מי שמאמין שאוויר הארץ מחזיר לבבות, בונה גדול מראש.</p>
+</div><div class="story-next"><a href="#story-33">הקטע הבא: &quot;לא תנסו את ה׳&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">⛵</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">סכנה בדרך לארץ ישראל</h2></div></div>
+<p class="chapter-intro">המלך מזכיר לחבר את הסכנות. החבר עונה בחידוש מפתיע, וגדולי ישראל לאורך הדורות הלכו בעקבותיו.</p>
+<article class="story-card" id="story-33" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;לא תנסו את ה׳&quot;</h3><button class="copy-link" type="button" data-id="story-33">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הדרך לארץ ישראל בימים ההם הייתה מסוכנת מאוד: שודדי ים, שודדים במדבר, מחלות וספינות שטבעו. רבים מתו בדרך. איך הולכים למקום כזה?</p>
+<p>החבר עונה: אדם שנכנס לסכנה בשביל רווח, כמו סוחר שמסכן את עצמו כדי להרוויח, עובר על הציווי:</p>
+<blockquote>לא תנסו את ה׳ אלוקיכם (דברים ו, טז)</blockquote>
+<p>כמו צלם שרוצה תמונה מרהיבה ונכנס מתחת לבניין שעומד לקרוס: על זה נאמר שאסור להיכנס לסכנה. אבל לצורך מצווה, כמו עלייה לארץ ישראל, גם אילו הייתה הדרך מסוכנת יותר, לפי תשוקתו ולפי הכפרה שהוא מבקש, ראוי לו להיכנס לסכנה.</p>
+</div><div class="story-next"><a href="#story-34">הקטע הבא: אדם שכבר עשה חשבון נפש ←</a></div>
+</article>
+<article class="story-card" id="story-34" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אדם שכבר עשה חשבון נפש</h3><button class="copy-link" type="button" data-id="story-34">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>צריך לשים לב על מי החבר מדבר. בימים ההם עלו לארץ בעיקר זקנים: הצעירים לא יכלו, כי איך יפרנסו את ילדיהם שם? מי שעלה היה אדם מבוגר שרצה לזכות בחלק בארץ הקודש בסוף ימיו.</p>
+<p>והחבר מתאר אדם כזה: הוא כבר עשה חשבון נפש, הודה על מה שעבר בימיו, שמח בחלקו, ואחז בשבח ה׳. אם יינצל מן הסכנה, ישבח את ה׳ ויודה לו. ואם ימות בעוונותיו, ירצה בזה ויאמין שהיה זה כפרה על עוונותיו.</p>
+<p>החבר מוסיף: הלא אנשים מסכנים את נפשם במלחמות, או בשביל שכר גדול. טוב יותר להיכנס לסכנה בשביל מצווה כזו.</p>
+<div class="honey-box">🍯 אדם שעולה לארץ ישראל בשביל כפרה, כל הדרך עצמה היא חלק מהתשובה.</div>
+</div><div class="story-next"><a href="#story-35">הקטע הבא: &quot;גלות מכפרת עוון&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-35" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;גלות מכפרת עוון&quot;</h3><button class="copy-link" type="button" data-id="story-35">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החבר מסביר גם למה ההליכה עצמה מכפרת. אדם שרוצה מאוד להתכפר, ואין היום קורבנות, מה יעשה? הוא בא לארץ ישראל. ובדרך הוא סומך על מה שאמרו חז״ל, שגלות מכפרת עוון, ובמיוחד גלות אל המקום הרצוי לה׳.</p>
+<p>וכשהוא מגיע, הנשמה מתעוררת עוד יותר. החבר אומר שהתשוקה לבורא מתעוררת בארץ אצל כל אדם, ועל אחת כמה וכמה אצל מי שבא אליה ממקום רחוק, ועל אחת כמה וכמה אצל מי שיש לו עוונות קודמים והוא מבקש כפרה.</p>
+</div><div class="story-next"><a href="#story-36">הקטע הבא: התשב״ץ ורבי זירא ←</a></div>
+</article>
+<article class="story-card" id="story-36" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">התשב״ץ ורבי זירא</h3><button class="copy-link" type="button" data-id="story-36">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשב״ץ, רבי שמעון בן צמח דוראן, כתב חידוש גדול: הדירה בארץ ישראל היא מצווה גדולה, והרמב״ן מנה אותה במניין המצוות. וחכמי ישראל היו מסכנים את עצמם כדי להיכנס לארץ ישראל.</p>
+<p>הוא מביא ראיה מרבי זירא (כתובות קיב, א). כשעלה לארץ, לא מצא גשר ועבר את הנהר כשהוא אוחז בחבל. אמר לו אדם אחד: עם פזיז! מה אתה ממהר כל כך? ענה לו רבי זירא: מקום שמשה ואהרן לא זכו להיכנס אליו, מי יאמר שאזכה אני?</p>
+<p>מזה מסיק התשב״ץ שיש היתר מסוים להיכנס לסכנה כדי לבוא לארץ ישראל, כי זו מצווה גדולה כל כך.</p>
+</div><div class="story-next"><a href="#story-37">הקטע הבא: אור החיים: &quot;וסיכנתי עצמי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-37" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אור החיים: &quot;וסיכנתי עצמי&quot;</h3><button class="copy-link" type="button" data-id="story-37">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי חיים בן עטר, בעל "אור החיים", עלה ממרוקו לארץ ישראל בשנות הת״ק. הוא ראה בשנים ההן עת רצון לגאולה, והזמין תלמידים ואנשי מעשה לבוא איתו, אף שהמצב בירושלים היה קשה מאוד, וחכמי העיר היו תלויים בתמיכות מחוץ לארץ.</p>
+<p>באחת מהקדמותיו הוא מספר שהבין שכל הרדיפות שעברו עליו לא באו אלא כדי לעורר אותו לקום ולעלות למקום השכינה, לעיר הנבחרת. והוא כותב במפורש שסיכן את עצמו בסכנות גדולות בדרך, עד שהביאו ה׳ לארץ חפצו.</p>
+<p class="bold-para">אור החיים לא הסתיר את הסכנה. הוא סיפר עליה כשבח.</p>
+</div><div class="story-next"><a href="#story-38">הקטע הבא: תלמידי הגר״א ←</a></div>
+</article>
+<article class="story-card" id="story-38" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תלמידי הגר״א</h3><button class="copy-link" type="button" data-id="story-38">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עוד דוגמה מפורסמת היא עליית תלמידי הגר״א, בשנת תקס״ח ובשנים שאחריה. הם עלו בקבוצות, והמשיכו לקרוא לחבריהם לבוא, בזמן שהמצב בארץ היה קשה מנשוא: מגפות, מלריה, רעידות אדמה ורעב. קרוב למחצית מהעולים מתו.</p>
+<p>ובכל זאת הם לא הפסיקו לקרוא לאחרים לעלות. על איזה היתר סמכו? כנראה על השיטה הזו, שבשביל מצווה גדולה כמו יישוב ארץ ישראל מותר להיכנס לסכנה מסוימת.</p>
+<p>ויש היום מקומות יישוב בארץ, באזורים שאינם פשוטים, שגם תושביהם מביאים את המקורות האלה. כמובן, יש הבדלים רבים בין המקרים, ואי אפשר להעתיק הלכה ממקום למקום בלי עיון. אבל מעניין לראות כמה רחוק הגיע החידוש של הכוזרי.</p>
+</div><div class="story-next"><a href="#story-39">הקטע הבא: רבי אליעזר ברגמן והחתם סופר ←</a></div>
+</article>
+<article class="story-card" id="story-39" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">רבי אליעזר ברגמן והחתם סופר</h3><button class="copy-link" type="button" data-id="story-39">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנת תקצ״ד עלה מגרמניה רבי אליעזר ברגמן, מגדולי התורה שם. כמעט אף יהודי מגרמניה לא עלה באותה תקופה, והסתכלו עליו כעל משוגע. הוא עלה בודד, הקים כולל, וזכה: יש לו היום אלפי צאצאים בארץ ישראל, שלא עברו את השואה כי משפחתו כבר הייתה כאן.</p>
+<p>במכתבו הוא כותב שמצוות יישוב הארץ היא מן התורה לדעת הרמב״ן, ולכן בכל דור ודור עלו יחידים ומשפחות, בין מתוך סכנה ובין שלא מתוך סכנה, כדי לקיים אותה.</p>
+<p>וגם החתם סופר כתב שמי שליבו בוער לקדושת ארץ ישראל, ימסור את נפשו ואת כל אונו רק לעלות ולראות את הארץ.</p>
+<div class="honey-box">🍯 בכל דור היו מי שהבינו שארץ ישראל שווה גם מסירות נפש.</div>
+</div><div class="story-next"><a href="#story-40">הקטע הבא: האגדה על שערי ירושלים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🎻</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">ציון הלא תשאלי</h2></div></div>
+<p class="chapter-intro">איך מסתיים ספר הכוזרי, מה התנאי לגאולה, והשיר שנכנס לליבו של כל עם ישראל.</p>
+<article class="story-card" id="story-40" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האגדה על שערי ירושלים</h3><button class="copy-link" type="button" data-id="story-40">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יהודה הלוי לא רק כתב. מסופר שהוא באמת יצא לדרך ועלה לארץ ישראל. לפי האגדה הידועה, כשהגיע לשערי ירושלים, השתטח על האדמה ואמר את קינתו "ציון הלא תשאלי", ופרש ערבי שעבר שם רמס אותו בסוסו, ונשמתו יצאה בטהרה.</p>
+<p>היסטוריונים חלוקים אם הסיפור הזה אמת, ויש מי שמפקפק בו. אבל דבר אחד ברור: הוא אהב את ארץ ישראל אהבה עזה, יצא לדרך כדי לבוא אליה, ומה שהוא כתב בכוזרי, הוא גם עשה.</p>
+</div><div class="story-next"><a href="#story-41">הקטע הבא: מתי תבוא הגאולה? ←</a></div>
+</article>
+<article class="story-card" id="story-41" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מתי תבוא הגאולה?</h3><button class="copy-link" type="button" data-id="story-41">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ספר הכוזרי מסתיים במשפט מרגש (מאמר ה, כז): ירושלים תיבנה כאשר יכספו בני ישראל אליה תכלית הכוסף, עד שיחוננו את אבניה ואת עפרה.</p>
+<p>רבי יהודה הלוי היה הראשון שכתב את זה במפורש. הוא אינו נותן תאריך ואינו מחשב קיצין. הוא נותן סימן: כשתראה בעם ישראל התעוררות גדולה של אהבה לארץ ישראל, דע שהגאולה מגיעה.</p>
+<p>ומאיפה הוא יודע? מהפסוק:</p>
+<blockquote>אתה תקום תרחם ציון כי עת לחננה כי בא מועד. כי רצו עבדיך את אבניה ואת עפרה יחננו (תהלים קב, יד-טו)</blockquote>
+<p>מתי ה׳ ירחם על ציון? כשעבדיו ירצו את אבניה ויחוננו את עפרה.</p>
+<p class="bold-para">הגאולה לא מתחילה בשמיים. היא מתחילה בגעגועים.</p>
+</div><div class="story-next"><a href="#story-42">הקטע הבא: &quot;ציון הלא תשאלי לשלום אסיריך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-42" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;ציון הלא תשאלי לשלום אסיריך&quot;</h3><button class="copy-link" type="button" data-id="story-42">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השיר הזה מוכר כל כך, שיש מי שבטוחים ש"ציון הלא תשאלי" הוא פסוק בתנ״ך. אבל זה לא פסוק, זו שורת הפתיחה של שירו של רבי יהודה הלוי. האשכנזים הכניסו אותו לקינות של תשעה באב, ובמשך הדורות הוא ליווה את עם ישראל בכל מקום. בתקופה שבה יהודי רוסיה נאסרו על ציונותם ולא הורשו לעלות, כשהגיע אחד מהם סוף סוף לארץ, היו שרים לו את השיר הזה.</p>
+<p>וכך הוא נפתח:</p>
+<blockquote>ציון הלא תשאלי לשלום אסיריך, דורשי שלומך והם יתר עדריך</blockquote>
+<p>ציון, האם לא תשאלי בשלום האסירים שלך, אלה שמחפשים את שלומך מכל קצוות תבל?</p>
+</div><div class="story-next"><a href="#story-43">הקטע הבא: &quot;אני כינור לשירייך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-43" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אני כינור לשירייך&quot;</h3><button class="copy-link" type="button" data-id="story-43">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובהמשך השיר באות שורות שנעשו לפתגם:</p>
+<blockquote>לבכות ענותך אני תנים, ועת אחלום שיבת שבותך אני כינור לשירייך</blockquote>
+<p>כשאני בוכה על העינוי שלך, אני כמו התנים שמייללים כל הלילה. וכשאני חולם על שיבת השבות שלך, אני כינור לשירייך.</p>
+<p>יש כאן היפוך יפה. בתהלים נאמר: "בשוב ה׳ את שיבת ציון היינו כחלמים" (תהלים קכו, א) – כשהגאולה תבוא, היא תיראה לנו כל כך מופלאה שנהיה כחולמים. רבי יהודה הלוי הופך את הפסוק: לא בגאולה אני חולם, אלא כשאני רק חולם על הגאולה, כבר אני מתנגן כמו כינור.</p>
+<div class="honey-box">🍯 אפילו החלום על ציון מספיק כדי להפוך את הלב לכינור.</div>
+</div><div class="story-next"><a href="#story-44">הקטע הבא: אהבת עולם וקיבוץ גלויות ←</a></div>
+</article>
+<article class="story-card" id="story-44" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אהבת עולם וקיבוץ גלויות</h3><button class="copy-link" type="button" data-id="story-44">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכל בוקר, בברכת "אהבת עולם" שלפני קריאת שמע, אנחנו מבקשים:</p>
+<blockquote>והביאנו לשלום מארבע כנפות הארץ ותוליכנו קוממיות לארצנו</blockquote>
+<p>ולפי האר״י נוהגים לאסוף את ציציות הטלית בשעה זו, כנגד ארבע כנפות הארץ.</p>
+<p>אבל לכאורה זה תמוה. הברכה כולה עוסקת באהבה: כמה ה׳ אוהב אותנו וכמה אנחנו רוצים לאהוב אותו. מובן למה מזכירים בה את התורה, "והאר עינינו בתורתך", כי לימוד תורה הוא הדרך הטובה ביותר לאהוב את ה׳: מתוך התורה רואים את חכמתו ומכירים אותו. אבל מה מקומו של קיבוץ גלויות באמצע ברכת האהבה?</p>
+</div><div class="story-next"><a href="#story-45">הקטע הבא: ברית של אהבה וברית הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-45" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ברית של אהבה וברית הארץ</h3><button class="copy-link" type="button" data-id="story-45">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשובה נמצאת ברש״י בפרשת לך לך. כשה׳ אומר לאברהם "ואתנה בריתי ביני ובינך" (בראשית יז, ב), רש״י מפרש: ברית של אהבה, וברית הארץ להורישה לזרעך.</p>
+<p>לכאורה שתי בריתות. אבל בהמשך הפרק נאמר:</p>
+<blockquote>להיות לך לאלקים ולזרעך אחריך. ונתתי לך ולזרעך אחריך את ארץ מגריך את כל ארץ כנען לאחזת עולם והייתי להם לאלקים (בראשית יז, ז-ח)</blockquote>
+<p>ואיך ה׳ יהיה לנו לאלוקים? על ידי שייתן לנו את הארץ. האהבה והארץ הן ברית אחת.</p>
+<p>משל לחבר שמתכתבים איתו רק בהודעות. אפשר להעריך אותו, אבל אהבה אמיתית מרגישים כשהוא בא ויושב לידך. בחוץ לארץ, כביכול, אנחנו מקבלים מה׳ "הודעות" מרחוק. כאן, בארץ ישראל, זה הבית שלנו, ובו פורחת האהבה בין ה׳ לעמו.</p>
+<p>לכן בברכת אהבת עולם אנחנו אומרים: ריבונו של עולם, אם אתה אוהב אותנו, אי אפשר שנישאר רחוקים. קבץ אותנו מארבע כנפות הארץ, והבא אותנו הביתה.</p>
+<p class="bold-para">הבית של האהבה בין ה׳ לישראל הוא ארץ ישראל.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
