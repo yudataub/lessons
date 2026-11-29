@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>😊 הדבר הכי גדול בעולם: לעשות טובה למישהו אחר</title>
+<meta name="description" content="ממייסדי כפר אתא ומהגיבן הקדוש של פיאסצנה ועד &quot;טוב המלבין שיניים לחברו&quot;: למה חיוך מכל הלב יכול להיות חסד גדול יותר מכוס חלב">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">😊 הדבר הכי גדול בעולם: לעשות טובה למישהו אחר</h1>
+  <p class="hero-subtitle">ממייסדי כפר אתא ומהגיבן הקדוש של פיאסצנה ועד &quot;טוב המלבין שיניים לחברו&quot;: למה חיוך מכל הלב יכול להיות חסד גדול יותר מכוס חלב</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-11 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/h62xQwYwZho" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🏘️ מי הקים את כפר אתא</a><ul class="toc-stories"><li><a href="#story-1">אגודה של חסידים מוורשה</a></li><li><a href="#story-2">&quot;האדמו&quot;ר החלוץ&quot;</a></li><li><a href="#story-3">שני בתי כנסת על שם שני אחים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🕯️ הגיבן הקדוש</a><ul class="toc-stories"><li><a href="#story-4">&quot;אני מפיאסצנה&quot;</a></li><li><a href="#story-5">&quot;ילדים יקרים, ילדים מתוקים&quot;</a></li><li><a href="#story-6">גם באושוויץ אפשר לעשות טובה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">📜 &quot;לא לעצמו נברא&quot;</a><ul class="toc-stories"><li><a href="#story-7">איגרת הגר&quot;א: &quot;רוב התורה&quot;</a></li><li><a href="#story-8">שני פירושים לדברי הגר&quot;א</a></li><li><a href="#story-9">רבי חיים מוולוז&#x27;ין: &quot;להועיל לאחריני&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">😁 חיוך שגדול מכוס חלב</a><ul class="toc-stories"><li><a href="#story-10">&quot;ולבן שיניים מחלב&quot;</a></li><li><a href="#story-11">&quot;רמוז לי בעיניך&quot;</a></li><li><a href="#story-12">&quot;טוב המלבין שיניים לחברו&quot;</a></li><li><a href="#story-13">רופא השיניים והמטופל המחייך</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">💛 למה החיוך גדול יותר</a><ul class="toc-stories"><li><a href="#story-14">לפעמים כוס קפה היא בעצמה חיוך</a></li><li><a href="#story-15">פירוש ראשון: מה שנשאר לנצח</a></li><li><a href="#story-16">הדף שנשאר בארנק</a></li><li><a href="#story-17">פירוש שני: חסד מצד הנותן</a></li><li><a href="#story-18">אברהם, המלאכים ורבקה</a></li><li><a href="#story-19">&quot;בסבר פנים יפות&quot;</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🏘️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מי הקים את כפר אתא</h2></div></div>
+<p class="chapter-intro">קבוצת חסידים מוורשה, רבי שעבד את האדמה בידיו, ושני בתי כנסת בעיר אחת על שם שני אחים.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אגודה של חסידים מוורשה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי היו מקימי כפר אתא, שממנו צמחה קרית אתא?</p>
+<p>בשנת תרפ"ה (1925) התאגדו בוורשה כמה משפחות של יהודים שרצו לעלות לארץ ישראל. הם הקימו אגודה בשם "עבודת ישראל", כדי לקנות יחד קרקע בארץ ולהקים עליה יישוב חקלאי.</p>
+<p>והם לא היו סתם קבוצה של עולים: כולם היו חסידים ממש. בתמונה הישנה של המייסדים רואים קבוצה של חסידי פיאסצנה. ולקבוצה הזו היה רב, שהוא שהנהיג אותה ושלח את התלמידים לכאן.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: &quot;האדמו&quot;ר החלוץ&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;האדמו&quot;ר החלוץ&quot;</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב של האגודה היה רבי ישעיהו שפירא, אחיו של האדמו"ר מפיאסצנה, רבי קלונימוס קלמיש שפירא, בעל "חובת התלמידים" ו"אש קודש".</p>
+<p>רבי ישעיהו נקרא בפי כל "האדמו"ר החלוץ". הוא לא רק עלה לארץ ישראל – הוא עבד בעצמו את האדמה, ועזר לאנשים רבים להיאחז בקרקע ולעבוד אותה. ובליל שבת היה נראה כמו כל אדמו"ר: לובש שטריימל, עורך שולחן לחסידיו. חסידיו, רובם אנשי עבודה, הגיעו לשולחן בכיפות סרוגות. אדמו"ר מיוחד מאוד.</p>
+<p>הוא פעל רבות בבניין הארץ, וגם כאן, בקהילה הראשונה של כפר אתא, טבע את חותמו. יש גם ספר שלם שנכתב על חייו.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שני בתי כנסת על שם שני אחים ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שני בתי כנסת על שם שני אחים</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשנפטר רבי ישעיהו, קראו תלמידיו על שמו את בית הכנסת "הפועל המזרחי" בקרית אתא. מי שמחפש היטב, ימצא שם לוח זיכרון. ובחותמות הישנות של הספרים בבית הכנסת היה כתוב: בית הכנסת על שם רבי ישעיהו שפירא.</p>
+<p>ובאותה עיר יש גם בית כנסת על שם האדמו"ר מפיאסצנה, אחיו. כך יוצא שבקרית אתא יש שני בתי כנסת, על שם שני האחים.</p>
+<p>פעם כתבתי שזה בית הכנסת היחיד בעולם על שם האדמו"ר מפיאסצנה. מישהו שלח לי תיקון: גם בבית שמש יש קהילה ובית כנסת "אש קודש", של צאצאי המשפחה. ומה טוב שכך – תורתו של האדמו"ר ממשיכה לחיות.</p>
+<p>בית הכנסת על שמו בקרית אתא עבר שנים קשות, אבל בשנים האחרונות, ברוך ה', הוא חזר לפרוח ומלא בתפילה ובלימוד.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: &quot;אני מפיאסצנה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🕯️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">הגיבן הקדוש</h2></div></div>
+<p class="chapter-intro">חסיד אחד ששרד מפיאסצנה, ומשפט אחד של רבו שהחזיק אותו בחיים.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אני מפיאסצנה&quot;</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי שלמה קרליבך אהב מאוד את האדמו"ר מפיאסצנה. הוא קרא את ספריו, לימד מתורתו, ובמשך שנים חיפש מישהו – אדם אחד – שנשאר בחיים מחסידי פיאסצנה. אבל כמעט כולם היו בגטו ורשה, ומגטו ורשה כמעט לא נותרו שרידים.</p>
+<p>יום אחד, כשהלך ברחובות תל אביב, ראה יהודי זקן וגיבן מטאטא את הרחוב. ניגש אליו ושאל: "מאיפה אתה?" ענה הזקן: "אני מפיאסצנה."</p>
+<p>רק לשמע המילה הזו נתמלא רבי שלמה חרדת קודש. "מה אתה זוכר מהרבי?" שאל. ענה הזקן: "עברה עליי שואה, ואתה רוצה שאזכור משהו?" אבל אחר כך הוסיף: "דברים שנחרטו בלב – אי אפשר לשכוח. אספר לך מה שאני זוכר."</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: &quot;ילדים יקרים, ילדים מתוקים&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;ילדים יקרים, ילדים מתוקים&quot;</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הזקן סיפר שהאדמו"ר היה מקרב מאוד את הילדים. בליל שבת היו הילדים רוקדים סביבו, והוא היה קורא להם: "ילדים יקרים, ילדים מתוקים, ילדים קדושים".</p>
+<p>האדמו"ר מפיאסצנה הקדיש את חייו לחינוך. ספרו "חובת התלמידים" נכתב לבני הנעורים, ובשנים האחרונות אף יצא במהדורה מחודשת, וגם בגרסה לבנות.</p>
+<p>והיה משפט אחד שהרבי חזר עליו שוב ושוב, בכל פעם שסיים לדבר עם הילדים:</p>
+<p class="bold-para">"ילדים יקרים, תדעו לכם: הדבר הכי גדול בעולם הוא לעשות טובה למישהו אחר."</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: גם באושוויץ אפשר לעשות טובה ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">גם באושוויץ אפשר לעשות טובה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"כשהגעתי למחנה," סיפר הזקן, "נודע לי שכל משפחתי נעלמה. לא נשאר לי כלום, ולא ידעתי בשביל מה לחיות. ואז נזכרתי במה שאמר לנו הרבי: הדבר הכי גדול בעולם הוא לעשות טובה למישהו אחר.</p>
+<p>גם שם, באושוויץ, יש מה לעשות. היו שם הרבה אנשים שבוכים, שלא יודעים מה יהיה איתם, ואף אחד כבר לא רוצה לשמוע אותם – כי כולם אבלים. אז הייתי יושב ליד אנשים, שומע את הצרות שלהם, בוכה איתם יחד, ומנחם. וכך עברתי את כל השואה."</p>
+<p>והוסיף: "גם כאן, בארץ ישראל, אין לי אף אחד. לפעמים אני מרגיש שאולי די לחיות. ואז אני נזכר ברבי. גם כאן אני יכול לנקות את הרחובות, לעזור פה ושם. זה הכוח שנותן לי לחיות."</p>
+<p>את הסיפור הזה סיפר רבי שלמה קרליבך פעמים רבות, והזמר אהרן רזאל כתב עליו שיר בשם "הגיבן הקדוש".</p>
+<div class="honey-box">🍯 כשאין לאדם כוח בשביל עצמו, הוא עדיין יכול למצוא כוח בשביל אחר – ומשם נולד הכוח לחיות.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: איגרת הגר&quot;א: &quot;רוב התורה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">&quot;לא לעצמו נברא&quot;</h2></div></div>
+<p class="chapter-intro">האם המשפט של האדמו"ר מפיאסצנה מופיע גם בספרים? הגאון מווילנא, הרמח"ל ורבי חיים מוולוז'ין.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">איגרת הגר&quot;א: &quot;רוב התורה&quot;</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגאון מווילנא יצא בדרכו לעלות לארץ ישראל, ובדרך כתב איגרת לבני משפחתו – לאמו, לאשתו ולבני ביתו. לצערנו הוא לא הגיע לארץ: באמצע הדרך חזר, ועל השאלה למה, אמר רק שאין לו רשות. אבל כשחזר, הבעיר אש בתלמידיו, ורבים מהם עלו לארץ במסירות נפש – תחילה לצפת, ואחר כך לירושלים.</p>
+<p>באיגרת ההיא כותב הגר"א לבני ביתו שישמחו זה את זה בדברים טובים, כי זו מצווה גדולה לשמח כל אדם בדברים נחמדים, במחמאות ובמילה טובה. ומסיים במשפט מפתיע: שבזה רוב התורה – לשמח את האדם.</p>
+<p>רוב התורה? מה הכוונה?</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: שני פירושים לדברי הגר&quot;א ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שני פירושים לדברי הגר&quot;א</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p><strong>פירוש ראשון:</strong> "ואהבת לרעך כמוך" הוא כלל גדול בתורה, כמו שאמר רבי עקיבא. ואיך מקיימים אהבת רעים? בעיקר על ידי שמשמחים זה את זה. לכן לשמח אדם הוא עיקר גדול בתורה.</p>
+<p><strong>פירוש שני:</strong> הרמח"ל בספר "דעת תבונות" שואל: מה המטרה של הבורא בתרי"ג המצוות? ומסביר: הבורא הוא הטוב, ודרך הטוב להיטיב. הקדוש ברוך הוא רצה להיטיב לבריותיו. אבל אדם אינו נהנה באמת ממה שאינו שלו, ולכן נתן לנו מצוות – כדי שנקיים אותן ונקבל שכר, והטוב יהיה שלנו.</p>
+<p>נמצא שכל התורה מטרתה להיטיב לבני האדם. וזה מה שאומר הגר"א: "ובזה רוב התורה" – אם הבורא כל כך רוצה להיטיב לך, לך גם אתה בדרכיו, וחפש איך להיטיב לאחרים.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: רבי חיים מוולוז&#x27;ין: &quot;להועיל לאחריני&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">רבי חיים מוולוז&#x27;ין: &quot;להועיל לאחריני&quot;</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תלמידו המובהק של הגר"א היה רבי חיים מוולוז'ין, "אבי הישיבות". לפניו היו בעיקר בתי מדרש – מי שרצה בא ולמד, והלך הביתה. רבי חיים הקים את הישיבה המסודרת הראשונה, שבחורים באו אליה ממרחקים, ישנו בה ולמדו בה בסדר קבוע.</p>
+<p>בהקדמה לספרו "נפש החיים" כותב בנו, רבי יצחק, שאביו היה רגיל להוכיח אותו כשראה שאינו משתתף בצערו של אחר, ותמיד היה אומר לו: שזה כל האדם – לא לעצמו נברא, רק להועיל לאחרים ככל אשר ימצא בכוחו לעשות.</p>
+<p class="bold-para">"שזה כל האדם" – זו המהות של האדם: להועיל לאחר.</p>
+<p>הנה, המשפט שהאדמו"ר מפיאסצנה חזר עליו לפני הילדים – יש לו שורשים עמוקים בדברי גדולי ישראל.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: &quot;ולבן שיניים מחלב&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">😁</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">חיוך שגדול מכוס חלב</h2></div></div>
+<p class="chapter-intro">האם יש חסד שגדול מחסד אחר? הגמרא מגלה שלפעמים הקטן ביותר הוא הגדול ביותר.</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;ולבן שיניים מחלב&quot;</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חסד אפשר לעשות בגוף, בממון, בנפש, בנשמה. האם יש חסד שעדיף על אחר?</p>
+<p>בברכת יעקב ליהודה כתוב:</p>
+<blockquote>חַכְלִילִי עֵינַיִם מִיָּיִן וּלְבֶן שִׁנַּיִם מֵחָלָב (בראשית מט, יב)</blockquote>
+<p>לפי הפשט, יעקב מברך את יהודה בשפע: ארצו תהיה מלאה כרמים, עד שהעיניים יאדימו מרוב יין, ומרעה כל כך טוב שהשיניים יהיו לבנות מחלב.</p>
+<p>אבל חז"ל לא הסתפקו בפשט. אולי קשה היה להם: האם עיניים אדומות משכרות הן ברכה? הרי השכרות היא מהדברים הגרועים ביותר. לכן דרשו את הפסוק בדרך אחרת לגמרי.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: &quot;רמוז לי בעיניך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;רמוז לי בעיניך&quot;</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת כתובות (קיא ע"ב) דורשת: אמרה כנסת ישראל לפני הקדוש ברוך הוא: ריבונו של עולם, רמוז לי בעיניך – שמתוק לי מיין, והראה לי שיניך – שמתוק לי מחלב.</p>
+<p>כלומר: קריצה אחת של עין, רמז קטן שאתה איתי – שווה לי יותר מכל היין. זו ההשגחה הפרטית: כשאדם רואה שהקדוש ברוך הוא עוזר לו בדיוק במקום הנכון, בזמן הנכון, ברגע הנכון.</p>
+<p>הגאון רבי חיים שמואלביץ הסביר כך את דברי רש"י על מכירת יוסף. השיירה שהורידה את יוסף למצרים נשאה בשמים, ולא נפט ועטרן כדרך הישמעאלים, ורש"י אומר שזה כדי שלא יסבול הצדיק מריח רע. אבל מה זה משנה לנער שנמכר לעבד אם הריח טוב או רע? אלא שהבשמים היו קריצה מלמעלה: יוסף, אני איתך.</p>
+<div class="honey-box">🍯 ההרגשה שמישהו איתך, שלא עזבו אותך – שווה מיליונים.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: &quot;טוב המלבין שיניים לחברו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;טוב המלבין שיניים לחברו&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>וממשיכה הגמרא שם: אמר רבי יוחנן: טוב המלבין שיניים לחברו יותר ממשקהו חלב, שנאמר "ולבן שינים מחלב" – אל תקרי "לבן שינים" אלא "ליבון שינים".</p>
+<p>מי שמחייך לחברו, מראה לו את "לובן שיניו", עושה טובה גדולה יותר ממי שמשקה אותו חלב.</p>
+<p>מי שהיה פעם בכותל המערבי בחמש לפנות בוקר, אולי ראה יהודי שקבע לעצמו מנהג: הוא עומד שם ומחלק כוסות קפה חם לכל מי שבא, אנשים ונשים. יש ימים שהוא מחלק כאלף כוסות. ומי שהגיע לוותיקין בכותל בחורף, אחרי שהלך ברגל בקור ירושלמי חותך, יודע מה שווה כוס כזו.</p>
+<p>והגמרא אומרת: חיוך יכול להיות גדול אפילו מזה. למה?</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: רופא השיניים והמטופל המחייך ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">רופא השיניים והמטופל המחייך</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם פגשתי רופא שיניים שסיפר לי סיפור משעשע. יש לו מטופל קבוע שבא אליו שנים רבות לבדיקות, ואף פעם אין לו חורים בשיניים. כמה שהוא בא – אין סתימות.</p>
+<p>הרופא החליט שהוא יודע למה: האיש הזה מחייך כל הזמן. "וזה מה שכתוב," אמר לי בחיוך, "'ולבן שיניים מחלב': יש בחלב סידן לשיניים, אבל החיוך טוב לשיניים יותר מחלב."</p>
+<p>זה כמובן מחוץ לדרך הדרש. אבל יש בו משהו: חיוך מטיב גם עם מי שמקבל אותו, וגם עם מי שנותן אותו.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: לפעמים כוס קפה היא בעצמה חיוך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">💛</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">למה החיוך גדול יותר</h2></div></div>
+<p class="chapter-intro">שני הסברים: אחד על מה שנשאר לנצח, ואחד על הלב של הנותן.</p>
+<article class="story-card" id="story-14" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">לפעמים כוס קפה היא בעצמה חיוך</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>קודם צריך לומר: לפעמים כוס קפה אינה רק כוס קפה. כשמישהו מביא לך משהו בדיוק ברגע הנכון, זה אומר לך: חשבתי עליך, אכפת לי ממך.</p>
+<p>הראיה מהתורה: עמון ומואב נפסלו מלבוא בקהל ה' "עַל דְּבַר אֲשֶׁר לֹא קִדְּמוּ אֶתְכֶם בַּלֶּחֶם וּבַמַּיִם בַּדֶּרֶךְ" (דברים כג, ה). והרי לישראל במדבר לא חסר אוכל – היה להם מן ובאר! אבל לא בלחם עצמו היה העניין. הם לא קידמו את ישראל בפנים מאירות, לא הראו שהם חשובים להם.</p>
+<p>פעם הזמינו אצלי אורחות מירושלים דירה לשבת, לרגל שמחה משפחתית. ביום שישי הייתה תאונה בכביש 6, והן נתקעו שעות. יצאו בשתים עשרה והגיעו חמש דקות לפני הדלקת הנרות, מותשות. הכנתי להן על השולחן מעט עוגה ומשהו חם. אין לכם מושג כמה האיר הדבר את פניהן. הן לא מכירות אותי ואין להן כאן אף אחד – ומישהו חשב עליהן. בסוף, מכל השבת, את העוגה ההיא זכרו.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: פירוש ראשון: מה שנשאר לנצח ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">פירוש ראשון: מה שנשאר לנצח</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובכל זאת, בדרך כלל, למה חיוך גדול יותר מחלב? פירוש אחד: כוס חלב או כוס קפה שותים בחמש דקות, ואחר כך היא נגמרת ונעלמת. אבל חיוך, מילה טובה, מחמאה – יכולים להישאר עם האדם לנצח.</p>
+<p>יש פתגם ידוע: החיוך אינו עולה כסף, אבל שווה זהב. הוא מעשיר את המקבל בלי לרושש את הנותן. הוא נמשך רגע, אבל הזיכרון שלו נשאר לעתים לעולם.</p>
+<p class="bold-para">כוס קפה נגמרת. מילה טובה יכולה ללוות אדם כל חייו.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: הדף שנשאר בארנק ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הדף שנשאר בארנק</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש סיפור ידוע שמסופר בהרבה מקומות בעולם. מורה אחת חילקה לתלמידים דף עם שמות כל בני הכיתה, ורווח מתחת לכל שם, וביקשה מכל אחד לכתוב משהו טוב על כל אחד מחבריו. בסוף השבוע אספה את הדפים, וכתבה לכל תלמיד רשימה של כל הדברים הטובים שכתבו עליו חבריו. חילקה, והעניין נשכח.</p>
+<p>שנים רבות אחר כך נהרג אחד מאותם תלמידים במלחמה. בהלוויה נפגשו בני הכיתה לשעבר והמורה, וההורים ביקשו מהם לבוא לביתם. שם הוציאו דף מקומט ומרופט: "הבן שלנו שמר אותו תמיד, וקרא בו שוב ושוב."</p>
+<p>אז אחד התלמידים הוציא מהארנק את הדף שלו – גם הוא שמר אותו כל השנים. ואשה של אחר אמרה: "בעלי ביקש לשים את הדף הזה באלבום החתונה שלנו." וכך עוד ועוד. המורה פרצה בבכי. היא לא תיארה לעצמה שדף אחד יישמר עשרות שנים.</p>
+<div class="honey-box">🍯 שבו היום וכתבו לאדם אחד שלושה דברים טובים שאתם רואים בו. אולי הוא ישמור את הפתק שנים.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: פירוש שני: חסד מצד הנותן ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">פירוש שני: חסד מצד הנותן</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת סוכה (מט ע"ב) אומרת: בשלושה דברים גדולה גמילות חסדים יותר מן הצדקה. צדקה – בממונו, גמילות חסדים – בין בגופו בין בממונו. צדקה – לעניים, גמילות חסדים – בין לעניים בין לעשירים. צדקה – לחיים, גמילות חסדים – בין לחיים בין למתים. ולכן חסד עם מת נקרא "חסד של אמת".</p>
+<p>לפי הפשט, היתרון של החסד הוא בכמות: אפשר לעשות אותו עם יותר אנשים ובעוד דרכים. אבל המהר"ל ב"נתיבות עולם" (נתיב גמילות חסדים, פרק ב) מסביר שההבדל עמוק יותר.</p>
+<p>צדקה היא מצד המקבל – משום שהוא חסר ונצרך. אם התברר שאינו עני, אין כאן צדקה. מי שנתן מתנות לאביונים למי שאינו אביון, לא יצא ידי חובתו. אבל חסד הוא מצד הנותן – אדם שיש לו לב טוב, שמחפש להשפיע מטובו לזולת. לכן גם אם המקבל אינו צריך דבר, הייתה כאן נתינה, והחסד שלם.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: אברהם, המלאכים ורבקה ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אברהם, המלאכים ורבקה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן מובנת הדוגמה המפורסמת ביותר לחסד בתורה: אברהם אבינו והמלאכים. המלאכים לא היו רעבים ולא צמאים. מה עשה להם אברהם? לפי המהר"ל – זה לא משנה. חסד הוא מצד הנותן, ואברהם נתן מכל הלב.</p>
+<p>וכך גם רבקה. אליעזר, עבד אברהם, הגיע עם עשרה גמלים ועבדים חזקים, ובחן אותה: האם תאמר "שתה וגם גמליך אשקה"? רבים שואלים: מה זה המבחן הזה? אליעזר ועבדיו יכולים לשאוב לבד! למה שנערה תשאב לכל הגמלים?</p>
+<p>אבל זה בדיוק המבחן. אליעזר לא חיפש מי שעושה צדקה כשרואים מסכן. הוא חיפש מי שנהנית להיטיב. ומי שאוהב לתת – לא שואלים אותו "למה".</p>
+<p>כשהייתי כבר בכיתה ז', סבא שלי עוד היה מביא לי ממתק בכל פעם שנפגשנו בבית הכנסת. אמרתי לו: "סבא, אני כבר גדול." אחרי כמה שבועות ניגש אליי: "תגיד לי מה אפשר להביא לך. אני חייב להביא לך משהו." זה אדם שנהנה לתת.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: &quot;בסבר פנים יפות&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;בסבר פנים יפות&quot;</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגאון רבי חיים פרידלנדר מסיק מכאן: אם עיקר החסד הוא מצד הנותן, הרי שבמעשה החסד חשוב יותר איך אנחנו עושים מאשר מה אנחנו עושים. עיקר החסד הוא הלב שמוכנס לתוך המעשה.</p>
+<p>כמו שבין אדם למקום "רחמנא ליבא בעי" – הקדוש ברוך הוא אינו חפץ רק במעשים חיצוניים, אלא שייעשו מתוך פנימיות הלב – כך גם בין אדם לחברו. העיקר שמקבל החסד ירגיש שהוא נעשה מכל הלב, מתוך התעניינות ואכפתיות, ושאני באמת רוצה בטובתו. וזה מה שאמר שמאי: "הוי מקבל את כל האדם בסבר פנים יפות" (אבות א, טו).</p>
+<p>כשאתה נותן כוס חלב לנצרך, אתה ממלא את חסרונו – וזו צדקה. אבל כשאתה מחייך לאדם מכל הלב, אתה נותן לו את הלב שלך, את עצמך. וזה החסד הגדול ביותר.</p>
+<p class="bold-para">הדבר הכי גדול בעולם הוא לעשות טובה למישהו אחר. ולפעמים הטובה הגדולה ביותר היא חיוך מכל הלב.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
