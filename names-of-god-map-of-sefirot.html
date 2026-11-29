@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🗝️ שמות ה&#x27; – א: מפת הספירות, המלכות והגאולה</title>
+<meta name="description" content="למה התורה קוראת לבורא בשמות רבים, איזה שם שייך לכל אחת מעשר הספירות, ואיך הצדקה והאחדות בין יוסף לדוד מביאות את הגאולה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🗝️ שמות ה&#x27; – א: מפת הספירות, המלכות והגאולה</h1>
+  <p class="hero-subtitle">למה התורה קוראת לבורא בשמות רבים, איזה שם שייך לכל אחת מעשר הספירות, ואיך הצדקה והאחדות בין יוסף לדוד מביאות את הגאולה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-18 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/5opTYlXiMDQ" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🗺️ שמות רבים לבורא אחד</a><ul class="toc-stories"><li><a href="#story-1">שלושה קווים ועשר ספירות</a></li><li><a href="#story-2">למה פעם כך ופעם אחרת?</a></li><li><a href="#story-3">האותיות הן הגוף, הניקוד הוא הדלק</a></li><li><a href="#story-4">תפילה מכוונת לכתובת הנכונה</a></li><li><a href="#story-5">שאלה מוזרה בסנה</a></li><li><a href="#story-6">&quot;ושמי ה&#x27; לא נודעתי להם&quot;</a></li><li><a href="#story-7">המפה: שם לכל ספירה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">👑 מלכות: אדון עולם</a><ul class="toc-stories"><li><a href="#story-8">מה זה אדון?</a></li><li><a href="#story-9">שולחן גדול ושלושים מעלות</a></li><li><a href="#story-10">מלך ומושל</a></li><li><a href="#story-11">&quot;אדנ-י שפתי תפתח&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">✨ האות א&#x27; – אות השכינה</a><ul class="toc-stories"><li><a href="#story-12">תאומים עם א&#x27; ובלי א&#x27;</a></li><li><a href="#story-13">ארבעה חטאים שמגרשים את השכינה</a></li><li><a href="#story-14">מה מסתתר בשם אדנות</a></li><li><a href="#story-15">&quot;וה&#x27; ברך את אברהם בכל&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">💧 יסוד: א-ל חי, צדיק וצדקה</a><ul class="toc-stories"><li><a href="#story-16">&quot;צמאה נפשי לאלוקים לא-ל חי&quot;</a></li><li><a href="#story-17">קריעת הירדן: &quot;כי א-ל חי בקרבכם&quot;</a></li><li><a href="#story-18">צדיק, צדק וצדקה</a></li><li><a href="#story-19">למה &quot;צדקה תציל ממות&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🌳 יוסף ודוד: סוד הגלות וסוד הגאולה</a><ul class="toc-stories"><li><a href="#story-20">סמיכת גאולה לתפילה</a></li><li><a href="#story-21">כל גלות התחילה בפירוד</a></li><li><a href="#story-22">שני עצים בידו של הנביא</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">⚖️ משפט שלמה: הילד החי והילד המת</a><ul class="toc-stories"><li><a href="#story-23">שתי נשים ותינוק אחד</a></li><li><a href="#story-24">הסיכום שחשף את האמת</a></li><li><a href="#story-25">שתי ממלכות ושני משיחים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🌟 צב-אות, הוי&quot;ה, אלוקים וא-ל</a><ul class="toc-stories"><li><a href="#story-26">צב-אות: מקור הנבואה</a></li><li><a href="#story-27">שם הוי&quot;ה: הגזע של העץ</a></li><li><a href="#story-28">&quot;במה אדע כי אירשנה?&quot;</a></li><li><a href="#story-29">אלוקים ו&quot;אלוקים אחרים&quot;</a></li><li><a href="#story-30">א-ל: מידת החסד</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שמות רבים לבורא אחד</h2></div></div>
+<p class="chapter-intro">מי שפותח את התנ"ך פוגש את הבורא בשמות שונים. השמות האלה אינם כינויים מתחלפים: כל שם הוא צינור אחר שדרכו יורד השפע לעולם.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שלושה קווים ועשר ספירות</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כדי להבין את שמות ה' צריך לפרוש לפנינו את המפה שכבר מוכרת: עשר הספירות. בראש עומד הכתר, ותחתיו חכמה ובינה, חסד וגבורה, תפארת, נצח והוד, יסוד, ובסוף המלכות.</p>
+<p>הספירות מסודרות בשלושה קווים. הקו הימני הוא <strong>קו החסד</strong>: חכמה, חסד ונצח. הקו השמאלי, שבספרים נקרא "סטרא דשמאלא", הוא <strong>קו הדין</strong>: בינה, גבורה והוד. ובאמצע עומד <strong>קו הרחמים</strong>: כתר, תפארת, יסוד ומלכות.</p>
+<div class="honey-box">🍯 כדאי לזכור את שלושת הקווים. כמעט כל מה שנלמד על השמות נשען עליהם.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: למה פעם כך ופעם אחרת? ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">למה פעם כך ופעם אחרת?</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם כתוב בתורה שם הוי"ה לבדו. פעם שם הוי"ה יחד עם אלוקים. פעם רק י-ה. פעם א-ל, פעם צב-אות, ופעם אלוקים. ונשאלת השאלה: מה פשר השמות האלה? מדוע במקום אחד מופיע שם אחד, ובמקום אחר שם אחר?</p>
+<p>התשובה הכללית היא ששם הוי"ה שייך במיוחד לאחת הספירות, אבל הוא גם שם כולל לכל הספירות. ההבדל הוא בניקוד: בכל ספירה הוא מופיע בניקוד אחר. בסידורים הרגילים לא רואים את זה, אבל בסידור המקובלים אפשר לראות שבכל ברכה ובכל תפילה השם מנוקד בצורה אחרת.</p>
+<p class="bold-para">כל שם הוא דרך אחרת שבה ה' מתגלה ומשפיע.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: האותיות הן הגוף, הניקוד הוא הדלק ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האותיות הן הגוף, הניקוד הוא הדלק</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האותיות הן המהות, אבל ההוצאה לפועל היא הניקוד. נסו לקרוא את האות א' בלי ניקוד: אי אפשר. אין מה לבטא. רק הניקוד הופך את האות לקול, למשהו שיוצא לעולם.</p>
+<p>זה נכון גם בשפה הפשוטה. כתבו "שבת" בפתח וקמץ, ויש לפניכם את יום השבת. כתבו אותן אותיות בקמץ ופתח, ויש לפניכם פועל: מישהו שָׁבַת ממלאכתו. יש קשר בין המילים, אבל הניקוד שינה את כל המשמעות.</p>
+<p>כך גם בשם ה'. לפי המקובלים, בכתר השם מנוקד בקמץ, בחכמה בפתח, בבינה בצירה, בחסד בסגול, בגבורה בשווא, בתפארת בחולם, בנצח בחיריק, בהוד בקובוץ וביסוד בשורוק. ובמלכות? בלי שום ניקוד, כי למלכות אין דבר משל עצמה: היא רק מקבלת מכל הספירות שמעליה.</p>
+<div class="honey-box">🍯 הניקוד הוא הדלק של האותיות. אותן אותיות, ניקוד אחר, ועולם אחר לגמרי.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: תפילה מכוונת לכתובת הנכונה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תפילה מכוונת לכתובת הנכונה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה המקובלים הקפידו על ניקוד שונה בכל ברכה של שמונה עשרה? כי בתפילה אנחנו מבקשים לעורר שפע מלמעלה, והמקובלים ידעו בדיוק מאיזו ספירה צריך לבקש כל דבר.</p>
+<p>בברכת "אתה חונן", שבה מבקשים דעת, השם מנוקד בפתח. ממי מבקשים חכמה? מספירת החכמה, והניקוד שלה פתח. בברכת השנים, שבה מבקשים פרנסה וברכה גשמית, השם מנוקד בחיריק, כי שם פונים למידת הנצח.</p>
+<p>זו דוגמה קטנה אחת, אבל היא מלמדת עיקרון גדול: התפילה אינה רק מילים. היא פנייה מכוונת לצינור הנכון, כדי שהשפע יירד בדיוק למקום שבו צריך אותו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: שאלה מוזרה בסנה ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שאלה מוזרה בסנה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשה' שולח את משה להוציא את ישראל ממצרים, משה אומר:</p>
+<blockquote>"הנה אנכי בא אל בני ישראל ואמרתי להם אלוקי אבותיכם שלחני אליכם, ואמרו לי מה שמו, מה אמר אלהם" (שמות ג, יג).</blockquote>
+<p>לכאורה, מה זה משנה איך קוראים לו? ישראל יודעים שיש אלוקים. הם שמעו מאברהם, מיצחק ומיעקב שהבורא מנהיג את העולם. ואם לא היו מאמינים, מה היה עוזר להם לשמוע שם? ובכל זאת משה שואל, וה' עונה לו:</p>
+<blockquote>"אהי"ה אשר אהי"ה... כה תאמר לבני ישראל אהי"ה שלחני אליכם" (שמות ג, יד).</blockquote>
+<p><strong>ישראל לא שאלו איך קוראים לבורא. הם שאלו דרך איזו מידה אלוקית, דרך איזה צינור, תגיע אליהם יציאת מצרים.</strong> וה' ענה: דרך שם אהי"ה, שם הכתר.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: &quot;ושמי ה&#x27; לא נודעתי להם&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;ושמי ה&#x27; לא נודעתי להם&quot;</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהמשך אומר ה' למשה:</p>
+<blockquote>"וארא אל אברהם אל יצחק ואל יעקב בא-ל ש-די, ושמי ה' לא נודעתי להם" (שמות ו, ג).</blockquote>
+<p>גם כאן אפשר לשאול: אם זה אותו אלוקים, מה ההבדל אם נגלה לאבות בשם א-ל ש-די או בשם הוי"ה? אבל עכשיו כבר מבינים. יש דרכים רבות, צינורות רבים. לאבות נגלה ה' דרך מידה אחת. אל משה ואל דור יציאת מצרים הוא נגלה גם דרך שם הוי"ה, מידה שהאבות לא הכירו כך.</p>
+<div class="honey-box">🍯 שמות ה' אינם שמות של כמה כוחות. הם כמה דרכים שבהן אותו בורא אחד מתגלה.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: המפה: שם לכל ספירה ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">המפה: שם לכל ספירה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>זו המפה בכללותה, לפי ספרי הקבלה:</p>
+<ul class="story-list"><li><strong>כתר</strong> – אהי"ה</li><li><strong>חכמה</strong> – י-ה</li><li><strong>בינה</strong> – שם הוי"ה בניקוד של אלוקים</li><li><strong>חסד</strong> – א-ל</li><li><strong>גבורה</strong> – אלוקים</li><li><strong>תפארת</strong> – שם הוי"ה</li><li><strong>נצח</strong> – הוי"ה צב-אות</li><li><strong>הוד</strong> – אלוקים צב-אות</li><li><strong>יסוד</strong> – א-ל חי, וגם ש-די</li><li><strong>מלכות</strong> – אדנות</li></ul>
+<p>שימו לב לקו השמאלי, קו הדין: בינה, גבורה והוד, וכולם קשורים בשם אלוקים. ובכל זאת, אלוקים שבגבורה מנוקד אחרת מאלוקים שבבינה, ומכיוון שהניקוד שונה, גם המשמעות שונה לגמרי.</p>
+<p class="bold-para">א-ל הוא חסד, אלוקים הוא דין. כמו שאומרים "א-ל מלך נאמן", בלי אלוקים: מידת חסד שלמה.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: מה זה אדון? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מלכות: אדון עולם</h2></div></div>
+<p class="chapter-intro">מתחילים מלמטה, מהשם הקרוב ביותר אלינו: שם אדנות, שם המלכות.</p>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה זה אדון?</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהרבה מקומות בתנ"ך מופיע שם ה' בצורת אדנות. אדון הוא מי שמושל, שליט, בעל הבית. ומכאן מובן הקשר בין אדנות למלכות. מה היא המלכות? השליטה. דרך מידת המלכות כל הנהגת הספירות מגיעה אל העולם התחתון, ולכן היא נקראת מלכות: בה נראית מלכותו של הקדוש ברוך הוא בעולם.</p>
+<p>אבל יש כאן שאלה. אצלנו, אדון הוא מי שיש לו עבדים או פועלים. האם ראיתם פעם אדון שאין לו על מי להיות אדון? וגם מלך: מלך שאין לו על מי למלוך אינו מלך. אולי מלך שיצא לפנסיה.</p>
+<p>ואנחנו אומרים בכל בוקר: <strong>"אדון עולם אשר מלך בטרם כל יציר נברא"</strong>. עוד לא היה שום נברא, והוא כבר היה אדון וכבר היה מלך. איך זה ייתכן?</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: שולחן גדול ושלושים מעלות ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שולחן גדול ושלושים מעלות</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תגידו לי, השולחן הזה גדול או קטן? תלוי. ליד שולחנון קטן ממנו בחצי הוא גדול. ליד שולחן ארוך פי שניים הוא קטן. שלושים מעלות זה חם או קר? ביחס לעשרים מעלות חם, ביחס לארבעים קר. מצד עצמו, שלושים מעלות אינו חם ואינו קר.</p>
+<p>אצלנו כל המושגים יחסיים. גם "מלך" ו"אדון" הם מושגים יחסיים: הוא מלך ביחס לעמו, אדון ביחס לעבדו. וכשאין למה לייחס את המלכות, אין מלכות.</p>
+<p>מלך בשר ודם נולד כמו כל אדם. אין הבדל ביולוגי בינו לבין השכן שנולד עבד. הנסיבות הפכו אחד למלך ואחד לעבד, אבל במהותו הוא אדם ככל האדם.</p>
+<p>אצל הקדוש ברוך הוא הערכים מוחלטים. הוא אינו מלך ביחס למישהו. הוא מלך מצד עצמו, מצד מהותו. לכן גם בטרם כל יציר נברא, כשלא היה למה לייחס דבר, הוא כבר היה אדון וכבר היה מלך.</p>
+<div class="honey-box">🍯 המלכות שלנו היא תוצאה של נסיבות. המלכות של ה' היא מהותו.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: מלך ומושל ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מלך ומושל</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוד המלך אומר:</p>
+<blockquote>"כי לה' המלוכה ומושל בגוים" (תהלים כב, כט).</blockquote>
+<p>מה ההבדל בין מלך למושל? כשיוסף סיפר לאחיו את חלום האלומות, הם השיבו לו:</p>
+<blockquote>"המלך תמלך עלינו אם משול תמשל בנו" (בראשית לז, ח).</blockquote>
+<p>מלך הוא מי שממליכים אותו בהסכמת העם. מושל הוא מי ששולט בכוח, בלי שבחרו בו. האחים אמרו ליוסף: אתה חושב שנבחר בך למלך? זה לא יקרה. ואתה חושב שתצליח לשלוט בנו בכוח? גם זה לא.</p>
+<p>ועכשיו מובן הפסוק: <strong>"כי לה' המלוכה"</strong> – המלוכה היא מהותו, ולכן הוא <strong>"מושל בגוים"</strong> גם כשהם אינם מקבלים אותו. מלכותו אינה תלויה בהסכמה של אף אחד.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: &quot;אדנ-י שפתי תפתח&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אדנ-י שפתי תפתח&quot;</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המלכות היא המבוא לכל שאר השמות. זה השם הקרוב ביותר והנתפס ביותר על ידי הנבראים, כי המלכות מבטאת את היחס שבין הקדוש ברוך הוא לאדם.</p>
+<p>לכן, כשעומדים להתפלל, פותחים:</p>
+<blockquote>"אדנ-י שפתי תפתח ופי יגיד תהלתך" (תהלים נא, יז).</blockquote>
+<p>השם הכתוב כאן הוא שם אדנות, שם המלכות. למה דווקא הוא? כי התפילה היא ניסיון לפעול על כל הספירות, והמפתח לכל הספירות הוא מידת המלכות. היא המקשרת בין הספירות לבין האדם והעולם. כל השפעה של האדם למעלה עוברת דרכה, ולכן פונים אליה ראשונה.</p>
+<p class="bold-para">התפילה נפתחת בדלת הקרובה אלינו, והדלת הזאת מובילה אל כל הארמון.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: תאומים עם א&#x27; ובלי א&#x27; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">✨</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">האות א&#x27; – אות השכינה</h2></div></div>
+<p class="chapter-intro">בשם אדנות האות הראשונה היא א'. והאות הזאת, בכל מקום בתורה, מסמלת את השכינה.</p>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">תאומים עם א&#x27; ובלי א&#x27;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספר בראשית מסופר על שתי נשים שילדו תאומים: רבקה ותמר. אצל רבקה כתוב:</p>
+<blockquote>"והנה תומם בבטנה" (בראשית כה, כד)</blockquote>
+<p>בלי א'. אצל תמר כתוב:</p>
+<blockquote>"והנה תאומים בבטנה" (בראשית לח, כז)</blockquote>
+<p>עם א'. רש"י מסביר שאצל תמר שניהם היו צדיקים, ולכן כתוב מלא. אצל רבקה אחד צדיק ואחד רשע, ולכן כתוב חסר.</p>
+<p>אבל למה דווקא א' חסרה? למה לא מ' או ו'? כי <strong>כאשר יש רשע, השכינה מסתלקת</strong>. והאות שמסמלת את השכינה היא א'. ולכן דווקא היא נעלמת מהמילה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: ארבעה חטאים שמגרשים את השכינה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ארבעה חטאים שמגרשים את השכינה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אותו סימן חוזר בתורה בכמה מקומות:</p>
+<ul class="story-list"><li><strong>גילוי עריות.</strong> כשאבימלך לקח את שרה, ה' אמר לו בחלום: "ואחשך גם אנכי אותך מחטו לי" (בראשית כ, ו). המילה "מחטוא" נכתבה בלי א', כי גילוי עריות מגרש את השכינה.</li><li><strong>עבודה זרה בשגגה.</strong> כשהציבור טועה ועובד עבודה זרה, מביאים "ושעיר עזים אחד לחטת" (במדבר טו, כד). "לחטאת" נכתב בלי א'.</li><li><strong>קיטור למלכת השמים.</strong> אלה שעבדו עבודה זרה בימי ירמיהו אמרו: "ומן אז חדלנו לקטר למלכת השמים" (ירמיהו מד, יח). "מלאכת" נכתבה בלי א'.</li><li><strong>מאכלות אסורות.</strong> "ונטמתם בם" (ויקרא יא, מג), ולא "ונטמאתם". מי שמטמא את נפשו במאכלות אסורים, השכינה מסתלקת ממנו.</li></ul>
+<div class="honey-box">🍯 כשהשכינה מסתלקת, התורה מראה זאת באות שחסרה מהמילה.</div>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: מה מסתתר בשם אדנות ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מה מסתתר בשם אדנות</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם בשם אדנות האות א' מסמלת את השכינה ואת הכתר. האות י' שבסוף מסמלת את שם הוי"ה, כי כל השמות יונקים ממנו. והאותיות ד"נ שבאמצע, שבגימטריה עולות 54, רומזות לפי המקובלים לצירופים של שם הוי"ה.</p>
+<p>כך השם הקרוב ביותר אלינו כבר מכיל בתוכו את הכתר העליון ואת שם הוי"ה. מי שפונה למלכות, פונה דרכה אל הכול.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: &quot;וה&#x27; ברך את אברהם בכל&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;וה&#x27; ברך את אברהם בכל&quot;</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שם האדנות מכונה בכמה מקומות גם בשם "כל". כתוב:</p>
+<blockquote>"ואברהם זקן בא בימים, וה' ברך את אברהם בכל" (בראשית כד, א).</blockquote>
+<p>מה זה "בכל"? היה לו רכב? היה לו גמל, וילה וכסף, ומה עוד יהודי צריך? כך אפשר לפרש בפשטות. אבל הרמב"ן מבאר ש"בכל" היא מידה. מידת "כל" היא מידת המלכות, ולמה היא נקראת כך? כי השפע של כל המידות כולן עובר דרכה אל העולם התחתון.</p>
+<p>המלכות עצמה אין לה דבר משלה: הכול תלוי ממי היא מקבלת. כשהיא מקבלת ממידת הגבורה, יש בעולם דין, צרות ומלחמות. כשהיא מקבלת מהחסד, יש שפע וברכה. ואברהם זכה שהמלכות תשפיע עליו מכל המידות כולן.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: &quot;צמאה נפשי לאלוקים לא-ל חי&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">💧</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">יסוד: א-ל חי, צדיק וצדקה</h2></div></div>
+<p class="chapter-intro">הספירה שמזינה את המלכות בחיים ובשפע היא היסוד. שמה א-ל חי, והסוד שלה הוא הצדקה.</p>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;צמאה נפשי לאלוקים לא-ל חי&quot;</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוד המלך אומר:</p>
+<blockquote>"צמאה נפשי לאלוקים לא-ל חי" (תהלים מב, ג).</blockquote>
+<p>מה פירוש "א-ל חי"? וכי יש, חלילה, א-ל שאינו חי? אלא "א-ל חי" הוא שמה של ספירת היסוד. מידת היסוד ממשיכה דרך המלכות אל העולם את כל מצבי החיים. כל החיות שיש בעולם יונקת דרך המלכות ממידת היסוד.</p>
+<p>המילה "חי" עצמה מלמדת זאת: האות ח' מסמלת חומר, והאות י' מסמלת רוח. מה הם חיים? החיבור של החומר עם הרוח.</p>
+<p>כשהמלכות מקבלת מן היסוד, היא נקראת "ארץ חיים": "לולא האמנתי לראות בטוב ה' בארץ חיים" (תהלים כז, יג). וכשאנחנו מבקשים בימים הנוראים "זכרנו לחיים" ו"כתבנו בספר החיים", אנחנו מבקשים שהקדוש ברוך הוא ימשיך עלינו חיות ממידת היסוד.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: קריעת הירדן: &quot;כי א-ל חי בקרבכם&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">קריעת הירדן: &quot;כי א-ל חי בקרבכם&quot;</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשהמלכות יונקת מן הגבורה, יש צרות ומלחמות. כשהיא יונקת מן היסוד, עם ישראל זוכה להצלחה גדולה. לפני שישראל עברו את הירדן, אמר להם יהושע:</p>
+<blockquote>"בזאת תדעון כי א-ל חי בקרבכם, והוריש יוריש מפניכם את הכנעני ואת החתי ואת החוי ואת הפרזי..." (יהושע ג, י).</blockquote>
+<p>מה הקשר בין קריעת הירדן לכיבוש הארץ? קריעת הירדן היא עדות שיש לכם הנהגה של חיבור בין היסוד למלכות, "א-ל חי בקרבכם". ואם מידת היסוד שורה בקרבכם, ההצלחה מובטחת, והארץ כולה תיכבש.</p>
+<p>מידת היסוד נקראת גם "ש-די", ובה נגלה ה' לאבות. ההבדל ביניהם: ש-די הוא הצד הנסתר של היסוד, ו"א-ל חי" הצד הגלוי.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: צדיק, צדק וצדקה ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">צדיק, צדק וצדקה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מידת היסוד נקראת גם <strong>צדיק</strong>: "וצדיק יסוד עולם" (משלי י, כה). המלכות נקראת <strong>צדק</strong>. וכשהצדיק, מידת היסוד, משפיע על הצדק, על המלכות, נוצר שפע שנקרא <strong>צדקה</strong>.</p>
+<p>הצדיק הוא הנותן, הצדק הוא המקבל, והצדקה היא המתנה.</p>
+<p>עכשיו מובן פסוק מפתיע בברית בין הבתרים. ה' מבטיח לאברהם זרע כמספר הכוכבים, וכתוב: "והאמן בה' ויחשבה לו צדקה" (בראשית טו, ו). מה פתאום "צדקה"? וכי הקדוש ברוך הוא עשה כאן צדקה? אבל צדקה היא החיבור של היסוד והמלכות, וכל קיומו של עם ישראל תלוי בחיבור הזה. וכך גם אומר הנביא: "אני מדבר בצדקה רב להושיע" (ישעיהו סג, א): החיבור של היסוד והמלכות הוא שמביא את הישועה.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: למה &quot;צדקה תציל ממות&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה &quot;צדקה תציל ממות&quot;</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתורה יש מצוות צדקה. כשאדם נותן צדקה, הוא מעורר את מידת היסוד, ומידת היסוד מחזירה את השפע אל הצדק, אל המלכות.</p>
+<p>ומה היא מידת היסוד? מידת החיים. ממילא, מי שנותן צדקה ממשיך חיות אל המלכות, אל העולם ואל עצמו. ועכשיו מובן הפסוק:</p>
+<blockquote>"וצדקה תציל ממות" (משלי י, ב).</blockquote>
+<p class="bold-para">הצדקה מעוררת את מידת החיים, ולכן היא מצילה מן המוות.</p>
+<div class="honey-box">🍯 מטבע קטן שנותנים לעני מעורר למעלה את מידת החיים. זה לא רק חסד לאדם אחד; זה פתח של חיים לעולם כולו.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: סמיכת גאולה לתפילה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🌳</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">יוסף ודוד: סוד הגלות וסוד הגאולה</h2></div></div>
+<p class="chapter-intro">היסוד הוא יוסף, המלכות היא דוד. כשהם נפרדים יש גלות, וכשהם מתחברים באה הגאולה.</p>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">סמיכת גאולה לתפילה</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תחילת התפילה היא במלכות, והגאולה תלויה כולה ביסוד. מכאן הלכה ידועה: צריך לסמוך גאולה לתפילה. בקריאת שמע מותר במקרים מסוימים להפסיק בין פרק לפרק, אבל בין "גאל ישראל" לתחילת שמונה עשרה אסור להפסיק.</p>
+<p>למה? כי התפילה, בקשת הצרכים שלנו, היא מלכות. והגאולה היא יסוד. ובין יסוד למלכות אסור שתהיה הפסקה.</p>
+<p>יוסף נקרא "יוסף הצדיק", והוא מידת היסוד. דוד הוא מלכות בית דוד. החיבור בין יוסף לדוד הוא שמביא את הגאולה, ולכן הגאולה תבוא על ידי <strong>משיח בן יוסף</strong> ו<strong>משיח בן דוד</strong>: האחד ממידת היסוד, והשני ממידת המלכות.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: כל גלות התחילה בפירוד ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כל גלות התחילה בפירוד</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז"ל אמרו שאין ישראל נגאלים אלא בזכות הצדקה, ובנביא כתוב: "בצדקה תכונני" (ישעיהו נד, יד). למה דווקא בזכות הצדקה? כי הצדקה מחברת את היסוד עם המלכות, והחיבור הזה הוא סוד הגאולה.</p>
+<p>ומה הוא סוד הגלות? <strong>ההפרדה בין יסוד למלכות.</strong> הביטו בתולדות עם ישראל:</p>
+<ul class="story-list"><li>כשהשבטים מכרו את יוסף והייתה הפרדה בינו לבין אחיו, באה גלות מצרים.</li><li>כשהממלכה נחלקה בין מלכות יהודה למלכות ישראל, שעמדה בראשה מלכות מבית יוסף, בא חורבן הבית הראשון.</li><li>הבית השני חרב בעוון שנאת חינם, כלומר בעוון הפירוד.</li></ul>
+<p><strong>שנאת חינם היא הסיבה לכל הגלויות, ואהבת חינם היא הסיבה לגאולה.</strong> והאהבה מתבטאת בצדקה.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: שני עצים בידו של הנביא ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שני עצים בידו של הנביא</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל מה שנאמר כאן כתוב במפורש בספר יחזקאל:</p>
+<blockquote>"ואתה בן אדם קח לך עץ אחד וכתב עליו ליהודה ולבני ישראל חבריו, ולקח עץ אחד וכתוב עליו ליוסף עץ אפרים וכל בית ישראל חבריו. וקרב אתם אחד אל אחד לך לעץ אחד והיו לאחדים בידך" (יחזקאל לז, טז-יז).</blockquote>
+<p>עץ אחד הוא יהודה וחבריו, ועץ שני הוא יוסף וחבריו. הנביא מחבר אותם ביד אחת. ואם ישאלו אותו: מה קרה לך, נביא? פתחת נגרייה? הוא יענה שזו הגאולה:</p>
+<blockquote>"ועשיתי אתם לגוי אחד בארץ בהרי ישראל, ומלך אחד יהיה לכלם למלך, ולא יהיו עוד לשני גוים ולא יחצו עוד לשתי ממלכות עוד" (יחזקאל לז, כב).</blockquote>
+<div class="honey-box">🍯 הגאולה תלויה בחיבור שבין עץ יוסף לעץ יהודה: בין מידת היסוד למידת המלכות.</div>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: שתי נשים ותינוק אחד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">משפט שלמה: הילד החי והילד המת</h2></div></div>
+<p class="chapter-intro">אחד הסיפורים המפורסמים בתנ"ך מקבל עומק חדש לגמרי כשמבינים את סוד היסוד והמלכות.</p>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי נשים ותינוק אחד</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בגבעון נראה ה' לשלמה בחלום ואמר לו: שאל מה אתן לך. שלמה ביקש חכמה. ואין הכוונה שביקש לפתור חידות. על הכתר אי אפשר לבקש, אבל שלמה ביקש להגיע קרוב מאוד אליו: לספירת החכמה.</p>
+<p>מיד אחר כך באות לפניו שתי נשים. שתיהן גרו בבית אחד, שתיהן ילדו בהפרש של שלושה ימים, ואין עוד איש בבית. בנה של האחת מת בלילה, כי שכבה עליו. ועכשיו כל אחת טוענת: החי שלי והמת שלך.</p>
+<p>היום היו עושים בדיקה גנטית. לשלמה לא הייתה בדיקה כזאת, אבל הייתה לו חכמה. הוא אמר: "גזרו את הילד החי לשנים" (מלכים א ג, כה). האם האמיתית צעקה: "תנו לה את הילוד החי והמת אל תמיתהו", והשנייה אמרה: "גם לי גם לך לא יהיה, גזרו" (שם, כו).</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: הסיכום שחשף את האמת ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הסיכום שחשף את האמת</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש כאן קושיות. למה שלמה חוזר על דברי הנשים? "זאת אמרת זה בני החי ובנך המת, וזאת אמרת לא כי בנך המת ובני החי" (שם, כג). הוא כבר שמע אותן. ועוד: איך לקח על עצמו סיכון כזה? מה היה קורה אילו שתיהן היו אומרות "אל תחתוך"? הרי גם אישה רגילה לא תסכים שיחתכו תינוק, גם אם אינו שלה.</p>
+<p>בדרך הפשט, שלמה ירד לעומק הנפש. הקשיבו לסדר המילים. האחת אומרת: "בני החי ובנך המת" – מה שבוער בה הוא הבן החי שלה. השנייה אומרת: "בנך המת ובני החי" – מה שבוער בה הוא שלחברתה לא יהיה בן.</p>
+<p>אדם אומר קודם את מה שלוחץ לו על הלב. שלמה שמע את זה והבין: מי שהעיקר אצלה הוא "בנך המת", תהיה מוכנה גם לחתוך. זה עומק המשפט.</p>
+<div class="honey-box">🍯 לפעמים סדר המילים של אדם מגלה מה באמת בוער בלבו.</div>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: שתי ממלכות ושני משיחים ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי ממלכות ושני משיחים</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספרי הקבלה מובא שהשתיים הן רחל ולאה: ממלכת יהודה, שמיוחסת ללאה, וממלכת ישראל, שמיוחסת לרחל. ואל תיבהלו מהכינוי הקשה שבפסוק: גם הנביא יחזקאל, בפרק טז, מכנה כך את שתי הממלכות שסטו מאחרי ה'.</p>
+<p>לעם ישראל יש משיח בן יוסף, שעתיד להיהרג ולכן נקרא "הילד המת", ומשיח בן דוד, שעתיד להישאר בחיים ולכן נקרא "הילד החי". הוויכוח הוא ממי יצא המשיח החי.</p>
+<p>החרב של שלמה היא הצעה: אם אין פשרה, נחלק. גם אחרי הגאולה יהיו שתי ממלכות. אחת הסכימה, והשנייה צעקה: אל תחתכו! ושלמה הבין שממי שהסכימה לחלוקה לא ייצא המשיח, כי גאולה עם שתי ממלכות אינה גאולה. <strong>גאולה פירושה ממלכה אחת.</strong></p>
+<p>זאת שאמרה "תנו לה, רק אל תגזרו" הבינה שכאשר הכול באמת אחד, אין עוד "שלי" ו"שלך". אם יחתכו, הגאולה עצמה תמות. ממנה יוצא המלך החי.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: צב-אות: מקור הנבואה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🌟</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">צב-אות, הוי&quot;ה, אלוקים וא-ל</h2></div></div>
+<p class="chapter-intro">עולים בסולם הספירות: הנבואה של הנביאים, שם הרחמים, הדין והשרים של האומות, ומידת החסד של אברהם.</p>
+<article class="story-card" id="story-26" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">צב-אות: מקור הנבואה</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שם צב-אות משותף לנצח ולהוד. אלא שנצח שייך לקו החסד, ולכן שמו הוי"ה צב-אות, והוד שייך לקו הדין, ולכן שמו אלוקים צב-אות. לפעמים הם מופיעים בתהלים כל אחד לבדו, ולפעמים יחד.</p>
+<p>לפי ספרי הקבלה, הנבואה של כל הנביאים, חוץ ממשה רבנו, באה ממידות נצח והוד. לכן ישעיהו אומר:</p>
+<blockquote>"בשנת מות המלך עזיהו ואראה את אדנ-י ישב על כסא רם ונשא" (ישעיהו ו, א)</blockquote>
+<p>וכשהוא נבהל הוא אומר:</p>
+<blockquote>"כי את המלך ה' צב-אות ראו עיני" (ישעיהו ו, ה).</blockquote>
+<p>זו דרגת הנבואה שלו: צב-אות. משה רבנו, לעומת זאת, מתנבא תמיד ב"כה אמר ה'", כי נבואתו באה ממידת התפארת, שמעל נצח והוד.</p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: שם הוי&quot;ה: הגזע של העץ ←</a></div>
+</article>
+<article class="story-card" id="story-27" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שם הוי&quot;ה: הגזע של העץ</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שם הוי"ה הוא שם התפארת. כל השמות האחרים יוצאים ממנו כמו ענפים מגזע של עץ. לכן יוסף נקרא עץ ויהודה נקרא עץ: הם היסוד והמלכות, הענפים שיוצאים מן הגזע. שם הוי"ה מורה על ההוויה, על המציאות כולה.</p>
+<p>בכל שבעת ימי בראשית מוזכר רק שם אלוקים. שם הוי"ה מופיע לראשונה רק אחרי שהבריאה נשלמה:</p>
+<blockquote>"אלה תולדות השמים והארץ בהבראם, ביום עשות ה' אלוקים ארץ ושמים" (בראשית ב, ד).</blockquote>
+<p>למה? כי שם הוי"ה מורה על <strong>שלמות</strong>, וכל זמן שהבריאה עוד חסרה, הוא אינו נזכר. האר"י הקדוש מוסיף ששם הוי"ה קשור לעולם האצילות, ושאר השמות לעולמות בריאה, יצירה ועשייה. זה אינו הסבר אחר אלא אותו הסבר: שלמות אמיתית יש רק בעולם האצילות.</p>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: &quot;במה אדע כי אירשנה?&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-28" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;במה אדע כי אירשנה?&quot;</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שם הוי"ה הוא שם הרחמים, כי קו האמצע הוא קו הרחמים. לפעמים כתוב בתנ"ך "אלוקים ה'" ולפעמים "ה' אלוקים". כשהבינה נזכרת קודם, ההתעוררות יורדת מלמעלה למטה: השפע בא כולו מאת ה'. כשהסדר הפוך, ההתעוררות צריכה לעלות מלמטה למעלה: השפע תלוי במעשים שלנו, ואנחנו צריכים לעורר את הספירות.</p>
+<p>בברית בין הבתרים אברהם פונה: "אדנ-י אלוקים מה תתן לי" (בראשית טו, ב), כשהשם הכתוב הוא שם הוי"ה הנקרא אלוקים. ואחרי ההבטחה הוא שואל: "אדנ-י אלוקים במה אדע כי אירשנה" (שם, ח).</p>
+<p>האם ייתכן שאברהם לא האמין להבטחה? אלא שההבטחה באה בדרך של התעוררות מלמטה למעלה. כלומר, הבנים יצטרכו לעורר בעצמם את הספירות, ואברהם חשש: במה אדע? אולי בני לא יצליחו בזה.</p>
+<div class="honey-box">🍯 יש שפע שיורד מלמעלה מעצמו, ויש שפע שמחכה שנעורר אותו במעשינו.</div>
+</div><div class="story-next"><a href="#story-29">הקטע הבא: אלוקים ו&quot;אלוקים אחרים&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-29" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אלוקים ו&quot;אלוקים אחרים&quot;</h3><button class="copy-link" type="button" data-id="story-29">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שם אלוקים הוא שם הגבורה, שם הדין. לכן התורה קוראת לדיינים "אלוקים": "עד האלוקים יבא דבר שניהם" (שמות כב, ח). אין הכוונה לעלות לשמים, אלא לבוא אל השופטים, כי המשפט לאלוקים הוא.</p>
+<p>ומה הם "אלוקים אחרים"? רש"י מפרש שאינם אלוהות, אלא אחרים עשו אותם לאלוהות. ובדרך הסוד: הקדוש ברוך הוא ברא שבעים שרים כנגד שבעים אומות, והקשר שלו עם האומות עובר דרכם. השר שנאבק עם יעקב היה שרו של עשו. ועל השרים האלה נאמר: "יפקד ה' על צבא המרום במרום ועל מלכי האדמה על האדמה" (ישעיהו כד, כא).</p>
+<p>זה סוד הפסוק: "כי ה' אלוקיכם הוא אלוקי האלוקים ואדני האדנים" (דברים י, יז). <strong>אין חלילה כוח אחר באותה דרגה.</strong> יש נבראים שה' יצר כדי להתקשר דרכם עם האומות, ולכן ביחס אליהן הם נקראים כך. וכך אומר הנביא: "כי כל העמים ילכו איש בשם אלוקיו, ואנחנו נלך בשם ה' אלוקינו לעולם ועד" (מיכה ד, ה).</p>
+</div><div class="story-next"><a href="#story-30">הקטע הבא: א-ל: מידת החסד ←</a></div>
+</article>
+<article class="story-card" id="story-30" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">א-ל: מידת החסד</h3><button class="copy-link" type="button" data-id="story-30">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>א-ל הוא שם החסד, ופירושו <strong>כוח</strong>. "יש לא-ל ידי" (בראשית לא, כט) פירושו: יש בכוחי. איל נקרא כך כי הוא החזק שבעדר.</p>
+<p>בלעם רצה לקלל את ישראל, כלומר לגרום שיהיו מושפעים ממידת הדין, משם אלוקים. הוא התחיל לומר את השם, אבל ה' סתם את פיו אחרי שתי האותיות הראשונות, א-ל. וכך, במקום לעורר את מידת הדין, הוא עורר את מידת החסד. זה פירוש הפסוק: "ויהפך ה' אלוקיך לך את הקללה לברכה" (דברים כג, ו). הקללה עצמה נהפכה לברכה. ובלעם עצמו גילה זאת: "מה אקב לא קבה א-ל" (במדבר כג, ח). איך אקלל? הרי א-ל אינה מידת קללה.</p>
+<p>אברהם הוא מידת החסד: לא היה לו ממי ללמוד, והוא הכיר את ה' דרך החסדים שה' משפיע על העולם. יצחק קיבל מאברהם את הדברים כדבר מוגמר, כדין, ולכן הוא מידת הגבורה, "פחד יצחק". יעקב קיבל משניהם, והוא הממוצע ביניהם: מידת התפארת.</p>
+<p class="bold-para">מאחורי כל שם בתורה עומד עולם שלם. ובשמות שעוד לא נלמדו, הבינה, החכמה והכתר, מחכים סודות גדולים עוד יותר.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
