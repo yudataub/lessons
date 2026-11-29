@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏠 גם מי שלא צריך: הכנסת אורחים לפי החפץ חיים</title>
+<meta name="description" content="מה כולל בעצם &quot;הכנסת אורחים&quot;, למה היא גדולה מקבלת פני השכינה, ואיך היא הופכת אדם להולך בדרכיו של בורא העולם – עם סיפורים מהעבר ומהיום">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏠 גם מי שלא צריך: הכנסת אורחים לפי החפץ חיים</h1>
+  <p class="hero-subtitle">מה כולל בעצם &quot;הכנסת אורחים&quot;, למה היא גדולה מקבלת פני השכינה, ואיך היא הופכת אדם להולך בדרכיו של בורא העולם – עם סיפורים מהעבר ומהיום</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-11 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/V0vlmSvR7_0" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🤲 חסד בגוף, לא רק בכסף</a><ul class="toc-stories"><li><a href="#story-1">משמירת הלשון לאהבת חסד</a></li><li><a href="#story-2">מה זה &quot;גמ״ח&quot;?</a></li><li><a href="#story-3">הגדרה בתוך סוגריים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🔑 אפילו אם אינם צריכים</a><ul class="toc-stories"><li><a href="#story-4">העשיר שנתקע בדרך</a></li><li><a href="#story-5">מי שבא לישון – תן לו גם לאכול</a></li><li><a href="#story-6">בית בקריה שהיה חצי הכנסת אורחים</a></li><li><a href="#story-7">כשאין מי שידאג</a></li><li><a href="#story-8">שבע ברכות, ברית והתוועדות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">💊 הרוקח והשבת הריקה</a><ul class="toc-stories"><li><a href="#story-9">החפץ חיים מקנא ברוקח</a></li><li><a href="#story-10">שכר ומצווה יחד</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">⛺ גדולה הכנסת אורחים</a><ul class="toc-stories"><li><a href="#story-11">פרשה שלמה בתורה</a></li><li><a href="#story-12">יותר מהשכמת בית המדרש</a></li><li><a href="#story-13">יותר מקבלת פני השכינה</a></li><li><a href="#story-14">ללכת בדרכיו</a></li><li><a href="#story-15">מי שמאזן את העולם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">👶 הכנסת אורחים המקורית – וסגולה לבנים</a><ul class="toc-stories"><li><a href="#story-16">רבקה ליד הבאר</a></li><li><a href="#story-17">כוס קפה בדרך</a></li><li><a href="#story-18">סגולה לבנים</a></li><li><a href="#story-19">המזוודה שאבדה</a></li><li><a href="#story-20">אורח אחד, ואחרי תשעה חודשים</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🤲</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">חסד בגוף, לא רק בכסף</h2></div></div>
+<p class="chapter-intro">אחרי שלימד את העולם "סור מרע", כתב החפץ חיים ספר שלם על "עשה טוב". והמצווה הראשונה שבו – הכנסת אורחים.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">משמירת הלשון לאהבת חסד</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החפץ חיים כתב קודם את ספרי "חפץ חיים" ו"שמירת הלשון". שם הוא עוסק ב"סור מרע": לשון הרע היא לחשוב רע ולעשות רע לשני. אחר כך כתב את הצד השני של המטבע – "עשה טוב" – בספר "אהבת חסד".</p>
+<p>הספר מחולק לחלקים. שני החלקים הראשונים עוסקים בגמילות חסדים בממון: גמ״ח, הלוואות כסף, ודיניהן. החלק השלישי פותח עולם חדש – חסד שבגופו.</p>
+<p class="bold-para">חסד אמיתי איננו רק לפתוח את הארנק. הוא לפתוח את הבית, את הזמן ואת הלב.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מה זה &quot;גמ״ח&quot;? ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה זה &quot;גמ״ח&quot;?</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם, כשאדם אמר "אני צריך גמ״ח", בלי לפרט, כולם הבינו מיד: הוא צריך הלוואה של כסף. המילה "גמ״ח" פירושה היה גמ״ח כספים, וזהו.</p>
+<p>היום יש כל כך הרבה גמ״חים – גמ״ח עגלות, גמ״ח שמלות, גמ״ח כלים, גמ״ח מוצצים – שהמשמעות השתנתה. צריך לשאול: איזה גמ״ח?</p>
+<p>וזה בדיוק מה שהחפץ חיים מלמד: גמילות חסדים כוללת הרבה יותר מכסף. כך הוא כותב בתחילת החלק השלישי: גמילות חסדים שבגופו כוללת את כל הדברים שאדם מיטיב לחברו על ידי שהוא מטריח את גופו לשם כך.</p>
+<div class="honey-box">🍯 כל טרחה שאדם טורח בשביל אחר – הליכה, עזרה, קבלת פנים – היא גמ״ח בגוף.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: הגדרה בתוך סוגריים ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הגדרה בתוך סוגריים</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החפץ חיים פותח את רשימת החסדים שבגוף בהכנסת אורחים. ובתוך סוגריים הוא כותב הגדרה קצרה ומפתיעה: שמצוותה השתדלות לקבל את האורחים בפנים יפות, אפילו אם אינם צריכים לטובתו.</p>
+<p>החלק הראשון מובן: הכנסת אורחים איננה רק לתת מיטה וארוחה, אלא לקבל את האורח בסבר פנים יפות.</p>
+<p>אבל החלק השני דורש עיון: "אפילו אם אינם צריכים לטובתו". אם האורח לא צריך את הטובה של המארח – איזו מצווה יש כאן? למה זה בכלל נקרא חסד?</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: העשיר שנתקע בדרך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🔑</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">אפילו אם אינם צריכים</h2></div></div>
+<p class="chapter-intro">שלושה פירושים בדברי החפץ חיים – וכל אחד מרחיב עוד את מעגל המצווה.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">העשיר שנתקע בדרך</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הפירוש הראשון: מדובר באדם עשיר, שבדרך כלל אינו צריך שום טובה מאיש. אבל עכשיו הוא בדרך.</p>
+<p>היום קשה לדמיין את זה. נוסעים לחתונה בירושלים ובחצות כבר בבית; טסים לקצה העולם בשעות. פעם, מי שיצא לדרך היה בדרכים ימים שלמים. כשירד הלילה, השאלה הייתה פשוטה: איפה ישנים? לישון בעגלה – זה שובר את הגוף. ולעשיר היה כסף לארוחת ערב, אבל לא היה לו מקום לישון.</p>
+<p>באותו רגע העשיר הוא עני. <strong>אדם שבדרך כלל אינו צריך – כרגע הוא צריך, וקבלת פניו היא הכנסת אורחים גמורה.</strong></p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: מי שבא לישון – תן לו גם לאכול ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מי שבא לישון – תן לו גם לאכול</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הפירוש השני: האורח באמת צריך משהו אחד, מקום לינה. אבל אוכל יש לו, כסף לארוחה יש לו. מה עושים? נותנים לו גם אוכל.</p>
+<p>למה? כי זו דרך ארץ, וזו קבלת פנים שלמה. אדם שהגיע אליך לישון – תכבד אותו גם בארוחה, אף שהוא יכול לדאוג לעצמו. אין לו צורך באוכל שלך, אבל יש לו צורך להרגיש רצוי.</p>
+<p>זה החלק של "בפנים יפות": המצווה איננה רק לסגור לאורח את החסר, אלא לגרום לו להרגיש שמחכים לו.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: בית בקריה שהיה חצי הכנסת אורחים ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">בית בקריה שהיה חצי הכנסת אורחים</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנים שאחרי השואה הגיעו לארץ אלפי יהודים שלא היה להם דבר: בלי בית, בלי משפחה, לפעמים בלי איש בעולם. בקריית אתא קם אז יהודי חסידי, רבי ישראל דווינסקי, ופתח הכנסת אורחים. האדמו״ר שלו נפטר, והוא עצמו נשאר בלי רבי; צדיק שהגיע למקום עודד אותו, ואמר שכדאי לו מאוד לפתוח כאן הכנסת אורחים, לתועלת נפשו.</p>
+<p>איפה? בבית שלו. צריף של קרשים, שחולק לשניים: בחצי אחד גרה המשפחה עם אחד עשר ילדים, ובחצי השני – הכנסת אורחים. כך היו אומרים אז: פעם היה צריף עם שני חדרים, ובאחד מהם היה מקום לאורחים; היום יש בתים עם חמישה חדרים, ואין מקום לאורח.</p>
+<p>לימים בנה בניין אבן להכנסת האורחים, ואסף כסף גם לבניין בית מדרש. עד היום נשאר שם השלט הישן.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: כשאין מי שידאג ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כשאין מי שידאג</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי פטירתו של רבי ישראל, אחרים לקחו על עצמם את האחריות על הכנסת האורחים, ובשלב מסוים נשאר המקום בלי אחראי. ואז הוא התדרדר: נכנסו אליו אנשים שלא שמרו עליו, הוא הוזנח ונעשה לא ראוי, עד שנסגר.</p>
+<p>הלקח פשוט: הכנסת אורחים מצריכה מישהו שידאג לה. לא רק כסף, אלא אדם שמרגיש שזה שלו, שישים עין ושיחזיק את המקום בכבוד.</p>
+<div class="honey-box">🍯 מוסד של חסד חי כל עוד יש לו לב אחד שדואג לו.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: שבע ברכות, ברית והתוועדות ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שבע ברכות, ברית והתוועדות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הפירוש השלישי מרחיב את המצווה עוד יותר. יש אורחים שיש להם בית, יש להם מה לאכול ויש להם איפה לישון. אבל הם רוצים להיות כאן: אחיהם עושה ברית, יש שבע ברכות במשפחה, האדמו״ר עורך שבת התוועדות ביום ההילולא של אביו. הם צריכים מקום להתארח בו, כדי להיות ליד השמחה.</p>
+<p>גם זה הכנסת אורחים. אי אפשר לומר עליהם שאין להם בית – אבל כרגע הם רחוקים מביתם, כי רצו להשתתף בשמחה של מצווה. <strong>"אפילו אם אינם צריכים לטובתו" – גם אדם מסודר לגמרי, שבא למקום כדי להיות בשמחה, מי שמארח אותו מקיים מצוות הכנסת אורחים.</strong></p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: החפץ חיים מקנא ברוקח ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">💊</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הרוקח והשבת הריקה</h2></div></div>
+<p class="chapter-intro">ומה אם המארח מקבל כסף? סיפור על החפץ חיים מלמד שגם פרנסה יכולה להיות מצווה.</p>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">החפץ חיים מקנא ברוקח</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם נכנס החפץ חיים לבית מרקחת ואמר לרוקח: אני מקנא בך.</p>
+<p>הרוקח לא הבין: במה? אמר לו החפץ חיים: כל היום אתה עוסק בהצלת נפשות!</p>
+<p>ענה הרוקח: רבי, מה אתה מדבר? אני עובד, אני מתפרנס.</p>
+<p>אמר לו החפץ חיים: אז מה? גם אם אתה מתפרנס – אם תחשוב בכל בוקר "אני הולך להציל נפשות, ואני לוקח שכר כי צריך לחיות", כל יום שלך יהיה מצווה של הצלת נפשות.</p>
+<p>הרוקח, שהיה רחוק משמירת מצוות, התלהב מאוד. מאז, בכל בוקר, חשב שהוא יוצא לקיים מצווה. הוא הרגיש טוב בנפשו, ומשם המשיך: התחיל להניח תפילין, התחיל לשמור שבת, עד שחזר בתשובה שלמה.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: שכר ומצווה יחד ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שכר ומצווה יחד</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן נלמד גם על הכנסת אורחים: מי שמשכיר מקום אירוח ומקבל עליו כסף, יכול גם לקיים מצווה – אם הוא חושב על החסד, ואם המחשבה הזאת ניכרת במעשיו.</p>
+<p>איך היא ניכרת? נניח שיש שבת שאיש לא הזמין, והדירה עומדת ריקה. מגיע אדם, ואומר בגלוי שאין לו יותר משלוש מאות שקל. מי שחושב רק על הכסף יאמר: "המחיר הוא אלף. אין לי כוח לטרוח בשביל פחות". מי שחושב על חסד יאמר: "ברוך ה', שיבוא".</p>
+<p>מובן שלא כל מקרה דומה לשני. למארח יש הוצאות רבות, ואנשים לפעמים מנצלים טוב לב. <strong>צריך שיקול דעת וזהירות – אבל ההבדל בין מי שרק מוכר לינה לבין מי שמכניס אורחים ניכר ברגעים כאלה.</strong></p>
+<div class="honey-box">🍯 אותו מעשה בדיוק יכול להיות עסק או מצווה. המחשבה שבלב היא שקובעת.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: פרשה שלמה בתורה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">⛺</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">גדולה הכנסת אורחים</h2></div></div>
+<p class="chapter-intro">פרשה שלמה בתורה, גמרא מפתיעה, ושאלה גדולה: איך אפשר להשאיר את השכינה ולרוץ לאורחים?</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">פרשה שלמה בתורה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מצוות החסד כוללת דברים רבים: הכנסת אורחים, ביקור חולים, שמחת חתן וכלה, הלוויית המת. אבל שואל החפץ חיים – למה התורה כתבה סיפור שלם, פרשה שלמה, דווקא על הכנסת אורחים? על אברהם שיושב בפתח האוהל בחום היום, רץ לקראת האורחים, ומשמש אותם בעצמו.</p>
+<p>התשובה: כדי שנדע כמה המצווה הזאת חביבה בעיני ה', ושנתחזק בה כל ימי חיינו. ומיד אחרי המעשה התורה משבחת את אברהם:</p>
+<blockquote>כי ידעתיו למען אשר יצוה את בניו ואת ביתו אחריו ושמרו דרך ה' לעשות צדקה ומשפט (בראשית יח, יט)</blockquote>
+<p>ה' אוהב את אברהם משום שהוא מלמד את בניו ללכת בדרך החסד.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: יותר מהשכמת בית המדרש ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יותר מהשכמת בית המדרש</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא (שבת קכז ע״א) אומרת: "גדולה הכנסת אורחים כהשכמת בית המדרש", ורב דימי מנהרדעא אומר: "יותר מהשכמת בית המדרש".</p>
+<p>זה קשה מאוד. הרי בכל בוקר אנחנו אומרים "ותלמוד תורה כנגד כולם" – תלמוד תורה חשוב מכל המצוות. איך הכנסת אורחים יכולה להיות גדולה ממנו?</p>
+<p>יש מפרשים שמדובר במי שעומד לפני שתי אפשרויות: ללמוד בבית המדרש, עם הציבור, או להישאר בבית וללמוד שם תוך כדי שהוא מטפל באורח. בשני המקרים הוא לומד; לימוד בחבורה גדול יותר, אבל הכנסת האורחים חשובה ממנו.</p>
+<p>החפץ חיים למד אחרת, באופן פשוט יותר: כשמגיעה לידו של אדם מצווה שאין אחר שיעשה אותה, הוא חייב לעשות אותה בעצמו. ובמקרה כזה – הכנסת אורחים גדולה מהשכמת בית המדרש.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: יותר מקבלת פני השכינה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יותר מקבלת פני השכינה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועוד אומרת הגמרא שם: "גדולה הכנסת אורחים יותר מהקבלת פני שכינה". ה' נגלה לאברהם, ובאמצע הגילוי אברהם רואה שלושה אנשים. הוא פונה ואומר "אם נא מצאתי חן בעיניך אל נא תעבר מעל עבדך" (בראשית יח, ג) – כלומר, מבקש מהשכינה להמתין – ורץ לקבל את האורחים.</p>
+<p>תארו לעצמכם: קבעתם פגישה עם ראש הממשלה. עשר דקות, אחרי חודשים של המתנה. באמצע הפגישה אתם מוציאים את הטלפון ומתחילים לדבר. מה הוא יגיד? "הזמן שלך נגמר". וכאן – אדם מדבר עם בורא העולם, ואומר לו: "רגע, המתן". ובשביל מי? בשביל שלושה עוברי אורח, שנראו לו כערבים מאובקים.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: ללכת בדרכיו ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ללכת בדרכיו</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך זה ייתכן? התשובה המקובלת נוגעת לשורש המצווה. הכנסת אורחים היא חלק מהמצווה "והלכת בדרכיו": מה הוא רחום, אף אתה רחום; מה הוא חנון, אף אתה חנון (שבת קלג ע״ב).</p>
+<p>והקדוש ברוך הוא הוא המכניס אורחים הגדול. העולם כולו הוא הבית שלו, ואנחנו האורחים. הוא דואג שיהיו בו אוכל ושתייה, מקום ואוויר, לכל אחד לפי צרכיו – מראמים ועד ביצי כינים.</p>
+<p>ואדם שמקבל את פני השכינה – מקבל. הוא פסיבי, מקבל מתנה. אדם שהולך בדרכיו של ה' – פועל, עושה, נדמה לבוראו. <strong>לכן גדולה הכנסת אורחים יותר מהקבלת פני השכינה: לא רק לעמוד מול ה', אלא להידמות לו.</strong></p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: מי שמאזן את העולם ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מי שמאזן את העולם</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמה ה' דואג לעולם שלו? אחרי מלחמת העולם השנייה נוצר באירופה חוסר איזון עצום: עשרות מיליונים נהרגו, רובם גברים, ונשארו הרבה יותר נשים מגברים. ובכל זאת, תוך שנים לא רבות, הכול חזר לאיזון. מי דאג לזה? אין לזה הסבר טבעי פשוט.</p>
+<p>וכך בכל הבריאה: כל בעל חי צריך מזון אחר, וה' מגדל לכל אחד את שלו במקומו. מדי פעם נוצר חוסר איזון – ומשהו אחר צומח וממלא את החסר.</p>
+<p>מי שמארח אורחים בשמחה, ודואג שלאורח יהיה כל מה שהוא צריך, עושה בקטן את מה שה' עושה בגדול בכל רגע.</p>
+<div class="honey-box">🍯 כל אורח שנכנס לבית הוא הזדמנות להיות, לרגע, קצת כמו בורא העולם.</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: רבקה ליד הבאר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">👶</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הכנסת אורחים המקורית – וסגולה לבנים</h2></div></div>
+<p class="chapter-intro">רבקה ליד הבאר, כוס קפה בכותל עם שחר, ומזוודה שאבדה ונמצאה – וסוף שאיש לא ציפה לו.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">רבקה ליד הבאר</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ממשיך החפץ חיים: גם רבקה זכתה להינשא ליצחק בזכות החסד. כך התפלל אליעזר:</p>
+<blockquote>והיה הנערה אשר אומר אליה הטי נא כדך ואשתה ואמרה שתה וגם גמליך אשקה אותה הוכחת לעבדך ליצחק (בראשית כד, יד)</blockquote>
+<p>רש״י מסביר: ראויה היא לו, שתהא גומלת חסדים, וכדאית להיכנס לביתו של אברהם.</p>
+<p>ושימו לב: אליעזר ביקש רק מעט מים, ורבקה הוסיפה מעצמה – השקתה גם את כל הגמלים. כך עושים מצווה זו: בלב טוב, ומוסיפים יותר ממה שביקשו.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: כוס קפה בדרך ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כוס קפה בדרך</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החפץ חיים מסביר שהכנסת האורחים המקורית היא לאדם שנמצא בדרך. היא עדיפה בהרבה מהמקרים שבהם האורח מסודר, כי כאן יש אדם שבאמת זקוק.</p>
+<p>כך היה פעם, כשאנשים נסעו מירושלים למירון והגיעו לחיפה ולקריות אחרי שהאוטובוס האחרון כבר יצא. אין לאן ללכת בלילה – ומי שפתח להם את ביתו קיים את המצווה במלואה.</p>
+<p>וכך גם היום. הולכים ברגל לקברי צדיקים, ומוסדות של חסד מעמידים בדרך עמדות עם מים. ובכותל, בשעות הבוקר המוקדמות, אחרי תפילת ותיקין, יש יהודי שמחלק כבר שנים כוס קפה חם לכל מי שעובר. מי שנסע בלילה והתפלל עם שחר, עייף וחלש, יודע מה זה שווה.</p>
+<p class="bold-para">זו הכנסת האורחים המקורית: לראות אדם עייף בדרך, ולתת לו בדיוק את מה שחסר לו עכשיו.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: סגולה לבנים ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">סגולה לבנים</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועוד כותב החפץ חיים, על פי המדרש תנחומא: על ידי הכנסת אורחים זוכה אדם לבנים. והראיה מן התורה: מיד אחרי שאברהם אבינו הכניס את האורחים, אמר לו המלאך:</p>
+<blockquote>שוב אשוב אליך כעת חיה והנה בן לשרה אשתך (בראשית יח, י)</blockquote>
+<p>למה סיפרה התורה שהבשורה באה דווקא אז? כדי ללמד שהכנסת אורחים היא סגולה לבנים.</p>
+<p>מכאן המנהג הידוע: זוגות שמחכים לילדים מתנדבים בשבתות לחלק אוכל בבתי חולים, למשפחות שנמצאות שם עם יולדות ועם חולים. מגיעים בערב שבת, ואין להם מה לאכול – ומישהו דואג להם. בכל עיר כמעט יש היום מערך כזה, והרבה פעמים מי שמחלקים הם זוג שמתפלל לילד.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: המזוודה שאבדה ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">המזוודה שאבדה</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>וזה סיפור שקרה באמת. היה לי ספרון שאני מוכר, "מפתח החיים", על לידה ואהבת ה'. נגמרו לי העותקים, וניסיתי לשלוח שליח שיביא עוד מירושלים. פעם, פעמיים, שלוש – לא הצליח. השליח לא מוצא, המקום לא עונה.</p>
+<p>יום אחד הייתי בירושלים, קניתי שישים חוברות, שמתי במזוודה ונסעתי צפונה. באוטובוס השני, לקריות, נזכרתי: המזוודה נשארה בתא המטען של האוטובוס מירושלים לחיפה. התקשרתי לחברת האוטובוסים – "תתקשר מחר". התקשרתי מחר, ועוד יומיים: לא נמצא.</p>
+<p>כשהייתי שוב בירושלים, קניתי עוד ארבעים, ושמרתי עליהם מאוד. ואז נזכרתי ביהודי אחד, נהג שיצא לפנסיה ולקח על עצמו תפקיד – לעזור לאנשים למצוא חפצים שנשכחו באוטובוסים. נתתי לו את כל הפרטים: קו, שעה, כרטיס. אחרי חצי שעה קיבלתי בוואטסאפ תמונה – המזוודה. הוא איתר את הנהג עצמו, והמזוודה חיכתה לי במסוף. ואז התקשרה אישה ואמרה: אני צריכה מאה חוברות. בדיוק שישים ועוד ארבעים.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: אורח אחד, ואחרי תשעה חודשים ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אורח אחד, ואחרי תשעה חודשים</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עברו שבועיים, והנהג ההוא מתקשר. "אחי בא לעזור לאחותנו שעוברת דירה. הוא חשב שיסיים עד הערב, ולא גמר. אין לו איפה לישון – הדירה מפורקת, ואסור לו להתייחד עם קרובת משפחה שאינה מותרת לו. יש לך מקום?"</p>
+<p>אמרתי לו: ברוך ה', הגעת לכתובת הנכונה. יש לי דירות אירוח, שיבוא בשמחה. הוא שאל כמה זה עולה. אמרתי: אתה החזרת לי מזוודה שווה מאות שקלים – מה פתאום. האח הגיע, נח, היה מאושר, ובבוקר אפילו הניח תפילין.</p>
+<p>עד אז עברו כמעט שנתיים מאז שנולד ילדנו האחרון. בדיוק תשעה חודשים אחרי אותו לילה – נולד לנו בן. קראנו לו אברהם יצחק, על שם אברהם אבינו, אבי הכנסת האורחים.</p>
+<p><strong>כמו שכתב החפץ חיים: התורה סיפרה את מעשה אברהם, כדי ללמד שהכנסת אורחים היא סגולה לבנים עד היום.</strong> יהי רצון שנזכה לקיים את המצווה הזאת כמו שצריך – בפנים יפות, בלב טוב ובשמחה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
