@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🥾 ארבע אמות חדשות: המצווה לטייל בארץ ישראל</title>
+<meta name="description" content="האם טיול בארץ ישראל הוא מצווה או ביטול תורה? מסע בין הפסוקים, הגמרא והפוסקים, ועד הדרך לטייל כך שכל צעד יוסיף אהבה לארץ שה&#x27; חפץ בה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🥾 ארבע אמות חדשות: המצווה לטייל בארץ ישראל</h1>
+  <p class="hero-subtitle">האם טיול בארץ ישראל הוא מצווה או ביטול תורה? מסע בין הפסוקים, הגמרא והפוסקים, ועד הדרך לטייל כך שכל צעד יוסיף אהבה לארץ שה&#x27; חפץ בה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/AGAnGnea5Rg" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🐪 קום התהלך בארץ: הצעדים של אברהם אבינו</a><ul class="toc-stories"><li><a href="#story-1">השאלה: מצווה או ביטול תורה?</a></li><li><a href="#story-2">שני פירושים בדברי ה&#x27; לאברהם</a></li><li><a href="#story-3">הליכה שקונה את הארץ</a></li><li><a href="#story-4">אברהם המטייל: פרסום ההבטחה</a></li><li><a href="#story-5">אלישע והחצים: מעשה שמחזק את הנבואה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🧭 מה למדים מכאן לדורות</a><ul class="toc-stories"><li><a href="#story-6">ציווי ליחיד אינו מצווה לדורות</a></li><li><a href="#story-7">רמז - כן, &quot;כתוב&quot; - לא</a></li><li><a href="#story-8">לראות את הארץ</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">👣 כל המהלך ארבע אמות</a><ul class="toc-stories"><li><a href="#story-9">נפש, רוח ונשמה</a></li><li><a href="#story-10">מצווה לבוא לבקר</a></li><li><a href="#story-11">הגבול: הגמרא לא דיברה על הגר בארץ</a></li><li><a href="#story-12">ברגל או ברכב?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🗺️ ארבע אמות חדשות</a><ul class="toc-stories"><li><a href="#story-13">האם זה כתוב בגמרא?</a></li><li><a href="#story-14">300 שנה של ארבע אמות חדשות</a></li><li><a href="#story-15">החזון איש הולך ברגל</a></li><li><a href="#story-16">למה דווקא חדשות? כי חדש מעורר אהבה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">💗 מצוות חיבת הארץ</a><ul class="toc-stories"><li><a href="#story-17">&quot;ידבקו&quot;: כמו איש ואשתו</a></li><li><a href="#story-18">המצווה היחידה לנשק</a></li><li><a href="#story-19">הגאולה תלויה בגעגועים</a></li><li><a href="#story-20">כי עת לחננה</a></li><li><a href="#story-21">אהבה בבחירות הקטנות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🎒 איך יוצאים לטיול של מצווה</a><ul class="toc-stories"><li><a href="#story-22">ההנאה היא עצם המצווה</a></li><li><a href="#story-23">תשובת הבן איש חי</a></li><li><a href="#story-24">טיול עם ספר ביד</a></li><li><a href="#story-25">גדול תלמוד שמביא לידי מעשה</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🐪</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">קום התהלך בארץ: הצעדים של אברהם אבינו</h2></div></div>
+<p class="chapter-intro">השאלה פשוטה: יוצאים לטיול ברמת הגולן או בגליל - יש בזה מצווה, או שזה בילוי שגוזל זמן מן התורה? מתחילים מן ההולך הראשון בארץ.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השאלה: מצווה או ביטול תורה?</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבים יוצאים לטייל בארץ ישראל: בחופש, בבין הזמנים, בחול המועד. אבל מי שרוצה לחיות לפי התורה שואל את עצמו: האם יש בזה מעלה, ואולי אפילו מצווה? או שמא זה סתם בילוי, ואולי אפילו ביטול תורה?</p>
+<p>כמעט כולם מכירים את השיר "קום התהלך בארץ", ורבים בטוחים שהנה יש פסוק מפורש שמצווה לטייל. אבל כדי לדעת מה באמת כתוב, צריך לפתוח את הפסוק ולראות למי נאמר ולמה.</p>
+<p class="bold-para">לפני שאומרים "כתוב בתורה", בודקים מה כתוב באמת.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: שני פירושים בדברי ה&#x27; לאברהם ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שני פירושים בדברי ה&#x27; לאברהם</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההולך הראשון בארץ ישראל היה אברהם אבינו. אחרי שלוט נפרד ממנו אמר לו הקדוש ברוך הוא:</p>
+<blockquote>"קום התהלך בארץ לארכה ולרחבה כי לך אתננה" (בראשית יג, יז)</blockquote>
+<p>הרמב"ן מביא שני הסברים לדברים האלה. לפי ההסבר הראשון אין כאן ציווי כלל, אלא רשות והבטחה: לך בארץ בלי פחד, אני שומר עליך מכל רע, מבני אדם ומחיות, כי הארץ הזאת שלך.</p>
+<p>לפי ההסבר השני זה ציווי של ממש: הקדוש ברוך הוא מצווה את אברהם ללכת לאורכה ולרוחבה של הארץ, כי בהליכה הזאת הוא עושה בה מעשה של חזקה וקניין, בשביל עצמו ובשביל זרעו אחריו.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: הליכה שקונה את הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הליכה שקונה את הארץ</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא בבבא בתרא (ק ע"א) דנה בדיני קניין קרקע: האם אדם שהולך בשדה לאורכה ולרוחבה קונה אותה? רבי אליעזר סובר שהליכה קונה, ומביא ראיה מאברהם אבינו. חכמים חולקים וסוברים שאין קניין בהליכה בלבד.</p>
+<p>אם כך, למה אמר ה' לאברהם ללכת? אומרים חכמים: מפני חיבתו של אברהם, כדי שתהיה הארץ נוחה ליכבש לפני בניו.</p>
+<p>מה פירוש "נוחה ליכבש"? המפרשים מסבירים בשתי דרכים, ושתיהן מלמדות משהו עמוק על כוחו של צעד אחד בארץ.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: אברהם המטייל: פרסום ההבטחה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אברהם המטייל: פרסום ההבטחה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפי הדרך הראשונה, ההליכה נועדה לפרסם את ההבטחה. אברהם היה אדם מפורסם, נשיא אלוקים בתוך העמים. כשראו אותו עובר ממקום למקום שאלו אותו: מה אתה מסתובב כאן? והוא ענה: הקדוש ברוך הוא הבטיח לי את הארץ הזאת, לי ולבני אחריי, ואני הולך לראות את מה שקיבלתי.</p>
+<p>כך התפרסם הדבר בכל הארץ ועבר מדור לדור. כשיבואו בניו לרשת אותה, ידעו הכול שהם יורשים, ולא גזלנים שבאו לקחת דבר שאינו שלהם.</p>
+<div class="honey-box">🍯 צעד בארץ הוא גם הכרזה: הארץ הזאת ניתנה לנו מבורא העולם.</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: אלישע והחצים: מעשה שמחזק את הנבואה ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אלישע והחצים: מעשה שמחזק את הנבואה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפי הדרך השנייה, ההליכה נועדה לחזק את ההבטחה עצמה כך שלא יוכל שום מקטרג לבטל אותה. נבואה שאדם עושה בעקבותיה מעשה בפועל כבר יוצאת מן הכוח אל הפועל, ושוב אינה חוזרת.</p>
+<p>כך מצינו אצל אלישע הנביא. כשהיה חולה, אמר ליואש מלך ישראל לירות חץ ולהכות בחצים בארץ. המלך הכה שלוש פעמים ועמד, ואלישע הצטער: אילו הכית חמש או שש פעמים, היית מכה את ארם עד כלה; עכשיו תכה אותה רק שלוש פעמים (מלכים ב יג). המעשה של המלך קבע את מידת הנבואה.</p>
+<p>מאותו שורש אוכלים סימנים בליל ראש השנה: מעשה קטן בידינו שמכין את הברכה לחול. ואברהם, בצעדיו, לא קנה את הארץ קניין ממון, אבל קבע אותה כשייכת לזרעו לעולם.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: ציווי ליחיד אינו מצווה לדורות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🧭</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מה למדים מכאן לדורות</h2></div></div>
+<p class="chapter-intro">ציווי לאברהם הוא דבר אחד, ומצווה לכל ישראל היא דבר אחר. צריך להפריד בין פשט לבין רמז.</p>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ציווי ליחיד אינו מצווה לדורות</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם לפי הפירוש שזה ציווי, הוא נאמר לאברהם אבינו, ובזמנו. מצווה לדורות היא דבר שנאמר לכל עם ישראל, וציווי שנאמר לאדם פרטי בשעה מסוימת אינו נמנה במניין המצוות.</p>
+<p>לכן מי שאומר "יש מצווה לצאת לטייל ברמת הגולן, הרי כתוב קום התהלך בארץ" - מגזים. מן הפסוק הזה לבדו אין מצווה כזאת.</p>
+<p class="bold-para">פסוק שנאמר לאברהם מלמד אותנו דרך, אבל אינו מצווה כתובה לכל אחד.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: רמז - כן, &quot;כתוב&quot; - לא ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">רמז - כן, &quot;כתוב&quot; - לא</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש שרואים בפסוק רמז: כמו שאברהם קנה את הארץ בהליכתו, כך גם אנחנו, כשנלך בארץ כראוי, נזכה להתחבב עליה ולרשת אותה. יש שהולכים לטייל באזורים שעוד לא נקבע עתידם, וטוענים: כמו שאברהם ירש על ידי ההליכה, כך גם הליכה שלנו שם תביא בסוף לירושה.</p>
+<p>עם רמזים אין בעיה, והם יכולים לעורר את הלב. רק צריך לדעת להבחין: זה רמז, לא פשט. לא אומרים "כתוב בתורה" על דבר שאינו כתוב.</p>
+<div class="honey-box">🍯 רמז יפה מעורר את הלב, אבל יושר תורני דורש לקרוא לו בשמו.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: לראות את הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לראות את הארץ</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש עוד שני מקומות בתורה שיש בהם רמז לחשיבות של ראיית הארץ. משה רבנו מתחנן:</p>
+<blockquote>"אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן" (דברים ג, כה)</blockquote>
+<p>ולאברהם אמר הקדוש ברוך הוא:</p>
+<blockquote>"שא נא עיניך וראה מן המקום אשר אתה שם צפנה ונגבה וקדמה וימה. כי את כל הארץ אשר אתה ראה לך אתננה ולזרעך עד עולם" (בראשית יג, יד-טו)</blockquote>
+<p>מכאן יש שלמדו שיש עניין לראות את ארץ ישראל, ולראות בה מקומות חדשים. משה רבנו, הגדול שבנביאים, ביקש רק לראות. אם הראייה הייתה חשובה לו כל כך, כנראה יש בה ממש.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: נפש, רוח ונשמה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">👣</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">כל המהלך ארבע אמות</h2></div></div>
+<p class="chapter-intro">הגמרא בכתובות נותנת לנו את המקור הגדול, וגם גבול ברור למה שאפשר ללמוד ממנו.</p>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">נפש, רוח ונשמה</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא בכתובות (קיא ע"א) דורשת את הפסוק:</p>
+<blockquote>"נתן נשמה לעם עליה ורוח להלכים בה" (ישעיהו מב, ה)</blockquote>
+<p>ומכאן אמרו: כל המהלך ארבע אמות בארץ ישראל מובטח לו שהוא בן העולם הבא.</p>
+<p>אפשר להבין את הפסוק כמדרגות. אדם שחי בחוץ לארץ ולא בא לכאן נשאר במדרגת נפש, החלק הבסיסי שבאדם. מי שבא לבקר והלך בארץ זוכה למעלת רוח: "ורוח להלכים בה". ומי שקובע בה את ביתו ויושב בה זוכה למעלה הגבוהה ביותר, נשמה: "נתן נשמה לעם עליה".</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: מצווה לבוא לבקר ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מצווה לבוא לבקר</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן כתבו הפוסקים שגם מי שגר בחוץ לארץ, יש מצווה שיבוא לבקר בארץ ישראל. ביקור כזה הוא דבר של מצווה, עד כדי כך שהתירו לנסוע לשם גם בימים שבדרך כלל נמנעים בהם מנסיעות של שמחה, כמו תשעת הימים.</p>
+<p>אבל צריך כוונה. אדם שהולך בלי שום מחשבה של מצווה מפסיד את עיקר הדבר. לפני שיוצאים לדרך, טוב לומר בלב: אני הולך לקיים רצון ה', לאהוב את הארץ שהוא נתן לנו.</p>
+<p>קשה לקבל מציאות שיש יהודים בעולם שמעולם לא ביקרו בארץ ישראל. פעם הדרך לכאן הייתה מסע של סכנות ושל חודשים. היום אפשר לבוא בטיסה של שעות ספורות, ולפעמים יש גם מי שמממן אותה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: הגבול: הגמרא לא דיברה על הגר בארץ ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הגבול: הגמרא לא דיברה על הגר בארץ</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן צריך לשים לב לדבר חשוב. על מי נאמרה הגמרא? על מי שבא לארץ ישראל, אפילו לביקור קצר, והלך בה. הגמרא אומרת לו: גם אם באת והלכת וחזרת לביתך, כבר יש לך חלק לעולם הבא.</p>
+<p>אבל מי שכבר גר כאן ושואל: מה עדיף, לשבת בבית או לצאת לטייל? על זה הגמרא הזאת לא דיברה כלל. הוא כבר מהלך בארץ ישראל בכל יום, בדרך לבית הכנסת ובדרך לעבודה. מן הגמרא אין ראיה שיש מצווה נוספת לצאת לטיול.</p>
+<p class="bold-para">"כל המהלך ארבע אמות" הוא כרטיס כניסה למי שבא, לא תעודה לכל טיול של מי שכבר כאן.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: ברגל או ברכב? ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ברגל או ברכב?</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האם יש יותר מצווה בטיול רגלי מאשר בנסיעה ברכב? אין בזה הלכה כתובה, אבל יש רגש של צדיקים.</p>
+<p>בחורף תרע"ד יצאו הרב קוק והרב יוסף חיים זוננפלד יחד למסע המפורסם במושבות הגליל והשומרון, לחזק את המתיישבים. ומסופר על צדיקי ירושלים שהיו יוצאים מזמן לזמן ללכת ברגליים על אדמת הארץ, משום חיבת ארץ ישראל.</p>
+<p>זה לא נכתב בספרים כחובה. זו הרגשה פנימית: כשהרגל דורכת על האדמה, הלב מתחבר אליה יותר.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: האם זה כתוב בגמרא? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">ארבע אמות חדשות</h2></div></div>
+<p class="chapter-intro">משפט שכולם אומרים: "בוא נלך ארבע אמות חדשות בארץ ישראל". מאיפה הוא בא, ומה עומק העניין שבו?</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">האם זה כתוב בגמרא?</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבים אומרים זה לזה כשמגיעים למקום שעוד לא היו בו: "הנה, הלכנו ארבע אמות חדשות בארץ ישראל". מי המציא את המשפט הזה? והאם הוא נכון?</p>
+<p>בגמרא אין שום גרסה כזאת. כתוב שם "כל המהלך ארבע אמות בארץ ישראל", ואין הבדל בין ארבע אמות ישנות לחדשות. כך העירו גם הפוסקים: לפי הגמרא אין כאן חדשות וישנות.</p>
+<p>אבל זה לא אומר שהמשפט הוא בדיחה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: 300 שנה של ארבע אמות חדשות ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">300 שנה של ארבע אמות חדשות</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המקור הקדום ביותר שנמצא לביטוי הזה הוא בקונטרס "שאלו שלום ירושלים", שכתב אחד מתלמידיו של רבי יהודה החסיד. רבי יהודה החסיד עלה לארץ ישראל לפני כשלוש מאות שנה בראש שיירה גדולה של מאות עולים, ונפטר ימים ספורים אחרי שהגיע. התלמיד תיאר את קורות העלייה ואת החיים בירושלים.</p>
+<p>בסוף דבריו הוא כותב שידוע שתלמידי החכמים של ארץ ישראל, כשהם הולכים למקום שלא היו בו, אומרים: הלכתי ארבע אמות חדשות.</p>
+<p>אם כך, זה מנהג של מאות שנים בעם ישראל, אצל תלמידי חכמים. אי אפשר לזלזל בו.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: החזון איש הולך ברגל ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">החזון איש הולך ברגל</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מסופר בספר "מעשה איש" שהחזון איש נסע פעם לברית מילה. בימים ההם הארץ עוד הייתה בחיתוליה, ולא לכל מקום היה כביש. הרכב הגיע עד מקום מסוים, ומשם הדרך הייתה קשה. הנהג חשש להמשיך, ועצר.</p>
+<p>הציעו להביא רכב אחר שיוביל אותו עד המקום. החזון איש סירב ואמר: אל תטרחו, אנחנו נלך ארבע אמות חדשות בארץ ישראל.</p>
+<p>ומסופר על צדיק ירושלמי שהיה יוצא בכל יום ללכת, ובכל פעם בחר כיוון אחר: פעם מזרח, פעם מערב, פעם צפון, פעם דרום. בכל יום חיפש עוד ארבע אמות שעוד לא דרך בהן.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: למה דווקא חדשות? כי חדש מעורר אהבה ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה דווקא חדשות? כי חדש מעורר אהבה</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אז מה העומק? לא שרק בהן מתקיימת הגמרא, אלא שיש כאן מצווה אחרת: מצוות חיבת הארץ. כשאדם הולך למקום שעוד לא ראה, הוא מתפעל. הוא מגלה נוף שלא הכיר, מעיין, הר, עיר עתיקה. ההתפעלות הזאת מולידה אהבה.</p>
+<p>רש"י מלמד על המצוות שבכל יום יהיו בעיניך כחדשים, כאילו היום נצטווית עליהן (דברים כו, טז). דבר חדש גורם לאדם חיבה גדולה. מקום שהולכים בו כל יום הופך להרגל. מקום חדש מעורר את הלב.</p>
+<div class="honey-box">🍯 ארבע אמות חדשות הן דרך להתאהב מחדש בארץ ישראל.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: &quot;ידבקו&quot;: כמו איש ואשתו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">💗</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">מצוות חיבת הארץ</h2></div></div>
+<p class="chapter-intro">אם עיקר הטיול הוא אהבה, צריך להכיר את המצווה הזאת: מה מקורה, וכמה היא גדולה.</p>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;ידבקו&quot;: כמו איש ואשתו</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת מסעי, בסוף ספר במדבר, נאמר על הנחלות:</p>
+<blockquote>"כי איש בנחלתו ידבקו מטות בני ישראל" (במדבר לו, ט)</blockquote>
+<p>לא כתוב "ישבו" ולא "יגורו", אלא "ידבקו". איפה עוד מופיעה המילה הזאת? "ודבק באשתו" (בראשית ב, כד), וגם "ובו תדבק" (דברים י, כ), הדבקות בבורא העולם.</p>
+<p>מה ההבדל בין אהבה לדבקות? אהבה יכולה להיות רגע אחד של התרגשות שחולף. דבקות היא קשר קבוע, שלא נפרד, לא היום כן ומחר לא. כך הקשר של עם ישראל לארצו: כמו קשר של איש ואשתו, תמידי ועמוק.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: המצווה היחידה לנשק ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">המצווה היחידה לנשק</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכל ספר משנה תורה לרמב"ם, שמסכם את כל התורה שבעל פה, אין מצווה לנשק שום דבר. אפילו ספר תורה, שכולנו מנשקים, אינו מוזכר שם כחובה לנשק; זה מנהג ישראל. רק דבר אחד כותב הרמב"ם שגדולי החכמים היו מנשקים:</p>
+<blockquote>"גדולי החכמים היו מנשקין על תחומי ארץ ישראל ומנשקין אבניה ומתגלגלין על עפרה, וכן הוא אומר: כי רצו עבדיך את אבניה ואת עפרה יחוננו" (הלכות מלכים ה, י)</blockquote>
+<p>כמו שאדם מחבק את הוריו לפני פרידה או אחרי פגישה, כך היו חכמים מנשקים את גבול הארץ כשנכנסו אליה. ומי שיושב בטיול על העשב, על אדמת הארץ, יכול לחשוב על זה: גם זה חיבוב של הארץ.</p>
+<p class="bold-para">ארץ ישראל היא הדבר היחיד שחכמים מנשקים לפי הרמב"ם.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: הגאולה תלויה בגעגועים ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הגאולה תלויה בגעגועים</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יהודה הלוי, בסוף ספר הכוזרי, כותב שירושלים תיבנה רק כשיתגעגעו אליה ישראל בתכלית הגעגוע, עד שיחוננו את אבניה ואת עפרה. הוא רואה בחיבת הארץ דבר שהגאולה תלויה בו.</p>
+<p>כך גם כתב רבי משה דוד ואלי, חברו של הרמח"ל, על הפסוק "וימאסו בארץ חמדה" (תהלים קו, כד). חטא המרגלים פגם בעיקר האמונה, וממנו נמשכה הגלות. העוון לא יתוקן עד שהבנים יחשקו בארץ בחשק גדול, הפוך ממה שעשו האבות.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: כי עת לחננה ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כי עת לחננה</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כולנו אומרים בתפילה:</p>
+<blockquote>"אתה תקום תרחם ציון כי עת לחננה כי בא מועד. כי רצו עבדיך את אבניה ואת עפרה יחוננו" (תהלים קב, יד-טו)</blockquote>
+<p>שימו לב: הפסוק משתמש באותה לשון פעמיים. מתי הקדוש ברוך הוא יחונן את ציון? כשעבדיו יחוננו את עפרה. כשעם ישראל יאהב את הארץ, ירחם עליה, ישבח אותה ויפתח אותה, גם בורא העולם ירחם עליה ועלינו. מידה כנגד מידה.</p>
+<div class="honey-box">🍯 כל אהבה שאנחנו מראים לארץ מקרבת את היום שבו ה' יחונן אותה.</div>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: אהבה בבחירות הקטנות ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אהבה בבחירות הקטנות</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את חיבת הארץ אפשר לפתח בכל יום, בדברים פשוטים. לפני זמן לא רב הגיעו אליי, בחינם, שני בקבוקי יין מתנה. הסתכלתי על התווית: מחוץ לארץ. ביקשתי שיחזירו אותם בשקט, והתקשרתי לקרוב משפחה שמייצר יין בעצמו בארץ, וביקשתי שישלח לי ארגז. איך אפשר לקדש על יין מחוץ לארץ כשיש יין מפירות ארץ ישראל?</p>
+<p>אין כאן איסור. זו בחירה של אהבה. מי שבוחר בתוצרת הארץ, בפירותיה וביינה, מחזק את הקשר שלו אליה בכל ארוחה.</p>
+<p>בספר "טבור הארץ" נכתב שאין מצווה גדולה מזו, לחבב את הארץ שמלך מלכי המלכים חפץ בה ועיני ה' אלוקיך בה תמיד, ובזכות זה נזכה לגאולה במהרה.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: ההנאה היא עצם המצווה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🎒</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">איך יוצאים לטיול של מצווה</h2></div></div>
+<p class="chapter-intro">אם הטיול הוא אהבה, גם ההנאה בו היא חלק מן המצווה. ונשאר רק לתכנן אותו נכון.</p>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ההנאה היא עצם המצווה</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש מי שחושב: אם אני נהנה מן הטיול, איפה המצווה? מצווה צריכה להיות קשה. בזמנו של בעל "אבני נזר" היו שאמרו כך גם על לימוד תורה: מי שלומד ומחדש ונהנה מלימודו, אין זה לשמה.</p>
+<p>בהקדמה לספרו "אגלי טל" הוא כותב שזו טעות. אדרבה, זה עיקר מצוות לימוד התורה: להיות שש ושמח ומתענג בלימודו, ואז דברי התורה נבלעים בדמו, ומתוך שנהנה מדברי תורה הוא נעשה דבוק בתורה.</p>
+<p>כך גם בארץ ישראל. המטרה היא להתחבר אליה, ומתחברים דרך שמחה והתפעלות. מי שנהנה מן הנוף ומודה לה' עליו, מקיים את המצווה בשלמות.</p>
+<p class="bold-para">ההנאה מן הארץ אינה מקלקלת את המצווה. היא הדרך אליה.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: תשובת הבן איש חי ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תשובת הבן איש חי</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספר השו"ת "תורה לשמה", שכולם יודעים שחיבר אותו הבן איש חי, יש תשובה מרתקת למי ששאל אם יש מצווה ללכת בארץ ישראל. כדאי מאוד לקרוא אותה במקורה; דבריו שם נוגעים ללב.</p>
+<p>העיקר שעולה מהם: מי שהולך בשביל לאהוב את ארץ ישראל, הולך במצווה. לכן לפני שיוצאים, כדאי לעצור רגע ולשאול: בשביל מה אני הולך? אם התשובה היא כדי להכיר ולאהוב את הארץ שה' נתן לנו, גם הדרך וגם הנוף הופכים לחלק מעבודת ה'.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: טיול עם ספר ביד ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">טיול עם ספר ביד</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שמתכנן טיול יכול לבחור מקומות שקשורים להלכה, למנהגים ולסיפורי התורה. מסופר שלקחו את רבי חיים קנייבסקי לטיול, וכשראה על פני המים ירוקה, קרא בהתרגשות: הנה היא, "הירוקה שעל פני המים" שהמשנה במסכת שבת מונה בין הדברים שאין מדליקין בהם! מה שלמד שנים בספר עמד פתאום מול עיניו.</p>
+<p>כך אפשר ללמוד לפני הטיול: מה מברכים על הים, על הרים גבוהים, על נוף מיוחד; מה היה במקום הזה בימי התנ"ך ובימי החכמים; אילו דיונים יש בפוסקים על מיקומו. הרב מרדכי ציון כתב ספרים שלמים על הטיול בארץ, עם המקומות, הברכות והמקורות.</p>
+<div class="honey-box">🍯 טיול עם מקורות הופך כל נוף לדף גמרא חי.</div>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: גדול תלמוד שמביא לידי מעשה ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גדול תלמוד שמביא לידי מעשה</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לטייל גם בדמיון, עם מפה וספר, וללמוד על כל מקום. אבל גדול תלמוד שמביא לידי מעשה. אחרי שלומדים, יוצאים לדרך: עם המשפחה, עם חברים, בנחת ובשמחה.</p>
+<p>בכל מקום חדש אפשר לומר: הנה ארבע אמות חדשות בארץ ישראל. להודות לה' על הנוף, לברך את הברכה הנכונה, ולזכור שכל צעד כזה מוסיף חיבה בין עם ישראל לארצו.</p>
+<p class="bold-para">מי שמהלך בארץ מתוך אהבה, מקרב את היום שבו כולנו נשוב אליה בשלמות.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
