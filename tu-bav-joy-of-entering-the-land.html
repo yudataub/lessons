@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍇 ט&quot;ו באב: היום שבו ה&#x27; גילה את אהבתו</title>
+<meta name="description" content="מה באמת חוגגים בט&quot;ו באב, איך הוא קשור לכניסה לארץ ישראל ולבציר הענבים, למה דווקא בו מחפשים שידוכים, ואיך הוא מכין אותנו לחנוכת בית המקדש השלישי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🍇 ט&quot;ו באב: היום שבו ה&#x27; גילה את אהבתו</h1>
+  <p class="hero-subtitle">מה באמת חוגגים בט&quot;ו באב, איך הוא קשור לכניסה לארץ ישראל ולבציר הענבים, למה דווקא בו מחפשים שידוכים, ואיך הוא מכין אותנו לחנוכת בית המקדש השלישי.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-9 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/oBSPV3kWYME" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">❓ חג בלי מנהג?</a><ul class="toc-stories"><li><a href="#story-1">כל חג צריך מעשה</a></li><li><a href="#story-2">מחולות בכרמים של שילה</a></li><li><a href="#story-3">חמש סיבות, שאלה אחת</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🍇 שמחת הכרם</a><ul class="toc-stories"><li><a href="#story-4">סוף הבציר</a></li><li><a href="#story-5">מי האיש אשר נטע כרם</a></li><li><a href="#story-6">האשכול שמחבר</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🌕 הלילה שבו כולם קמו</a><ul class="toc-stories"><li><a href="#story-7">גזירת המדבר</a></li><li><a href="#story-8">השנה האחרונה</a></li><li><a href="#story-9">ה&#x27; חוזר לדבר עם משה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🏞️ החג של הכניסה לארץ</a><ul class="toc-stories"><li><a href="#story-10">למה אין יום של כניסה לארץ?</a></li><li><a href="#story-11">היום שבו נפתח השער</a></li><li><a href="#story-12">מתשעה לתשועה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">💞 אהבה למעלה ואהבה למטה</a><ul class="toc-stories"><li><a href="#story-13">החתן והכלה ומתן תורה</a></li><li><a href="#story-14">כשה&#x27; אוהב, קל יותר למצוא</a></li><li><a href="#story-15">גם למי שכבר נשוי</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🎶 שיר לחנוכת הבית השלישי</a><ul class="toc-stories"><li><a href="#story-16">יום שמחת לבו</a></li><li><a href="#story-17">מזמור לתודה</a></li><li><a href="#story-18">אז אגמור בשיר מזמור</a></li><li><a href="#story-19">מי ששר היום, ישיר אז</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">❓</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">חג בלי מנהג?</h2></div></div>
+<p class="chapter-intro">היום קוראים לט"ו באב "חג האהבה". כדאי לבדוק מאיפה זה הגיע, ומה הוא היה באמת.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">כל חג צריך מעשה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל חג ביהדות הוא לא רק רעיון. יש לו ביטוי מעשי: בסוכות בונים סוכה, בפסח אוכלים מצה, בשבועות ערים כל הלילה ואוכלים מאכלי חלב. אין חג בלי מעשה שמכניס אותו אל תוך החיים.</p>
+<p>הבעיה עם ט"ו באב היא שבימינו כמעט אין לו ביטוי מעשי. המשנה אומרת עליו דבר מדהים:</p>
+<blockquote>לֹא הָיוּ יָמִים טוֹבִים לְיִשְׂרָאֵל כַּחֲמִשָּׁה עָשָׂר בְּאָב וּכְיוֹם הַכִּפּוּרִים (משנה תענית ד, ח)</blockquote>
+<p>יום טוב כמו יום כיפור, ואנחנו כמעט לא מרגישים אותו. לכן שווה להבין מה היה בו, ולמצוא לו מקום של שמחה גם היום.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מחולות בכרמים של שילה ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מחולות בכרמים של שילה</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המשנה מספרת שבט"ו באב היו בנות ירושלים יוצאות במחולות בכרמים, וכך היו נעשים שידוכים. גם בספר שופטים מסופר על החג הזה, כשעוד היה המשכן בשילה:</p>
+<blockquote>הִנֵּה חַג ה' בְּשִׁלוֹ מִיָּמִים יָמִימָה (שופטים כא, יט)</blockquote>
+<p>שם מסופר שבני שבט בנימין, שנשארו בלי נשים אחרי המלחמה הקשה עם שאר השבטים, קיבלו רשות לקחת להם נשים מבין הבנות שיוצאות לחול במחולות בכרמים.</p>
+<p>שילה נמצאת בשומרון, ויש בה כרמים עד היום. החגיגה הייתה תמיד ליד מקום השכינה: כשהמשכן היה בשילה חגגו בשילה, וכשנבנה בית המקדש חגגו בירושלים.</p>
+<p class="bold-para">ט"ו באב היה חג של שמחה ליד מקום השכינה, לא חג של מתנות ופרחים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: חמש סיבות, שאלה אחת ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חמש סיבות, שאלה אחת</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת תענית מונה כמה סיבות לשמחה של ט"ו באב: ביום הזה הותר לשבטים להתחתן זה עם זה, הותר לשבט בנימין לבוא בקהל, פסקו מתי מדבר למות, בוטלו המשמרות שמנעו מעולי הרגל לעלות לירושלים, ועוד.</p>
+<p>כשקוראים את הרשימה עולה שאלה: מה הקשר בין כל הדברים האלה לשידוכים ולמחולות? למה דווקא ביום שבו פסקו מתי מדבר יוצאים לחפש זיווג?</p>
+<p>כדי להבין, צריך לחזור אל השורש, אל מה שקרה במדבר.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: סוף הבציר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🍇</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">שמחת הכרם</h2></div></div>
+<p class="chapter-intro">כמו החגים שבתורה, גם ט"ו באב היה חג חקלאי. העונה שבה הוא חל מלמדת הרבה על משמעותו.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">סוף הבציר</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פסח, שבועות וסוכות הם כולם גם חגים חקלאיים: האביב, הקציר והאסיף. גם ט"ו באב, כנראה, היה כזה. זה הזמן שבו מסיימים לבצור את הענבים בכרמים. התורה מזכירה את העונה הזו כשהמרגלים יוצאים לתור את הארץ:</p>
+<blockquote>וְהַיָּמִים יְמֵי בִּכּוּרֵי עֲנָבִים (במדבר יג, כ)</blockquote>
+<p>לכן לא במקרה המחולות היו בכרמים. באותו זמן הכרם סיים לתת את פירותיו, והיו עושים שמחה גדולה. עונה של סוף העבודה ושל הודיה על הברכה.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: מי האיש אשר נטע כרם ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מי האיש אשר נטע כרם</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התורה מונה את מי שחוזר מעורכי המלחמה:</p>
+<blockquote>וּמִי הָאִישׁ אֲשֶׁר נָטַע כֶּרֶם וְלֹא חִלְּלוֹ יֵלֵךְ וְיָשֹׁב לְבֵיתוֹ (דברים כ, ו)</blockquote>
+<p>הפירוש הפשוט של "חיללו" הוא שעוד לא פדה את פירות השנה הרביעית ולא נהנה מהם. יש מי שמוסיפים לזה הסבר יפה: כשכרם נותן לראשונה ענבים טובים, זו שמחה גדולה לבעליו. מביאים חלילים, רוקדים במחולות ומודים לה' על שהכרם הצליח. מי שעוד לא הגיע לשמחה הזו, חוזר הביתה.</p>
+<p>אותה שמחה הייתה חוזרת כל שנה בט"ו באב, בעונת הבציר: ברוך ה', יש ברכה בכרמים.</p>
+<div class="honey-box">🍯 כל הצלחה, גם קטנה, ראויה לשמחה ולהודיה.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: האשכול שמחבר ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האשכול שמחבר</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש עוד סיבה שהגפן מתאימה ליום של שידוכים. מכל הפירות, הענבים מבטאים בצורה היפה ביותר חיבור ואחדות. באשכול אחד גדלים הרבה ענבים יחד, צמודים זה לזה, בהרמוניה נפלאה. לא כל ענב לעצמו, אלא כולם ענף אחד.</p>
+<p>לכן ביום שבו הכרם מגיע לשיאו, מתאים שגם בני האדם יתחברו, שימצאו את זיווגם ויקימו בתים.</p>
+<p class="bold-para">הגפן מלמדת שהשלמות נמצאת בחיבור, לא בבדידות.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: גזירת המדבר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🌕</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הלילה שבו כולם קמו</h2></div></div>
+<p class="chapter-intro">כדי להבין את ט"ו באב צריך לחזור אל תשעה באב הראשון בהיסטוריה, ואל ארבעים שנות המדבר.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">גזירת המדבר</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתשעה באב, בשנה השנייה ליציאת מצרים, חזרו המרגלים והוציאו דיבה על ארץ ישראל. העם בכה ולא רצה להיכנס לארץ. נגזר על כל הדור, מגיל עשרים ומעלה, שימותו במדבר במשך ארבעים שנה.</p>
+<p>המפרשים מספרים איך זה היה: בכל שנה, בערב תשעה באב, היו חופרים קברים ושוכבים בהם. בבוקר, מי שקם, קם. ומי שלא, נשאר שם. כך במשך ארבעים שנה. אפשר רק לדמיין את החרדה של הלילה הזה, שנה אחרי שנה.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: השנה האחרונה ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">השנה האחרונה</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנה הארבעים חפרו כולם קברים ושכבו בהם, כמו בכל שנה. ובבוקר, כולם קמו חיים. לא הבינו מה קרה. אולי טעו בתאריך? חזרו ושכבו גם בלילה הבא, ובזה שאחריו, עד שבט"ו באב ראו את הירח המלא והבינו: עבר החודש, והגזירה נגמרה.</p>
+<p>יש מבארים שהשנה האחרונה הייתה שונה בגלל התפילה. בכל השנים הקודמות כל אחד חשב: אולי השנה זה לא אני. אבל בשנה האחרונה כל אחד ידע: זהו, השנה זה אני. ומתוך הידיעה הזו התפללו מכל הלב, ותפילה כזו קורעת גזירות.</p>
+<p class="bold-para">תפילה שיוצאת מכל הלב יכולה לשנות גם גזירה שנראתה סגורה.</p>
+<div class="honey-box">🍯 אל תחכה לרגע האחרון כדי להתפלל מכל הלב. אפשר כבר עכשיו.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: ה&#x27; חוזר לדבר עם משה ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ה&#x27; חוזר לדבר עם משה</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא מוסיפה שכל עוד לא תמו מתי מדבר, לא היה הדיבור עם משה רבנו בחיבה. כשתמו, חזר הדיבור אליו, כמו שנאמר:</p>
+<blockquote>וַיְהִי כַאֲשֶׁר תַּמּוּ כָּל אַנְשֵׁי הַמִּלְחָמָה לָמוּת מִקֶּרֶב הָעָם. וַיְדַבֵּר ה' אֵלַי לֵאמֹר (דברים ב, טז-יז)</blockquote>
+<p>ומה אמר לו? הגיע הזמן לרשת את הארץ. מכאן התחיל הכיבוש של ארץ סיחון ועוג, עבר הירדן המזרחי, ארץ האמורי, אחד משבעת העמים שהובטחו לאבות.</p>
+<p>אם כן, ט"ו באב הוא היום שבו הקדוש ברוך הוא חזר לגלות את אהבתו לעם ישראל, ואמר להם: עכשיו אתם יכולים להיכנס לארץ.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: למה אין יום של כניסה לארץ? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🏞️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">החג של הכניסה לארץ</h2></div></div>
+<p class="chapter-intro">מכאן נפתח פתח לשאלה גדולה: למה אין לנו חג על הכניסה לארץ ישראל?</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה אין יום של כניסה לארץ?</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלה מעניינת: אחרי ארבע מאות ושלושים שנה מאז ההבטחה לאברהם, עם ישראל נכנס סוף סוף לארצו. איפה החג על זה? למה אין יום טוב על הכניסה לארץ בימי יהושע?</p>
+<p>התשובה הפשוטה: אין יום אחד שאפשר לקבוע אותו. הכיבוש לקח שנים רבות. גם אחרי שיהושע כבש וחילק, נשארו חלקים שלא נכבשו, ורק דוד המלך כבש את ירושלים מיד היבוסי. גם בית המקדש לא נבנה עוד. לא היה רגע אחד שבו הכול הוכרע.</p>
+<p>זה שונה מימינו, שבהם היה יום אחד שבו הוכרז שמהיום אנחנו לא משועבדים למלכות זרה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: היום שבו נפתח השער ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">היום שבו נפתח השער</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובכל זאת, יש יום אחד שאפשר לשמוח בו על הכניסה לארץ: היום שבו קיבלו את האישור. ט"ו באב הוא היום שבו נגמרה גזירת המרגלים, והקדוש ברוך הוא אמר למשה: הגיע הזמן לרשת את הארץ.</p>
+<p>כך מתחבר ט"ו באב לתשעה באב. בתשעה באב בכו בכייה של חינם ומאסו בארץ חמדה. בט"ו באב נסגר המעגל, ונפתח השער מחדש.</p>
+<p class="bold-para">ט"ו באב הוא יום השמחה על הכניסה לארץ ישראל, היום שבו ה' אמר: בואו.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: מתשעה לתשועה ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מתשעה לתשועה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש רמז יפה: אם מוסיפים את האות ו' למילה "תשעה", מקבלים "תשועה". הגימטריה של ו' היא שש, ובין תשעה באב לט"ו באב יש שישה ימים. ששת הימים האלה הופכים את התשעה לתשועה.</p>
+<p>ועוד: בתשעה באב יושבים על החורבן כמו אבלים. אם סופרים שבעה ימים מתשעה באב, היום השביעי הוא ט"ו באב, היום שבו קמים מהשבעה. האבל על החורבן נגמר, ומתחילים להסתכל קדימה, אל הבניין.</p>
+<div class="honey-box">🍯 אחרי כל אבל יש יום שבו קמים. ט"ו באב מלמד לא להישאר על הרצפה.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: החתן והכלה ומתן תורה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">💞</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">אהבה למעלה ואהבה למטה</h2></div></div>
+<p class="chapter-intro">עכשיו אפשר להבין למה דווקא ביום הזה מחפשים שידוכים, ומה הפירוש האמיתי של "חג האהבה".</p>
+<article class="story-card" id="story-13" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">החתן והכלה ומתן תורה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא אומרת שכל המשמח חתן וכלה זוכה לתורה שניתנה בחמישה קולות (ברכות ו ע"ב). מה הקשר בין חתונה למתן תורה?</p>
+<p>הקשר הוא שמתן תורה היה כביכול חתונה בין הקדוש ברוך הוא לעם ישראל. האהבה בין איש לאשתו איננה רק משל לאהבה שבין ה' לעמו. היא משקפת אותה ממש, והן קשורות זו בזו. כך אנחנו אומרים בכל ליל שבת:</p>
+<blockquote>כִּמְשׂוֹשׂ חָתָן עַל כַּלָּה יָשִׂישׂ עָלַיִךְ אֱלֹקָיִךְ</blockquote>
+<p>וכך גם בשבע הברכות, אחרי ברכת החתן והכלה באה ברכה על ירושלים: "שׂוֹשׂ תָּשִׂישׂ וְתָגֵל הָעֲקָרָה בְּקִבּוּץ בָּנֶיהָ לְתוֹכָהּ בְּשִׂמְחָה". שמחת החתן והכלה למטה מעוררת את שמחת הגאולה למעלה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: כשה&#x27; אוהב, קל יותר למצוא ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כשה&#x27; אוהב, קל יותר למצוא</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם אהבה בין איש לאשתו מעוררת את אהבת ה' לישראל, גם ההפך נכון: כשהקדוש ברוך הוא מגלה את אהבתו לעם ישראל, יורדת אהבה גם למטה, ואיש ואישה מוצאים זה את זה ביתר קלות.</p>
+<p>לכן בט"ו באב, היום שבו ה' חזר לגלות את אהבתו ואמר "בואו לארץ", היו יוצאים לחפש זיווגים. זה יום שיש בו סיכוי גדול להצליח.</p>
+<p class="bold-para">זה הפירוש האמיתי של "חג האהבה": יום שבו ה' גילה את אהבתו, ובעקבותיו נפתחת האהבה גם בין בני האדם.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: גם למי שכבר נשוי ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">גם למי שכבר נשוי</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מישהו שאל פעם: האם לקנות לאשתי מתנה בט"ו באב? היא רמזה לי שהיא מצפה. התשובה: ט"ו באב הוא באמת יום מסוגל לאהבה, לא רק למציאת שידוך. זה יום שבו אפשר להעמיק את החיבור גם בבית שכבר קיים.</p>
+<p>כל דבר שמוסיף אהבה, אחווה, שלום ורעות בין איש לאשתו הוא דבר טוב, ובט"ו באב על אחת כמה וכמה. מילה טובה, תשומת לב, זמן יחד, וגם מתנה, אם היא משמחת.</p>
+<div class="honey-box">🍯 בט"ו באב עשו משהו אחד קטן שמוסיף אהבה בבית. זה חלק מהחג.</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: יום שמחת לבו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🎶</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">שיר לחנוכת הבית השלישי</h2></div></div>
+<p class="chapter-intro">ט"ו באב איננו רק זיכרון. הוא מכוון אל העתיד, אל היום שבו ייחנך בית המקדש.</p>
+<article class="story-card" id="story-16" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">יום שמחת לבו</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המשנה מסיימת את מסכת תענית בפסוק משיר השירים, "וביום שמחת לבו", ומפרשת: זה בניין בית המקדש שייבנה במהרה בימינו.</p>
+<p>רבי צדוק הכהן מלובלין למד מכאן שט"ו באב ראוי להיות יום חנוכת בית המקדש השלישי. ההגיון פשוט: תשעה באב נקבע כיום של בכייה לדורות בגלל חטא המרגלים, ובו נחרבו שני הבתים. ט"ו באב הוא היום שבו נגמר החטא ההוא. אם החורבן בתשעה באב, השמחה והתיקון בט"ו באב.</p>
+<p>איך ומתי ייבנה המקדש, זו שאלה גדולה בפני עצמה. אבל השמחה של ט"ו באב היא כבר עכשיו הכנה ליום ההוא.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: מזמור לתודה ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מזמור לתודה</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המשנה במסכת שבועות אומרת שאין מוסיפים על העיר ועל העזרות אלא במלך, נביא, אורים ותומים, סנהדרין של שבעים ואחד, בשתי תודות ובשיר. השיר הוא חלק מקידוש המקום.</p>
+<p>יש שראו רמז לכך במזמור לתודה, פרק ק' בתהלים:</p>
+<blockquote>בֹּאוּ שְׁעָרָיו בְּתוֹדָה חֲצֵרֹתָיו בִּתְהִלָּה (תהלים ק, ד)</blockquote>
+<p>באים בשערי העזרה עם קרבנות תודה, ובחצרותיה בשירה וזמרה. המזמור הזה הוא הפסגה של שישה מזמורים, מ"לכו נרננה" ואילך, שמתארים את גילוי כבוד ה' בגאולה. לכן אנחנו אומרים את רובם בכניסת השבת, שהיא מעין עולם הבא. יש קהילות שאינן אומרות את מזמור לתודה בשבת וביום טוב, משום שקרבן תודה אינו קרב בהם, אבל מקומו הטבעי הוא בסוף הסדרה הזו.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: אז אגמור בשיר מזמור ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אז אגמור בשיר מזמור</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בחנוכה אנחנו שרים במעוז צור: "אָז אֶגְמוֹר בְּשִׁיר מִזְמוֹר חֲנֻכַּת הַמִּזְבֵּחַ". שימו לב לביטוי "שיר מזמור". איזה שיר נקרא גם "שיר" וגם "מזמור"? מזמור לתודה, שנקרא "שיר של תודה" ופותח במילה "מזמור".</p>
+<p>אם כן, כשבית המקדש יושלם, נשיר מזמור לתודה בחנוכת המזבח. ובעזרת ה', ייתכן שזה יהיה בט"ו באב.</p>
+<p class="bold-para">ט"ו באב העתידי הוא היום שבו נשיר את מזמור התודה הגדול על בית המקדש השלישי.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: מי ששר היום, ישיר אז ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מי ששר היום, ישיר אז</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השולחן ערוך (אורח חיים נא, ט) כותב שמזמור לתודה יש לאומרו בנגינה. למה בנגינה?</p>
+<p>יש מבארים זאת על פי הפסוק "הִגְדִּיל ה' לַעֲשׂוֹת עִמָּנוּ הָיִינוּ שְׂמֵחִים" (תהלים קכו, ג): כשהגויים ישאלו למה זכו ישראל לישועות גדולות כל כך, נענה: משום שהיינו שמחים. גם בגלות ובצרות שמחנו בה' ובטובו, ולכן זכינו.</p>
+<p>כך גם מזמור לתודה: מי שכבר היום מרגיש את שמחת ההודיה לה' על כל חסדיו, ושר את המזמור בנגינה ובלב מלא אהבה, יזכה לשיר אותו בשלמות ביום שבו ייחנך הבית. מי שטרח בערב שבת, יאכל בשבת.</p>
+<p>ובשנים האחרונות, ברוך ה', נוספו לחנים רבים למזמור לתודה. פעם כמעט לא היו לו מנגינות, והיום יש הרבה. אולי זה סימן שכולם כבר מתכוננים.</p>
+<div class="honey-box">🍯 שירו את מזמור לתודה בנגינה, בשמחה. זו החזרה הכללית לחנוכת הבית.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
