@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌗 משפט גלוי ומשפט נסתר: איך ה&#x27; מנהיג את ההיסטוריה</title>
+<meta name="description" content="למה הצדק שלנו אינו הצדק של ה&#x27;, איך גלות מצרים מתגלה כחשבון מדויק להפליא, ומה הן מדרגות הגילוי - מעולם התוהו ועד ימות המשיח">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🌗 משפט גלוי ומשפט נסתר: איך ה&#x27; מנהיג את ההיסטוריה</h1>
+  <p class="hero-subtitle">למה הצדק שלנו אינו הצדק של ה&#x27;, איך גלות מצרים מתגלה כחשבון מדויק להפליא, ומה הן מדרגות הגילוי - מעולם התוהו ועד ימות המשיח</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-14 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/ZKxV7VC-7rg" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">💛 טבע הטוב להיטיב</a><ul class="toc-stories"><li><a href="#story-1">האדם הטוב שמעולם לא עשה טובה</a></li><li><a href="#story-2">שתי דרכים להיטיב</a></li><li><a href="#story-3">שלושה קווים בתוך המשפט</a></li><li><a href="#story-4">חסד שבחסד: מה מלמדת ספירת העומר</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🍞 הצדק שלנו והצדק שלו</a><ul class="toc-stories"><li><a href="#story-5">רבי אברהם אבן עזרא והעוני</a></li><li><a href="#story-6">שלושה אנשים במדבר</a></li><li><a href="#story-7">הוויכוח על חמשת הזהובים</a></li><li><a href="#story-8">פסק הדין: ארבעה ואחד</a></li><li><a href="#story-9">מה שלנו נראה צדק</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🌗 גילוי פנים והסתר פנים</a><ul class="toc-stories"><li><a href="#story-10">משפט גלוי ומשפט נסתר</a></li><li><a href="#story-11">מי בכלל טוב?</a></li><li><a href="#story-12">שני אלפים תוהו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🧮 גלות מצרים: חשבון מדויק להפליא</a><ul class="toc-stories"><li><a href="#story-13">למה לצער את אברהם?</a></li><li><a href="#story-14">השותף הראשון: אברהם יורד מצרימה</a></li><li><a href="#story-15">מידה כנגד מידה</a></li><li><a href="#story-16">השבטים ויוסף</a></li><li><a href="#story-17">יעקב ושבע עשרה השנים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🪜 מדרגות הגילוי</a><ul class="toc-stories"><li><a href="#story-18">מתן תורה: אם בחקתי תלכו</a></li><li><a href="#story-19">הסתר אסתיר: הגלות</a></li><li><a href="#story-20">בית ראשון ובית שני: גילוי חיצוני</a></li><li><a href="#story-21">ימות המשיח: כל אחד יראה</a></li><li><a href="#story-22">כשהצדק שלנו מתקרב לשלו</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">💛</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">טבע הטוב להיטיב</h2></div></div>
+<p class="chapter-intro">לפני שמדברים על משפט, צריך לזכור למה ה' ברא את העולם מלכתחילה.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האדם הטוב שמעולם לא עשה טובה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרמח"ל שואל: לשם מה ברא ה' את העולם? ועונה: מהותו של ה' היא טוב, ו<strong>טבע הטוב להיטיב</strong>.</p>
+<p>דמיינו אדם שאומר: "אני אדם טוב מאוד. חמישים שנה אני חי, ועוד לא עשיתי טובה לאף אחד. אבל באמת, אני רוצה לעשות טובה לכולם - רק שעוד לא פגשתי מישהו שצריך". נשמע מגוחך, נכון? טוב שאינו מטיב - איננו טוב באמת.</p>
+<p>כמובן, אי אפשר להשוות את ה' לאדם. אבל המשל ממחיש: אם מידת הטוב היא להיטיב, ברור שה' מטיב. ובריאת העולם עצמה היא חלק מן ההטבה הזו.</p>
+<p class="bold-para">העולם לא נברא כי ה' היה צריך משהו. הוא נברא כי הטוב רוצה להיטיב.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: שתי דרכים להיטיב ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי דרכים להיטיב</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך ה' מטיב? יש שתי דרכים.</p>
+<p>הדרך הראשונה היא <strong>הנהגת הכתר</strong> - שלוש הספירות העליונות: כתר, חכמה ובינה (ובמקומה של הכתר, לפעמים, הדעת). כאן לא שואלים אם מגיע לאדם או לא, מה הוא עשה ואיך הוא מתנהג. השפע יורד בלי שום קשר למעשים - חסד מוחלט.</p>
+<p>הדרך השנייה היא <strong>הנהגת המשפט</strong> - שש הספירות: חסד, גבורה, תפארת, נצח, הוד, יסוד. כאן ההשפעה מתייחסת למה שמגיע לאדם לפי מעשיו.</p>
+<p>ומכאן רמז נפלא לתפילה. מה אנחנו מבקשים מה'? אם מגיע לנו לפי המשפט - לא היינו צריכים להתפלל, היינו מקבלים בכל מקרה. <strong>בתפילה אנחנו מבקשים שה' ייתן לנו גם כשלא מגיע לנו</strong> - מן ההנהגה שמעל המשפט.</p>
+<div class="honey-box">🍯 תפילה איננה תביעה של מה שמגיע. היא בקשה מן החסד שאינו תלוי בחשבון.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שלושה קווים בתוך המשפט ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שלושה קווים בתוך המשפט</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם בתוך הנהגת המשפט יש שלושה קווים.</p>
+<ul class="story-list"><li><strong>קו החסד</strong> - חסד ונצח: התרחבות והתפשטות. אם מגיע לי טוב, הוא יגיע ביד רחבה, יותר ממה שמגיע. ואם מגיע לי רע - גם הוא יתרחב.</li><li><strong>קו הדין</strong> - גבורה והוד: דקדוק. בדיוק לפי מה שמגיע, עד הפרוטה האחרונה. טיפה לא פחות, טיפה לא יותר.</li><li><strong>קו הרחמים</strong> - תפארת ויסוד: ממוצע. התרחבות - אבל מוגבלת.</li></ul>
+<p>דבר אחד משותף לשלושתם: אם לא מגיע לי כלום, לא אקבל כלום. זה מה שהופך אותם להנהגת <strong>משפט</strong>. ההבדל ביניהם הוא רק באופן: ביד רחבה, בדיוק מוחלט, או באיזון.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: חסד שבחסד: מה מלמדת ספירת העומר ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חסד שבחסד: מה מלמדת ספירת העומר</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פתחו סידור בסוף ספירת העומר. בין פסח לשבועות סופרים ארבעים ותשעה יום, כמו שכתוב:</p>
+<blockquote>"וּסְפַרְתֶּם לָכֶם מִמָּחֳרַת הַשַּׁבָּת מִיּוֹם הֲבִיאֲכֶם אֶת עֹמֶר הַתְּנוּפָה שֶׁבַע שַׁבָּתוֹת תְּמִימֹת תִּהְיֶינָה" (ויקרא כג, טו)</blockquote>
+<p>אחרי הספירה מוסיפים בכל יום תפילה: "ויתוקן מה שפגמתי בספירה..." - ביום הראשון "חסד שבחסד", אחר כך "גבורה שבחסד", "תפארת שבחסד", וכן הלאה.</p>
+<p>מכאן רואים יסוד גדול: <strong>אין מידה שעומדת לבדה.</strong> חסד שבחסד הוא החסד לבדו; אבל רוב הימים הם צירופים - יסוד שבנצח, תפארת שבנצח, גבורה שבנצח. כל מידה מורכבת מכל המידות, אלא שיש בה נטייה לכיוון אחד.</p>
+<p>בתוך הגבורה מעורב קצת חסד, קצת תפארת, קצת הוד - וזה מה שמאזן וממתיק אותה.</p>
+<p class="bold-para">שבעה כפול שבעה - ארבעים ותשעה צירופים של מידות, כנגד ארבעים ותשעה ימי הספירה.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: רבי אברהם אבן עזרא והעוני ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🍞</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">הצדק שלנו והצדק שלו</h2></div></div>
+<p class="chapter-intro">אנחנו מבינים את המשפט של בני אדם, כך אנחנו בטוחים. סיפור אחד קטן מוכיח שגם זה לא פשוט.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">רבי אברהם אבן עזרא והעוני</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי אברהם אבן עזרא, מגדולי פרשני התורה, חי בספרד לפני כתשע מאות שנה. פירושו מודפס בחומשים רבים. הוא היה ידוע כעני מרוד, ובאחד משיריו כתב בהומור מר שנולד חסר מזל: אילו היה סוחר בנרות - השמש לא הייתה שוקעת, ואילו היה עוסק בתכריכים - בני אדם היו מפסיקים למות.</p>
+<p>באחד מפירושיו הוא מתייחס לעוני שלו, ואומר שהוא נמצא בחברה טובה מאוד - רבים מגדולי האומה היו עניים. הוא לא ראה בכך גנאי, אלא שבח.</p>
+<p>אנשי עירו שאלו אותו: "איננו מבינים את משפטי ה'. למה דווקא איתך הוא נוהג כך?" הוא הסביר להם הסברים עמוקים, אבל מי שלא רוצה לקבל - שום תירוץ לא עוזר. אז הוא שאל אותם שאלה אחרת: "את המשפט האלוקי אינכם מבינים. ואת המשפט של בני אדם - אתם מבינים?"</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: שלושה אנשים במדבר ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שלושה אנשים במדבר</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"ודאי שכן", ענו. "לכולנו יש אותו שכל. גם כשאיננו מסכימים, אנחנו מבינים זה את זה".</p>
+<p>"אם כן", אמר, "אספר לכם מעשה, ואתם תהיו השופטים".</p>
+<p>שני אנשים יצאו לדרך במדבר, מהלך של יום שלם ברגל, בחום הלוהט. כל אחד לקח לחם ומים. באמצע הדרך פגשו מכר שהלך לבדו, והוא שמח מאוד על החברה. הלכו שלושתם יחד.</p>
+<p>בצהריים התיישבו לאכול, והתברר שהשלישי לא הביא דבר. לאחד היו שלוש ככרות, לשני - שתיים. שמו הכול באמצע: "אין שלי ואין שלך". אכלו, איש לא מדד כמה אכל חברו, בירכו והמשיכו.</p>
+<p>ביציאה מן המדבר נפרדו. האורח הודה להם בחום: "את החסד הזה לא אשכח לעולם". ונתן להם <strong>חמישה זהובים</strong> - סכום גדול מאוד, כמו כמה אלפי שקלים היום.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: הוויכוח על חמשת הזהובים ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הוויכוח על חמשת הזהובים</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מיד פרץ ויכוח. בעל שלוש הככרות אמר: "אני הבאתי שלוש ואתה שתיים. לי מגיעים שלושה זהובים, ולך שניים".</p>
+<p>השני השיב: "הוא לא שילם לנו על הלחם! על לחם משלמים פרוטות, לא זהובים. זו מתנה - ומתנה מחלקים שווה בשווה. שניים וחצי לכל אחד".</p>
+<p>"במדבר", ענה הראשון, "לחם שווה זהב. זה המחיר שם".</p>
+<p>למעשה הוויכוח הוא רק על הזהוב החמישי: שני זהובים לכל אחד מוסכמים, ועל השאר כל אחד טוען שלו. אם תציגו את השאלה לכל קהל, חלק יאמרו "שלושה ושניים", חלק "שניים וחצי", ואולי מישהו יציע פשרה. באמת יש צד לכאן ולכאן.</p>
+<p>וכשיהודים לא יודעים - הולכים לשאול את הרב.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: פסק הדין: ארבעה ואחד ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">פסק הדין: ארבעה ואחד</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב פסק: "בעל שלוש הככרות - ארבעה זהובים. בעל שתי הככרות - זהוב אחד".</p>
+<p>הם חזרו נדהמים: "הרב לא יודע חשבון?"</p>
+<p>הסביר להם אבן עזרא: הרב סבור שהאורח אכן שילם על הלחם. אבל הוא לא שואל כמה כל אחד <strong>הביא</strong> - הוא שואל כמה כל אחד <strong>נתן לאורח</strong>. הרי האורח לא משלם על מה שאכלתם בעצמכם.</p>
+<p>היו חמש ככרות, ושלושה אכלו בשווה - כל אחד ככר ושני שלישים. בעל שתי הככרות אכל ככר ושני שלישים, ונתן לאורח רק <strong>שליש</strong>. בעל שלוש הככרות אכל ככר ושני שלישים, ונתן <strong>ככר ושליש</strong> - ארבעה שלישים. ארבעה שלישים מול שליש אחד: <strong>ארבעה זהובים מול אחד.</strong></p>
+<p>כשמסבירים, החשבון יפה וברור. ובכל זאת - כולם, וגם בעל שלוש הככרות עצמו, שדאג היטב לטובתו, לא העלו על דעתם שמגיע לו יותר משלושה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: מה שלנו נראה צדק ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה שלנו נראה צדק</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם בין בני אדם, שיש להם אותו שכל, לא כולם חושבים אותו דבר - ואפילו מי שדואג לעצמו לא מבין מה מגיע לו - קל וחומר כשמדובר ביחס שבין האדם לה'.</p>
+<p>דרך המחשבה האנושית בנויה על הנתונים המוגבלים של המציאות שבה אנחנו חיים. דרך המחשבה האלוקית היא מציאות אחרת, בתנאים אחרים. אנחנו מוגבלים; ה' בלתי מוגבל.</p>
+<p>לכן המילה "צדק" מסוכנת כאן. "הצדק שלנו" ו"הצדק של ה'" הם רק מילה משותפת - אבל לא אותו דבר. מה שלנו נראה מחייב, ייתכן שבעיני ה' הוא שונה לגמרי.</p>
+<p class="bold-para">את הצדק של ה' לא תמיד נבין. אבל את המשפט - את העובדה שהעולם איננו הפקר - אפשר לראות.</p>
+<div class="honey-box">🍯 כשמשהו נראה לא צודק, כדאי לזכור את חמשת הזהובים: גם החשבון שנראה הכי פשוט עלול להסתיר חשבון אחר, מדויק יותר.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: משפט גלוי ומשפט נסתר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🌗</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">גילוי פנים והסתר פנים</h2></div></div>
+<p class="chapter-intro">ה' מנהיג את העולם תמיד במשפט. אבל לפעמים רואים את זה, ולפעמים זה נסתר לגמרי.</p>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">משפט גלוי ומשפט נסתר</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הנהגת המשפט פירושה: כשמגיע לי - אני מקבל, וכשלא מגיע - לא. ויש לה שתי צורות.</p>
+<p><strong>משפט גלוי</strong> - כשרואים שהעולם מתנהל דרך המידות. לא תמיד מבינים את הצדק, אבל רואים שיש כאן משפט. לפעמים ההנהגה נראית דרך מידת החסד, לפעמים דרך מידת הגבורה - אבל היא גלויה לעין. לזה קוראים <strong>גילוי</strong>. לא גילוי של ה' עצמו, כמו במעמד הר סיני, אלא גילוי של ההנהגה שלו.</p>
+<p><strong>משפט נסתר</strong> - כשאיננו רואים שום משפט. נדמה שהעולם תוהו ובוהו, בלי סדר ובלי מנהיג. ברור שגם אז הכול בידי שמים, הכול מכוון ונעשה לפי משפט - רק שמעינינו זה נסתר. לזה קוראים <strong>הסתר פנים</strong>.</p>
+<p>עם המושגים האלה אפשר לעשות דבר מרתק: לעבור על ההיסטוריה ולראות מתי העולם הונהג במשפט גלוי, ומתי בנסתר.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: מי בכלל טוב? ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מי בכלל טוב?</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך רואים שחברה מתנהלת לפי משפט? אם הטובים מקבלים פרס והרעים עונש. אבל מי הוא "טוב"?</p>
+<p>נניח שאני רואה אנשים גונבים. הם ודאי עושים רע? ואם במדינה הזו יש חוק שמחייב לגנוב? זו דוגמה קיצונית, אבל היא ממחישה. ניקח דוגמה מוכרת יותר: מישהו נוסע בכביש מהיר שלושים קמ"ש ומעכב את כל התנועה. הוא "הטוב" כי הוא נוסע לאט? לא בהכרח. אם החוק בכביש הזה הוא ארבעים - מי שנוסע שישים הוא העבריין. אם החוק הוא תשעים - דווקא האיטי הוא שמפריע.</p>
+<p><strong>בלי לדעת את החוק, אי אפשר לראות משפט.</strong> רק כשמכירים את החוקים מתחילים לראות את ההנהגה.</p>
+<p>ומכאן מסקנה חשובה: לפני מתן תורה, כשהחוק האלוקי עוד לא נגלה, משפט גלוי פשוט אינו אפשרי.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: שני אלפים תוהו ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שני אלפים תוהו</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האם לפני מתן תורה לא ידעו מה מותר ומה אסור? ידעו - יש שבע מצוות בני נח. אבל לא ידעו את סדרי המשפט: על מה נותנים שכר, על מה עונש, מה עושים למי שעושה כך וכך. כל זמן שאין תורה, ההנהגה חייבת להיות נסתרת.</p>
+<p>לכן אלפיים השנים הראשונות של העולם נקראות "תוהו". כך אומרת הגמרא (עבודה זרה ט ע"א): "ששת אלפים שנה הוי עולם, שני אלפים תוהו, שני אלפים תורה, שני אלפים ימות המשיח".</p>
+<p>יש מחלוקת אם עולם התוהו נגמר כבר בימי אברהם אבינו, שהכיר את בוראו, או שהוא נמשך עד מתן תורה. כאן נלך לפי דרכו של הרמח"ל - <strong>עולם התוהו נמשך עד מתן תורה</strong>. (כשמערבבים שיטות שונות במהלך אחד, יוצא בלבול.)</p>
+<div class="honey-box">🍯 תוהו איננו העדר הנהגה. הוא הנהגה שאיננו יכולים לקרוא - כי עוד לא קיבלנו את המפתח.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: למה לצער את אברהם? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🧮</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">גלות מצרים: חשבון מדויק להפליא</h2></div></div>
+<p class="chapter-intro">במבט ראשון גלות מצרים נראית כמו עונש בלי סיבה. אחרי מתן תורה מתגלה שכל פרט בה היה מדוד.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה לצער את אברהם?</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בברית בין הבתרים אומר ה' לאברהם:</p>
+<blockquote>"יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה" (בראשית טו, יג)</blockquote>
+<p>הגלות בפועל מתחילה רק כמה דורות אחר כך, אצל יעקב. אז למה לספר זאת לאברהם עכשיו? אדם ששומע שנכדיו יסבלו - זה מצער אותו. ואם מצערים את אברהם, סימן שמגיע לו. אבל מה מגיע לאברהם?</p>
+<p>ואם מגיע לו - למה לא להתחיל אצלו? למה הגלות נופלת דווקא על יעקב, על השבטים, על יוסף ועל הדורות שאחריהם? מה הם עשו?</p>
+<p>בעיניים שלנו נראה שאין כאן שום מידת משפט. זו בדיוק ההגדרה של <strong>עולם התוהו</strong>: המשפט קיים, אבל איננו רואים אותו. רק כשמתבוננים לאור התורה, מתגלים לפתע חמישה שותפים לגלות - ולכל אחד חלק מדויק.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: השותף הראשון: אברהם יורד מצרימה ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">השותף הראשון: אברהם יורד מצרימה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ה' אמר לאברהם "לך לך" אל הארץ. אברהם מגיע, ומיד:</p>
+<blockquote>"וַיְהִי רָעָב בָּאָרֶץ וַיֵּרֶד אַבְרָם מִצְרַיְמָה לָגוּר שָׁם כִּי כָבֵד הָרָעָב בָּאָרֶץ" (בראשית יב, י)</blockquote>
+<p>כאן מתעוררת שאלה עדינה. ה' שלח את אברהם לארץ כשהוא יודע שיהיה בה רעב. וכי שלח אותו כדי שימות שם ברעב? ודאי שלא. מי ששולח אדם לחנות, יודע אם היא פתוחה. אם ה' הביא אותו לכאן - ה' ישמור עליו כאן. אז למה לרדת למצרים?</p>
+<p>הרמב"ן (בראשית יב, י) כותב שאברהם חטא בשגגה - ביציאתו מן הארץ ובכך שהביא את שרה לידי סכנה - ובעבור המעשה הזה נגזרה על זרעו גלות מצרים. אין כאן ביקורת על אברהם בעינינו, אלא חשבון דק מן הדק לפי מדרגתו הגדולה.</p>
+<p class="bold-para">לגדולים מדקדקים כחוט השערה - דווקא מפני שהם גדולים.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: מידה כנגד מידה ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מידה כנגד מידה</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו שימו לב כמה גלות מצרים משחזרת את מעשה אברהם, פרט אחר פרט:</p>
+<ul class="story-list"><li>אברהם ירד למצרים <strong>בגלל רעב</strong> - ובני ישראל ירדו למצרים, מאתיים שנה אחר כך, גם <strong>בגלל רעב</strong>.</li><li>אברהם חשש: "והרגו אותי ואותך יחיו" - ופרעה גזר: "כל הבן הילוד היאורה תשליכוהו, וכל הבת תחיון".</li><li>על שרה נאמר: "וַיְנַגַּע ה' אֶת פַּרְעֹה נְגָעִים גְּדֹלִים וְאֶת בֵּיתוֹ" (בראשית יב, יז) - וישראל יצאו אחרי שפרעה לקה בעשר המכות.</li><li>אברהם יצא ממצרים עשיר: "וְאַבְרָם כָּבֵד מְאֹד בַּמִּקְנֶה בַּכֶּסֶף וּבַזָּהָב" (בראשית יג, ב) - וגם ישראל יצאו ברכוש גדול.</li></ul>
+<p>זה לא מקרי ולא סתמי. כל מה שקרה לאברהם חוזר שוב בגלות מצרים.</p>
+<p>ואם כן, למה הגלות לא מתחילה אצל אברהם? כי אז היה סובל יצחק - ויצחק לא היה לו חלק בדבר. לכן היא מתחילה אצל יעקב.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: השבטים ויוסף ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">השבטים ויוסף</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומה חלקם של בני יעקב? <strong>האחים</strong> מכרו את יוסף לעבד במצרים. מידה כנגד מידה - הם עצמם יורדים למצרים ונעשים בה עבדים.</p>
+<p>אבל גם <strong>יוסף</strong> שותף. הוא עורר את הקנאה הזו כשהביא דיבה על אחיו:</p>
+<blockquote>"וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם" (בראשית לז, ב)</blockquote>
+<p>ומה קורה לו? הוא יורד למצרים ונעשה עבד. ולמה פוטיפר משליך אותו לבית הסוהר? כי אשת פוטיפר העלילה עליו עלילת שקר - הוציאה עליו דיבה. מי שהוציא דיבה, הוציאו עליו דיבה.</p>
+<p>הדברים מתאזנים כמו מאזניים: יוסף מקבל את מה שמגיע לו, והאחים מקבלים את מה שמגיע להם. נשאר רק לשאול - ומה עם יעקב?</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: יעקב ושבע עשרה השנים ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יעקב ושבע עשרה השנים</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא (שבת י ע"ב) אומרת: "לעולם אל ישנה אדם בנו בין הבנים". בגלל כתונת הפסים שנתן יעקב ליוסף יותר משאר בניו, קינאו בו אחיו, "ונתגלגל הדבר וירדו אבותינו למצרים".</p>
+<p>אהבה היא דבר שבלב, ואי אפשר לעקור אותה. אם אדם אוהב בן אחד יותר - שישמור זאת בלבו, ולא יבליט. כי הבלטה מעוררת קנאה ושנאה.</p>
+<p>כמה שנים גידל יעקב את יוסף ביתר חיבה עד המכירה? יוסף היה אז בן שבע עשרה. ועכשיו פתחו את פרשת ויחי:</p>
+<blockquote>"וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם שְׁבַע עֶשְׂרֵה שָׁנָה" (בראשית מז, כח)</blockquote>
+<p>שבע עשרה שנה של הבלטה - שבע עשרה שנה בגלות. לא יותר ולא פחות.</p>
+<p>ואברהם? הוא מצטער כבר מעכשיו, כששומע על הגלות - כאילו הוא כבר שם. כך כל אחד מחמשת השותפים מקבל בדיוק את חלקו.</p>
+<div class="honey-box">🍯 מה שנראה בזמן אמת כמו אי-צדק, מתגלה בדיעבד כחשבון מדויק עד השנה האחרונה.</div>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: מתן תורה: אם בחקתי תלכו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🪜</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">מדרגות הגילוי</h2></div></div>
+<p class="chapter-intro">מתן תורה פותח את עולם הגילוי. אבל גם בתוכו יש מדרגות - ובסופן גילוי שכל אדם יראה בעצמו.</p>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מתן תורה: אם בחקתי תלכו</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עם מתן תורה מתחיל עולם הגילוי. התורה מלמדת במפורש את דרכי המשפט:</p>
+<blockquote>"אִם בְּחֻקֹּתַי תֵּלֵכוּ וְאֶת מִצְוֹתַי תִּשְׁמְרוּ וַעֲשִׂיתֶם אֹתָם" (ויקרא כו, ג)</blockquote>
+<p>ואז באה ברכה בכל התחומים - גשם בעתו, שובע, ניצחון על אויבים:</p>
+<blockquote>"וְנָתַתִּי שָׁלוֹם בָּאָרֶץ וּשְׁכַבְתֶּם וְאֵין מַחֲרִיד" (ויקרא כו, ו)</blockquote>
+<p>וגם להפך: אם תמאסו בחוקותיי - יבואו צרות ופורענויות.</p>
+<p>עכשיו יש חוק ידוע, ויש סדר ידוע של שכר ועונש. אפשר לבחון אם השפע מגיע כשמגיע, ואם הייסורים מגיעים כשמגיע עונש. <strong>אחרי מתן תורה, הסתר מוחלט כבר לא קיים.</strong> יש רק דרגות שונות של גילוי.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: הסתר אסתיר: הגלות ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הסתר אסתיר: הגלות</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>על תקופת הגלות אומרת התורה:</p>
+<blockquote>"וְאָנֹכִי הַסְתֵּר אַסְתִּיר פָּנַי בַּיּוֹם הַהוּא" (דברים לא, יח)</blockquote>
+<p>בגלות בבל, ובגלות שאנחנו נמצאים בה עד היום, נדמה שה' מסתיר את פניו. איננו רואים בדיוק איך כל צער וכל צרה שעוברים על היהודים קשורים לסיבה מסוימת.</p>
+<p>אבל זה איננו התוהו שלפני מתן תורה. כאן התורה כבר בידינו, ואנחנו יודעים שיש הנהגת משפט. זהו <strong>גילוי פנימי</strong> - הגילוי שבא מתוך התורה עצמה. גם כשהעיניים לא רואות, הלב יודע שיש דין ויש דיין.</p>
+<p class="bold-para">הסתר שיודעים עליו - כבר איננו הסתר מוחלט.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: בית ראשון ובית שני: גילוי חיצוני ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">בית ראשון ובית שני: גילוי חיצוני</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשבית המקדש עמד על מכונו, הגילוי היה גדול הרבה יותר.</p>
+<p>היו ניסים ומופתים. הנביאים אמרו מראש מה יקרה: "תעשו כך - יקרה כך; תעשו כך - יקרה כך". והדברים התקיימו לעיני כול. הנהגת המשפט נראתה בבירור - לא בצורה מוחלטת, אבל בגילוי גדול מאוד.</p>
+<p>לזה קוראים <strong>גילוי חיצוני</strong>: רואים את המשפט מבחוץ, דרך דברי הנביאים, דרך האותות והמופתים שהם עושים, ודרך השכר והעונש שמתקיימים מיד.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: ימות המשיח: כל אחד יראה ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ימות המשיח: כל אחד יראה</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ויש תקופה רביעית - <strong>ימות המשיח</strong>. זה גם גילוי, אבל לא דרך נביא שאומר לנו, ולא דרך מופתים שרואים מבחוץ. זה גילוי שבו <strong>כל אחד משיג בעצמו</strong> השגה של נבואה. כך אומר ישעיהו:</p>
+<blockquote>"כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה' כַּמַּיִם לַיָּם מְכַסִּים" (ישעיהו יא, ט)</blockquote>
+<p>"דעה את ה'" איננה ידיעת התנ"ך. היא הכרה של ה' מתוך השגה ישירה. וכן:</p>
+<blockquote>"כִּי עַיִן בְּעַיִן יִרְאוּ בְּשׁוּב ה' צִיּוֹן" (ישעיהו נב, ח)</blockquote>
+<blockquote>"וְנִגְלָה כְּבוֹד ה' וְרָאוּ כָל בָּשָׂר יַחְדָּו" (ישעיהו מ, ה)</blockquote>
+<p>איך אפשר לראות את כבוד ה'? בהשגה נבואית. כל אחד יראה בעצמו איך ה' מנהיג את העולם.</p>
+<p>ואחרי ימות המשיח בא <strong>העולם הבא</strong> - שלב חמישי, שכבר איננו שייך להנהגת המשפט בעולם הזה, והוא נושא בפני עצמו.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: כשהצדק שלנו מתקרב לשלו ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כשהצדק שלנו מתקרב לשלו</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו אפשר לראות את התמונה כולה:</p>
+<ul class="story-list"><li><strong>עולם התוהו</strong> - לפני מתן תורה: הסתר מוחלט.</li><li><strong>הגלות</strong> - גילוי פנימי, מתוך התורה.</li><li><strong>בית ראשון ובית שני</strong> - גילוי חיצוני, דרך נביאים ומופתים.</li><li><strong>ימות המשיח</strong> - גילוי נבואי שכל אחד משיג.</li><li>ואחריהם <strong>העולם הבא</strong>.</li></ul>
+<p>וכאן הנקודה המרגשת: ככל שהעולם בתוהו, "הצדק שלנו" ו"הצדק של ה'" הם שני מושגים רחוקים לגמרי. <strong>וככל שהגילוי גדל - הם הולכים ומתקרבים.</strong> עד שיגיע יום שבו נראה בעיניים את מה שהיום אנחנו רק מאמינים בו: שכל פרט בהיסטוריה, כמו בגלות מצרים, היה חשבון מדויק של אהבה.</p>
+<p>את אותו מבט אפשר להפנות גם לגלות בבל, לגלות שלנו ולמאורעות בימי בית ראשון ושני - ולשאול על כל אחד מהם: באיזו מדרגת גילוי הוא נמצא, ומאיזו מידה הוא בא.</p>
+<div class="honey-box">🍯 האמונה היא לראות היום, בעיני הלב, את מה שבימות המשיח נראה בעיני הבשר.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
