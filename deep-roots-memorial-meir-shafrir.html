@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌳 שורשים עמוקים: לזכרו של ר&#x27; מאיר שפריר ז״ל</title>
+<meta name="description" content="סיפורו של ניצול שואה שנעשה מורה לטבע ולתנ״ך – העץ שלא נעקר בסערה, ארבעת שחייבים להודות, הלולב שכולו לב – ומצוות נטיעת האילן בארץ ישראל: איזה עץ כדאי לטעת ולמה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🌳 שורשים עמוקים: לזכרו של ר&#x27; מאיר שפריר ז״ל</h1>
+  <p class="hero-subtitle">סיפורו של ניצול שואה שנעשה מורה לטבע ולתנ״ך – העץ שלא נעקר בסערה, ארבעת שחייבים להודות, הלולב שכולו לב – ומצוות נטיעת האילן בארץ ישראל: איזה עץ כדאי לטעת ולמה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-10 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/XggLTJG6Jtk" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🌪️ העצים שעמדו בסערה</a><ul class="toc-stories"><li><a href="#story-1">השדרה שנהפכה</a></li><li><a href="#story-2">דווקא העצים שלא השקו</a></li><li><a href="#story-3">כמה קשה לחפור</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🕯️ ילד בשואה, נער בארץ</a><ul class="toc-stories"><li><a href="#story-4">בר מצווה בשואה</a></li><li><a href="#story-5">לבד, בתקופה שסחפה את הנוער</a></li><li><a href="#story-6">כעץ שתול</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🚂 הפונדק והמזמור</a><ul class="toc-stories"><li><a href="#story-7">שבת בפונדק ליד הרכבת</a></li><li><a href="#story-8">ארבעה צריכים להודות</a></li><li><a href="#story-9">מזמור שחיכה לדורנו</a></li><li><a href="#story-10">סבא עבר את כל הארבעה</a></li><li><a href="#story-11">אהבה שנשארה מילדות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🌸 אוהב הבריאה ואוהב הבורא</a><ul class="toc-stories"><li><a href="#story-12">מורה ששמות הפרחים נשארו ממנו</a></li><li><a href="#story-13">הגינה וארבעת המינים</a></li><li><a href="#story-14">למה קוראים לו לולב</a></li><li><a href="#story-15">תשעים ואחת – אילן</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🌱 ראש השנה לאילן</a><ul class="toc-stories"><li><a href="#story-16">למה דווקא &quot;לאילן&quot;</a></li><li><a href="#story-17">מצווה מפורשת בתורה</a></li><li><a href="#story-18">איזה עץ לטעת</a></li><li><a href="#story-19">שבעת המינים במציאות</a></li><li><a href="#story-20">הלימון שחשבו עליו בשבילנו</a></li><li><a href="#story-21">ימי בכורי ענבים</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌪️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">העצים שעמדו בסערה</h2></div></div>
+<p class="chapter-intro">ביום הזיכרון של סבי, ר' מאיר שפריר ז״ל, שלכבודו נכתבה חוברת על מצוות נטיעת אילנות בארץ ישראל – נפתח בסיפור על עצים.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השדרה שנהפכה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בארצות הברית יש סופות רוח שאנחנו כאן, ברוך ה', לא מכירים. ושם יש שדרות ארוכות מאוד, קילומטרים של עצים לאורך הרחוב. פעם עברה סופה עזה על אחת השדרות האלה. חלק מהעצים נעקרו ונהפכו על פניהם. וחלק מהעצים – באותה שדרה, באותו מקום ממש – נשארו עומדים יציבים, כאילו הסערה לא חלפה על פניהם.</p>
+<p>משרד החקלאות שלח מומחה לחקור. העצים היו מאותו זן, ניטעו באותו זמן, גדלו באותה אדמה. איך ייתכן שחלק נפלו וחלק לא?</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: דווקא העצים שלא השקו ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">דווקא העצים שלא השקו</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המומחה גילה: בעלי הבתים לאורך השדרה היו אחראים להשקות את העצים שליד ביתם, וכל אחד בחר לעצמו את שיטת ההשקיה. העצים שקיבלו השקיה מלאכותית מסודרת, הרבה מים בקביעות – הם אלה שנהפכו. ודווקא העצים שניזונו רק מהגשם, ושכמעט לא השקו אותם – הם שנשארו עומדים.</p>
+<p>ההסבר פשוט: לעץ שמקבל מים מלמעלה כל יום אין סיבה להתאמץ. השורשים שלו מתפשטים לצדדים, בשכבה רדודה קרובה לפני השטח, ושם הם מוצאים מים תמיד. אבל העץ ש"סבל" מיובש נאלץ לשלוח את שורשיו עמוק עמוק, עד שמצא מים במעמקים. ואותם שורשים עמוקים החזיקו אותו בשעת הסערה.</p>
+<p class="bold-para">מה שנראה כמו מחסור – הוא שבנה את השורשים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: כמה קשה לחפור ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">כמה קשה לחפור</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שניסה פעם לטעת עץ אמיתי יודע: שלושים-ארבעים הסנטימטרים הראשונים נחפרים בקלות. אחר כך האדמה נעשית קשה ויבשה, והמעדר כמעט לא זז. קשה לאדם – וקשה גם לעץ. עץ שאין לו סיבה מיוחדת לא יחפור לשם.</p>
+<p>ולעץ יש מעין חוכמה. אי אפשר להסביר אותה עד הסוף, אבל רואים אותה: העץ נוטה אל השמש, השורשים מריחים איפה יש מים והולכים לכיוונם. עץ שאין לו מים "יודע" שעליו לחפור עמוק, עמוק, עמוק – עד שהוא מגיע.</p>
+<div class="honey-box">🍯 הקשיים בחיים הם מה שמכריח אותנו לשלוח שורשים אל המעמקים.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: בר מצווה בשואה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🕯️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">ילד בשואה, נער בארץ</h2></div></div>
+<p class="chapter-intro">כזה עץ היה סבא.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">בר מצווה בשואה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סבא עבר את השואה כשהיה ילד בן עשר. את הבר מצווה שלו חגג בתוך השואה – בלי מסיבה, בלי שום דבר. גם תפילין לא היה מאיפה לקנות. ומאיפה הביאו לו תפילין? לא תאמינו: מיהודים שחייהם נגדעו, לא עלינו. אלה היו התפילין של הבר מצווה שלו.</p>
+<p>באותם ימים, מי שבכלל היו לו תפילין היה ברוך ה'. כך עבר את כל מוראות השואה: בלי בית ספר, בלי מסגרת, בלי ילדות.</p>
+<p class="bold-para">ומתוך כל זה – הוא יצא יהודי מאמין, שמח ובוער.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: לבד, בתקופה שסחפה את הנוער ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לבד, בתקופה שסחפה את הנוער</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי השואה עלה לארץ נער בודד, בתקופה שסחפה את הנוער לרוחות ולדעות זרות. הוריו עלו רק אחרי קום המדינה, ועד אז הוא היה כאן לבד, עם בת דודה. למד לבד, הסתדר לבד, למד בבית הספר החקלאי "מקווה ישראל".</p>
+<p>וברוך ה', נשאר כל חייו שומר תורה ומצוות. ולא רק שומר: אני זוכר אותו כשהיה צעיר יותר, מוסר שיעורים בהתלהבות שאי אפשר לדמיין. אש ממש. כל כך היה אכפת לו מה אומרים המפרשים, מה הפירוש הנכון. קשה להבין איך אדם שעבר כל כך הרבה מתלהב כך.</p>
+<p>כל חייו היו מלאי שאלות והכרעות – יותר כאן או יותר שם, איפה לבחור – אבל השורשים החזיקו.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: כעץ שתול ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כעץ שתול</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה היה דומה? לעץ שענפיו מועטים ושורשיו מרובים, שאפילו כל הרוחות שבעולם באות ונושבות בו – אין מזיזות אותו ממקומו (אבות ג, יז). וכמו שנאמר (ירמיהו יז, ח):</p>
+<blockquote>והיה כעץ שתול על מים ועל יובל ישלח שרשיו... ובשנת בצרת לא ידאג ולא ימיש מעשות פרי.</blockquote>
+<p>מאיפה ינק את השורשים העמוקים? מסבו. כל ימי חייו עמדה לנגד עיניו דמותו של סבו, ר' אברהם אבא, שהחזיק פונדק דרכים והיה דמות יהודית מיוחדת בכל הסביבה. סבא אפילו כתב עליו ספר זיכרונות מבית אבא.</p>
+<div class="honey-box">🍯 השורשים שאנחנו נותנים לנכדים היום – הם שיחזיקו אותם בסערות של מחר.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: שבת בפונדק ליד הרכבת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🚂</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הפונדק והמזמור</h2></div></div>
+<p class="chapter-intro">זיכרון אחד מבית הסבא-רבא, שסבא סיפר שוב ושוב, ושהתברר כנבואה על חייו שלו.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שבת בפונדק ליד הרכבת</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם, כשנסעו ברכבת, לא ירדו ותפסו רכבת אחרת כעבור ארבע דקות. מחכים בתחנה שעתיים, שלוש, חמש שעות. אנשים חיפשו מקום להתחמם, לאכול, לנוח – והפונדק של ר' אברהם אבא עמד ליד תחנת הרכבת.</p>
+<p>בימות החול לא תמיד היה מניין. אבל לשבת תמיד הגיעו יהודים מהכפרים שבסביבה, ותמיד היה מניין. סבא מאוד אהב את זה: כשהגיעה שבת, זרקו את כל עמל השבוע, כולם נכנסו לבית הכנסת, ופתחו בקול: "הודו לה' כי טוב כי לעולם חסדו, יאמרו גאולי ה'..." – מזמור ק״ז בתהלים, שחסידים אומרים לפני מנחה של ערב שבת, כמנהג שהנהיג הבעל שם טוב.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: ארבעה צריכים להודות ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ארבעה צריכים להודות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סבא כתב שהוא תמיד הבין למה אומרים את המזמור הזה דווקא בערב שבת. מזמור ק״ז מדבר על ארבעה שצריכים להודות: יורדי הים, הולכי המדבר, חולה שנתרפא וחבוש שיצא מבית האסורים. ובמשך ימות החול אדם עובר כל כך הרבה צרות, בעיות וקשיים – וברוך ה' ניצל מהם. הוא ניצל ממחלה, ניצל בדרכים, ניצל מכל מיני דברים.</p>
+<p>כשמגיעה שבת, המנוחה והנחלה, הוא עוצר ומודה לבורא עולם על כל מה שעבר. ככה סבא הרגיש, ובכל פעם שאמרו את המזמור הוא התרגש מחדש.</p>
+<p class="bold-para">שבת היא הרגע שבו אדם רואה לאחור – ומודה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: מזמור שחיכה לדורנו ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מזמור שחיכה לדורנו</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל המזמור הזה מסתיר עוד דבר. הוא פותח כך (תהלים קז, ב-ג):</p>
+<blockquote>יאמרו גאולי ה' אשר גאלם מיד צר. ומארצות קבצם ממזרח וממערב מצפון ומים.</blockquote>
+<p>מפרשים רבים התקשו: מה הקשר בין קיבוץ הגלויות מארבע רוחות העולם לבין ארבעה שצריכים להודות? ועוד: מתי בהיסטוריה התקבצו ישראל מארבע רוחות? ביציאת מצרים באו מכיוון אחד. בשיבת ציון מבבל עלו רק מבבל, כמה עשרות אלפים, ברגל, בלי ים בדרך.</p>
+<p>רק בדורות האחרונים, עם קום המדינה ובשנים שאחריה, הגיעו יהודים לארץ באמת ממזרח וממערב, מצפון ומים. ובדרך – עברו את כל הארבעה.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: סבא עבר את כל הארבעה ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">סבא עבר את כל הארבעה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סבא כתב מגילה שבה תיאר את כל מה שעבר עליו עד שהגיע לארץ. הוא לא התכוון לזה, אבל כשקוראים אותה רואים: עד שהגיע למקום שבו נאספו העולים, עבר מדברות ונאחז ברכבות. אחר כך עלה על אחת מאוניות המעפילים, עם אלפי איש על סיפון אחד, ובדרך חלו כולם בים. כשהגיעו, הבריטים לא קיבלו אותם בשמחה – הם גורשו למחנות המעצר בקפריסין.</p>
+<p>ים, מדבר, חולי ובית אסורים. הסימן לארבעה שצריכים להודות הוא "וכל החיים יודוך סלה": ח – חבוש, י – יסורים, י – ים, מ – מדבר. כל הארבעה עבר בדרך לארץ ישראל.</p>
+<div class="honey-box">🍯 המזמור שסבא אמר בילדותו בפונדק – היה בעצם הסיפור של חייו.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: אהבה שנשארה מילדות ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">אהבה שנשארה מילדות</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סבא חי כל חייו את דמות הסבא שלו: איך התפלל בדבקות, איך שמח במצוות, איך אהב צדיקים. כשהגיע אדמו״ר אל הפונדק, הייתה שמחה אדירה. תחשבו: ילד שבגיל עשר כבר התחילה השואה, ועד זקנתו זכר בדיוק מה היה כשהגיע צדיק פלוני, איך קיבלו אותו, ולמה בא – וכתב את הכול.</p>
+<p>הקשר העמוק עם המשפחה, עם המורשת – הוא שהחזיק אותו להישאר יהודי אוהב וירא אלוקים. ולא רק זאת: מאותו גזע צמחו ענפים ופארות – משפחה, תלמידים, ממשיכים בדרכו.</p>
+<p class="bold-para">זה העץ ששורשיו עמוקים: מה שיונקים בילדות מחזיק כל החיים.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: מורה ששמות הפרחים נשארו ממנו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🌸</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">אוהב הבריאה ואוהב הבורא</h2></div></div>
+<p class="chapter-intro">סבא נעשה מורה לטבע, לחקלאות ולתנ״ך. אצלו זה היה דבר אחד.</p>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מורה ששמות הפרחים נשארו ממנו</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי השואה למד סבא בהכשרה חקלאית – כך התכוננו אז רבים לעלייה, וחקלאות הייתה דבר חשוב מאוד. בסוף נעשה מורה לטבע, לחקלאות ולתנ״ך. השילוב הזה היה טבעי לו: מי שאוהב את הבורא – אוהב גם את הבריאה שלו.</p>
+<p>ביום ההלוויה באו סבתות רבות וסיפרו שעד היום הנכדים שומעים מהן את שמו של כל פרח – דבר שלמדו לפני עשרות שנים מהמורה מאיר שפריר. הוא היה לוקח את התלמידים לטיול, עוצר ליד כל צמח ומסביר: למה קוראים לו כך, מה עושים בו. דברים שיוצאים מן הלב – נשארים.</p>
+<p>אולי גם מה שעבר ביערות, בימי השואה, הקנה לו היכרות אישית עם העצים והצמחים.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: הגינה וארבעת המינים ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הגינה וארבעת המינים</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סביב ביתו הייתה גינה שטיפח כל השנים. ודבר ראשון שטע בה – ארבעת המינים. בדקל שבגינה סיכך את הסוכה, ואת הלולבים היפים חילק לידידיו בשמחה. מכסף לא רצה לשמוע: מי שרצה – לקח.</p>
+<p>אגב, פעם אמרתי לו שהלולב שלו בעייתי: זה היה דקל קנרי, שבלולביו נחלקו הפוסקים אם הם כשרים, ולכן היום כמעט לא משתמשים בהם. אבל הלב הנדיב שבו חילק – היה כשר לגמרי.</p>
+<p>בכל ערב שבת היה יוצא להשקות את הגינה בצינור, מסביר כמה מים צריך כל צמח, ומטאטא את השביל עד הכניסה לבית, לכבוד שבת קודש. ארץ ישראל צריכה להיות נקייה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: למה קוראים לו לולב ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה קוראים לו לולב</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ממנו גם שמעתי למה קוראים ללולב "לולב": לו לב. הדקל הוא העץ שכל חייו תלויים בלב. אם תחתוך את העלה האמצעי, הלב, תוך זמן קצר כל העלים ייפלו והעץ ימות – לא משנה כמה הוא גבוה.</p>
+<p>ראינו את זה בעיניים: פעם מישהו גזם ענפים בגינה, ובטעות חתך גם את הלב. הדקל כולו מת, לאט לאט, לנגד עינינו.</p>
+<p>זו תכונה של הצמחים חד-הפסיגיים: הם גדלים רק לגובה, בלי להתפצל, ואין להם טבעות שנתיות כמו לעצים אחרים – רק סיבים לאורכם. לכן הכול תלוי בנקודת הצמיחה שבמרכז.</p>
+<div class="honey-box">🍯 כמו הלולב, גם אנחנו: יש לב – יש חיים.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: תשעים ואחת – אילן ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">תשעים ואחת – אילן</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סבא נפטר בגיל תשעים ואחת. למה כך יצא – אין לנו מושג, אבל יצא בדיוק: "אילן" בגימטרייה הוא תשעים ואחת (א-1, י-10, ל-30, ן-50).</p>
+<p>ותשעים ואחת היא גימטרייה חשובה מאוד: צירוף שם הוי״ה (עשרים ושש) ושם אדנות (שישים וחמש), שבסידורים על פי הקבלה כתובים משולבים זה בזה – "לשם ייחוד קודשא בריך הוא ושכינתיה". יש באילן סודות נפלאים.</p>
+<p>הוא חי חיים של אילן: אוהב עצים, נוטע, מגדל, מחלק מפירותיו. ואף שנותיו כמניין האילן.</p>
+<p class="bold-para">אדם שאהב את העצים, וחי בדיוק את מספרו של האילן.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: למה דווקא &quot;לאילן&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🌱</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">ראש השנה לאילן</h2></div></div>
+<p class="chapter-intro">מכאן לחוברת שנכתבה לזכרו – על מצוות נטיעת אילנות בארץ ישראל.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה דווקא &quot;לאילן&quot;</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המשנה בתחילת מסכת ראש השנה מונה ארבעה ראשי שנים, וכמעט הכול בלשון רבים: "למלכים ולרגלים", "לשנים ולשמיטין וליובלות, לנטיעה ולירקות". ואז: "באחד בשבט ראש השנה לאילן" – בלשון יחיד. למה לא "לאילנות"?</p>
+<p>אפשר לומר שרבי, מסדר המשנה, בא ללמד אותנו שבמילה "אילן" עצמה יש סודות עצומים ונפלאים, ולכן בחר דווקא בה.</p>
+<p>וכך גם במעשה: אין חג לירקות, ולא לחיטים ולשעורים. רק לאילן עושים חג שלם, אוכלים פירות מכל המינים ושמחים. כי האילן הוא דבר גדול מאוד.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: מצווה מפורשת בתורה ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מצווה מפורשת בתורה</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האילן חשוב כל כך, שיש עליו מצווה מפורשת בתורה (ויקרא יט, כג):</p>
+<blockquote>וכי תבאו אל הארץ ונטעתם כל עץ מאכל.</blockquote>
+<p>מי שזורע ירקות בארץ ישראל מקיים את מצוות יישוב הארץ הכללית. אבל על נטיעת עץ מאכל יש פסוק מפורש. וגם בצד השני: עקירת אילן חמורה הרבה יותר מעקירת שיחי עגבניות, ובכריתת עצי מאכל יש איסור "בל תשחית".</p>
+<div class="honey-box">🍯 כשאדם נוטע עץ מאכל בארץ ישראל – הוא מקיים פסוק מפורש בתורה.</div>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: איזה עץ לטעת ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">איזה עץ לטעת</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אנשים שעוד זכו לחלקת אדמה קטנה שואלים לא פעם: מה לטעת? והחוברת עונה בכמה שלבים.</p>
+<p>דבר ראשון – לטעת עץ שהוא חביב עליך, שתאכל מפירותיו. כי המצווה אינה רק לטעת: היא גם לקיים אחר כך את המצוות התלויות בארץ – ערלה, תרומות ומעשרות ועוד. ועוד: בתשובה של הבן איש חי מבואר שיש מעלה באכילת פירות ארץ ישראל, שעל ידה אדם בא לאהוב את הארץ.</p>
+<p>שנית – יש מעלה לטעת עץ משבעת המינים שהשתבחה בהם ארץ ישראל. יש גם דעות שחיוב תרומות ומעשרות מן התורה חל רק בחלק מהפירות, וגם זה סיבה להעדיף אותם.</p>
+<p>ושלישית – אם אי אפשר, יש שכתבו שיש מעלה מיוחדת ברימון.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: שבעת המינים במציאות ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שבעת המינים במציאות</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל בפועל, משבעת המינים לא הרבה באמת אפשרי בגינה רגילה. חיטה ושעורה אינן עצים. גפן קשה מאוד לגדל – עץ חלש, שצריך הרבה מקום ושמש; בכל העיר תמצא רק בודדים שיש להם גפן מצליחה. זית נותן פירות, אבל העבודה בהכנת זיתים או שמן קשה מאוד. תמר צריך חום גדול, ובאזורנו כמעט לא ייתן פרי ראוי. תאנה – בשנים האחרונות סובלת מאוד מתולעים.</p>
+<p>למה התולעים הגיעו? כמו שמחלות עוברות היום מקצה העולם לקצהו, כך גם מזיקים מגיעים עם הפירות והירקות שמובאים מכל מקום. פעם הכול היה מקומי.</p>
+<p>כך שבסוף, מה שנשאר בדרך כלל הוא הרימון.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: הלימון שחשבו עליו בשבילנו ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הלימון שחשבו עליו בשבילנו</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בחוברת מובא גם שיש מעלה בלימון. ויש בו פלא: הוא נותן פרי פעמיים בשנה.</p>
+<p>מי שמגדל עצים רואה דבר מופלא. הפירות שיש בהם הרבה ויטמין C – ההדרים – מבשילים בחורף, כשהגוף צריך אותם כדי לעמוד בקור ובהצטננויות. הפירות העסיסיים, מלאי המים, שמרעננים ומקררים – מבשילים בקיץ. כאילו מי שברא את העצים חשב על בני האדם וכיוון כל פרי לעונתו.</p>
+<p>והלימון, שמשתמשים בו גם בתה החם של החורף וגם במשקה הקר של הקיץ, מבשיל בשתי העונות.</p>
+<p class="bold-para">מי שמסתכל על העצים – רואה את יד הבורא בכל עונה.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: ימי בכורי ענבים ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ימי בכורי ענבים</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ויש עוד ראיה יפה, מהתורה עצמה, שטבע הארץ נשאר כפי שהיה. כשהמרגלים יצאו לתור את הארץ, בסוף חודש סיון, התורה מעידה (במדבר יג, כ):</p>
+<blockquote>והימים ימי בכורי ענבים.</blockquote>
+<p>עברו מאז יותר משלושת אלפים שנה. לכו לשוק בסוף סיון – ותראו את הענבים הראשונים מגיעים. באירופה הענבים מבשילים הרבה יותר מאוחר; כאן, הארץ שומרת על אותו לוח זמנים מימי משה רבנו ועד היום.</p>
+<div class="honey-box">🍯 הארץ הזאת שומרת אמונים – ומי שנוטע בה עץ, מצטרף לשרשרת שמתחילה בתורה.</div>
+<p>לעילוי נשמת ר' מאיר שפריר ז״ל, שאהב את הבריאה ואת הבורא, ונטע בה שורשים עמוקים.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
