@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💡 מבוא לתורת הנסתר: אור, הארה, עילה ועלול</title>
+<meta name="description" content="המושגים הראשונים בשפת הקבלה – אור והארה, שכל וחושים, עילה ועלול – ואיך הם פותחים פתח להבנת רצון ה&#x27; והעולם שסביבנו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">💡 מבוא לתורת הנסתר: אור, הארה, עילה ועלול</h1>
+  <p class="hero-subtitle">המושגים הראשונים בשפת הקבלה – אור והארה, שכל וחושים, עילה ועלול – ואיך הם פותחים פתח להבנת רצון ה&#x27; והעולם שסביבנו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-13 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/_Jp60xG0G3U" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🧭 השאלה הגדולה: מי מגלה לנו את רצון ה&#x27;?</a><ul class="toc-stories"><li><a href="#story-1">רצון שהוא כבר מעשה</a></li><li><a href="#story-2">השאלה של העולם המודרני</a></li><li><a href="#story-3">לכל חכמה יש שפה משלה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">💡 אור והארה</a><ul class="toc-stories"><li><a href="#story-4">אור הוא מורה דרך</a></li><li><a href="#story-5">האור לבדו לא מספיק</a></li><li><a href="#story-6">הדבר היחיד בעולם שנעלם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">♻️ שום דבר לא נעלם</a><ul class="toc-stories"><li><a href="#story-7">חוק שימור החומר</a></li><li><a href="#story-8">למה החומר לא יכול להיעלם</a></li><li><a href="#story-9">שתי דרכים לדעת: ניסוי או שורש</a></li><li><a href="#story-10">תחיית המתים וחוק שימור החומר</a></li><li><a href="#story-11">לשון הקודש: המילה מספרת את המהות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🪜 השתלשלות: כשההארה נעשית אור</a><ul class="toc-stories"><li><a href="#story-12">השמש, הירח, והרב שנעשה תלמיד</a></li><li><a href="#story-13">סדר העולמות</a></li><li><a href="#story-14">&quot;באורך נראה אור&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🧠 שכל וחושים</a><ul class="toc-stories"><li><a href="#story-15">היגיון וניסיון</a></li><li><a href="#story-16">ה&#x27; – חמש, חש ומש</a></li><li><a href="#story-17">שני הבדלים בין השכל לחושים</a></li><li><a href="#story-18">אז למה השכל טועה?</a></li><li><a href="#story-19">נשמה – נ&#x27; שמה</a></li><li><a href="#story-20">חמישים שערי בינה ויהושע בן נון</a></li><li><a href="#story-21">הרעיון שבא פתאום</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🌳 עילה ועלול: איך יש נברא מאין</a><ul class="toc-stories"><li><a href="#story-22">סיבה ומסובב</a></li><li><a href="#story-23">הרצון לבנות</a></li><li><a href="#story-24">העלול כלול בעילה שלו</a></li><li><a href="#story-25">עולם שנולד מרצון</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🧭</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">השאלה הגדולה: מי מגלה לנו את רצון ה&#x27;?</h2></div></div>
+<p class="chapter-intro">לפני שנכנסים לעולם הספירות והעולמות, צריך לעמוד על השאלה שכל אדם חושב שואל את עצמו, ולהכיר את השפה שבה הקבלה מדברת.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">רצון שהוא כבר מעשה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אצל האדם יש פער בין הרצון למעשה. אני רוצה משהו, ואז אני קם ועושה אותו. הרצון הוא הסיבה, אבל הרצון לבדו עוד לא הזיז דבר בעולם. אפשר לרצות שנים שלמות ולא לעשות כלום.</p>
+<p>אצל הקדוש ברוך הוא זה לא כך. ברגע שיש גילוי של רצון אלוקי – זה כבר מעשה. כך אומר דוד המלך:</p>
+<blockquote>"כי הוא אמר ויהי" (תהלים לג, ט)</blockquote>
+<p>מה פירוש "אמר"? אמירה היא הוצאה החוצה של מה שבפנים: המחשבה והרצון יוצאים לגלוי. אצלנו האמירה רק מודיעה על הרצון. אצל ה' האמירה עצמה היא המציאות. הוא אמר – והעולם היה.</p>
+<p class="bold-para">גילוי הרצון האלוקי הוא עצמו הבריאה.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: השאלה של העולם המודרני ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השאלה של העולם המודרני</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תכלית הבריאה, בלי ספק, היא שהנבראים יעשו את רצון ה'. אבל כאן מתעוררת השאלה שאולי היא הבעיה המרכזית של העולם המודרני: מי מגלה לנו מה הרצון הזה?</p>
+<p>גם אדם שכבר מאמין שיש בורא לעולם יכול לשאול: האם עצם העובדה שיש בורא מחייבת אותי מבחינה מוסרית? אולי הוא ברא את העולם בלי שום ציפייה מהנבראים? ואם יש לו רצון – מי אמר לנו מה הוא בדיוק?</p>
+<p>אנחנו מאמינים שהרצון האלוקי נתגלה לנו במעמד הר סיני, בתורה. מי שרוצה לדעת מה ה' רוצה מבני האדם – יסתכל בתורה. אבל בעיני הקבלה יש כאן כמה שלבים, וכדי להבין אותם צריך קודם להכיר כמה מושגי יסוד.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: לכל חכמה יש שפה משלה ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לכל חכמה יש שפה משלה</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שמתחיל ללמוד מחשבים שומע בפעם הראשונה ש"נכנס באג לתוכנה", ולרגע מדמיין חרק אמיתי מטייל בין החוטים. מי שמכיר את השפה יודע שבאג במחשבים אינו החרק שבמטבח.</p>
+<p>כך בכל חכמה ובכל מקצוע: יש מילים שנשמעות מוכרות, אבל משמעותן שונה לגמרי. גם לקבלה יש שפה משלה. אי אפשר להבין את התוכן בלי להכיר את השפה, ומי שמנסה לדלג על השלב הזה מתבלבל מהר מאוד.</p>
+<div class="honey-box">🍯 לפני שמבינים את הקבלה, לומדים לדבר בשפתה. המושגים הפשוטים של ההתחלה הם המפתחות לכל מה שיבוא אחר כך.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: אור הוא מורה דרך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">💡</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">אור והארה</h2></div></div>
+<p class="chapter-intro">המושג הראשון בשפת הקבלה הוא האור. מתברר שאין משל מדויק יותר לרצון האלוקי.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אור הוא מורה דרך</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה זה אור? אור מראה לנו את הדרך. בחושך אדם לא מוצא את דרכו, נתקל, טועה ונופל.</p>
+<p>לכן המילה "אור" משמשת לא רק לקרני השמש, אלא לכל הכוונה והדרכה. על אדם שאינו מבין דבר בעניין מסוים אומרים שהוא "כסומא בארובה" – גם עיוור וגם במקום חשוך. החושך שלו אינו חושך פיזי אלא חושך בדרך הרוחנית.</p>
+<p>כשהנביא ישעיהו אומר שעם ישראל יהיה "אור גויים", אין הכוונה שכל היהודים יהיו חשמלאים. הכוונה שעם ישראל יהיה מורה דרך לעולם.</p>
+<p><strong>הרצון האלוקי הוא האור: הוא מראה לאדם ולעולם כולו את הדרך.</strong> אילו הכרנו אותו עד הסוף, היינו יודעים תמיד לאן ללכת.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: האור לבדו לא מספיק ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האור לבדו לא מספיק</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דמיינו מנורה דולקת בחדר. עכשיו עוטפים אותה בשמיכה עבה. המנורה ממשיכה להאיר באותה עוצמה בדיוק – אבל בחדר חושך. האור קיים, אבל הוא לא מגיע אלינו.</p>
+<p>כאן נולד המושג השני: <strong>הארה</strong>. אור הוא המקור. הארה היא האור שמגיע אל המקבל ומאיר לו. אם האור אינו מאיר לנו – הוא נשאר אור, אבל אנחנו עדיין בחושך.</p>
+<p>מכאן שני מושגים שילוו אותנו לאורך כל הדרך:</p>
+<ul class="story-list"><li><strong>אור</strong> – הרצון האלוקי עצמו.</li><li><strong>הארה</strong> – גילוי הרצון האלוקי לבני האדם, האור שמגיע אליהם ומאיר להם את הדרך.</li></ul>
+<div class="honey-box">🍯 השאלה איננה רק אם יש אור, אלא אם הוא מגיע אליי. אפשר לעמוד ליד המקור ולהישאר בחושך.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: הדבר היחיד בעולם שנעלם ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הדבר היחיד בעולם שנעלם</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>העולם הגשמי כולו הוא משל לעולם הרוחני. דרכו אנחנו יכולים לדמיין מה קורה למעלה. אבל למה דווקא האור הוא המשל לרצון האלוקי?</p>
+<p>קחו דף נייר וקרעו אותו. הנייר לא נעלם, הוא רק שינה צורה. שברו כיסא – כל חלקיו עדיין כאן. גם אם תשרפו את השולחן, באפר ובעשן נמצאים כל החומרים שהרכיבו אותו. אף אחד לא ינחש שערימת האפר הייתה פעם שולחן, אבל זה השולחן.</p>
+<p>עם האור זה אחרת. כסיתי את המנורה – והאור שבחדר לא נשבר ולא התפרק. הוא פשוט איננו. סגרתי את הדלת – חושך. השמש שוקעת – והאור שהיה בחוץ נעלם.</p>
+<p><strong>האור הוא המציאות היחידה בעולם שיכולה להיעלם לגמרי.</strong> וכך הוא הרצון האלוקי: כשאין גילוי, ההארה איננה משתנה – היא מסתלקת לחלוטין. וכיוון שגילוי הרצון הוא המעשה עצמו, כשהגילוי מסתלק גם המעשה נפסק. זה סוד קריעת ים סוף: קיומו של הים הוא גילוי רצון ה', וכשהגילוי מסתלק – הים נקרע.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: חוק שימור החומר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">♻️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">שום דבר לא נעלם</h2></div></div>
+<p class="chapter-intro">אם האור הוא הדבר היחיד שנעלם, מה עם כל השאר? כאן הקבלה פוגשת את הפיזיקה, ומקדימה אותה באלפי שנים.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">חוק שימור החומר</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את חוק שימור החומר ניסח המדען הצרפתי לבואזיה במאה ה-18: חומר אינו יכול להיעלם. כל מה שיכול לקרות לו הוא שינוי בהרכב. מים שמתאדים לא נעלמו; אותם חומרים קיימים בצורה אחרת. במאה ה-19 גילו מדענים גרמנים שגם אנרגיה אינה הולכת לאיבוד.</p>
+<p>אבל ספרי הקבלה מלאים ברעיון הזה הרבה לפני כן. בספרי הקבלה מובא שמששת ימי בראשית לא אבדה אפילו אבן אחת, ושגם תנועה, קול ומחשבה – הכול נשמר ושום דבר אינו אובד.</p>
+<p>איך ידעו זאת? לא היו להם מעבדות משוכללות. הם ידעו את זה מהשורש.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: למה החומר לא יכול להיעלם ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה החומר לא יכול להיעלם</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>העולם הגשמי הוא השתלשלות של מציאות רוחנית. כל דבר כאן למטה קשור לשורש שלו בעולמות העליונים.</p>
+<p>אם משהו היה נעלם כאן בעולם הזה, פירוש הדבר שהיה נעלם גם השורש שלו למעלה – חיסרון בעולמות העליונים. וזה לא ייתכן. כל זמן שהשורש הרוחני קיים, גם הענף הגשמי אינו יכול להיעלם.</p>
+<p class="bold-para">לכן חומר לא נעלם, אנרגיה לא נעלמת, ושום דבר שנברא אינו הולך לאיבוד.</p>
+<p>מי שמבין את העולם לפי הקבלה, מבין מתוך כך גם את חוקי הטבע. ההבדל הוא רק בדרך שבה מגיעים אליהם.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: שתי דרכים לדעת: ניסוי או שורש ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שתי דרכים לדעת: ניסוי או שורש</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בחיפוש אחרי תרופות יש שתי דרכים. בדרך הראשונה חוקרים לעומק את סיבת המחלה ואת תכונות החומרים, ומתאימים תרופה למחלה. בדרך השנייה מנסים מאה חומרים עד שאחד מצליח, וחוזרים על הניסוי אלפי פעמים עד שבטוחים. רוב התרופות התגלו בדרך השנייה – היא הרבה יותר קלה.</p>
+<p>כך מתקדם המדע: מתוך ניסיון ובדיקה. הקבלה בנויה אחרת – מתוך הכרת שורש הדברים.</p>
+<p>משל: מישהו שואל אם עכשיו יום או לילה. אחד רץ החוצה להסתכל. השני מסתכל בשעון, רואה שהשעה שבע וחצי בערב, ויודע שעכשיו לילה. גם אם יבואו אלף אנשים ויאמרו שראו שמש, הוא יודע שזה לא ייתכן. וכשמישהו מספר שראה מים זורמים מלמטה למעלה, איש לא רץ לבדוק.</p>
+<div class="honey-box">🍯 מי שמכיר את הסיבה אינו צריך ניסוי כדי לדעת את התוצאה. המדע יגלה עוד ועוד – והקבלה כבר יודעת, כי אחרת זה לא יכול להיות.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: תחיית המתים וחוק שימור החומר ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">תחיית המתים וחוק שימור החומר</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחד מיסודות האמונה הוא תחיית המתים. על מה מדובר – על הנשמה או על הגוף? הנשמה אינה מתה; היא ממשיכה להתקיים. מי שמת הוא הגוף. וכך אומר הנביא:</p>
+<blockquote>"יחיו מתיך נבלתי יקומון הקיצו ורננו שוכני עפר" (ישעיהו כו, יט)</blockquote>
+<p>מי זו "נבלתי"? הדבר שנבל – הגוף. ומי "שוכן עפר"? שלמה המלך עונה: "וישוב העפר על הארץ כשהיה והרוח תשוב אל האלוקים אשר נתנה" (קהלת יב, ז).</p>
+<p>אבל איך יקום גוף שכבר כלה? אם ייברא גוף חדש – זו בריאה חדשה, לא תחייה. התשובה היא חוק שימור החומר: הגוף התפרק, אבל החומר שהרכיב אותו לא נעלם. ישעיהו מדבר על תחיית הגוף כבר לפני אלפי שנים – הרבה לפני שהמדע גילה שחומר אינו אובד.</p>
+<p class="bold-para">כל האמונה בתחיית המתים נשענת על כך ששום דבר בבריאה אינו הולך לאיבוד.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: לשון הקודש: המילה מספרת את המהות ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לשון הקודש: המילה מספרת את המהות</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בלשון הקודש כל מילה מתארת את מהותה. במילה "נבלה" אפשר לראות את זה בבירור.</p>
+<p>השורש הוא "בל" – לא, דבר שאין בו ממש. מוסיפים א' בסוף – "בלא": דבר שאין לו ערך. מוסיפים נ' בהתחלה – "נבל" ו"נובל": עלה שנובל הופך להיות "בל", נעלם. מוסיפים א' בהתחלה – "אבל": אדם שאיבד את מה שהיה לו. מוסיפים ח' – "חבל": צער על מה שאבד. ו"נבלה" היא דבר שבלה.</p>
+<p>בשפות אחרות המילים האלה אינן קשורות זו לזו כלל. בעברית כולן ענפים של שורש אחד, ומספרות סיפור אחד.</p>
+<div class="honey-box">🍯 כשלומדים קבלה, כדאי להקשיב למילים עצמן. לשון הקודש איננה רק אמצעי להעביר רעיון – היא הרעיון עצמו.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: השמש, הירח, והרב שנעשה תלמיד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🪜</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">השתלשלות: כשההארה נעשית אור</h2></div></div>
+<p class="chapter-intro">אור והארה אינם שני דברים קבועים. מה שהוא הארה למעלה, נעשה אור למה שמתחתיו – וזה כל סוד השתלשלות העולמות.</p>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">השמש, הירח, והרב שנעשה תלמיד</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לשמש יש אור משלה. לירח אין אור עצמי – הוא מקבל את אורו מהשמש. ביחס לשמש, האור שבירח הוא הארה. אבל בלילה, כשאנחנו מקבלים את האור מהירח, הירח נעשה בשבילנו אור, ומה שמגיע אלינו הוא הארה.</p>
+<p>וכך בין בני אדם: אני הרב, והוא התלמיד. ביחס אליי הוא תמיד יישאר תלמיד. אבל כשהוא הולך ומלמד אחרים, ביחס לתלמידים שלו הוא כבר הרב.</p>
+<p class="bold-para">כל הארה יכולה להפוך לאור ביחס למה שמתחתיה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: סדר העולמות ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">סדר העולמות</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בראש הכול עומד האור האלוקי האינסופי. כל גילוי שלו הוא צמצום של הרצון האינסופי – הארה. אבל כשההארה הזו ממשיכה הלאה ומעבירה את מה שקיבלה למקבל נוסף, ביחס אליו היא כבר אור.</p>
+<p>כך נבנה סדר הדרגתי: הקדוש ברוך הוא מגלה רצון; המקבל הראשון מקבל הארה; הוא מעביר אותה הלאה, וביחס למקבל השני הוא נעשה אור; וכן הלאה, שלב אחר שלב.</p>
+<p>זה פירוש המושג <strong>השתלשלות העולמות</strong>: שלשלת שבה הארה הופכת לאור, וחוזר חלילה, עד העולם הגשמי שלנו.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: &quot;באורך נראה אור&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;באורך נראה אור&quot;</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוד המלך אומר לקדוש ברוך הוא:</p>
+<blockquote>"כי עמך מקור חיים באורך נראה אור" (תהלים לו, י)</blockquote>
+<p>האור של ה' הוא גילוי רצונו. אבל הפסוק מלמד שכדי לראות אותו באמת, אנחנו צריכים לקבל אותו ולהמשיך להפיץ אותו הלאה – להיות בעצמנו אור.</p>
+<p>מי שרק מקבל, נשאר הארה. מי שמעביר את מה שקיבל לאחרים, נעשה אור.</p>
+<div class="honey-box">🍯 הדרך להבין את רצון ה' עוברת דרך הנתינה: כשאני מאיר לאחרים את מה שהאיר לי, אני רואה את האור עצמו.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: היגיון וניסיון ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🧠</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">שכל וחושים</h2></div></div>
+<p class="chapter-intro">לאדם יש שתי דרכים להכיר את העולם. ההבדל ביניהן מלמד מה מקורו של השכל, ולמה בכל זאת הוא טועה.</p>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">היגיון וניסיון</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אדם אחד רואה עננים בבוקר ולוקח מטריה לעבודה, כי השכל שלו אומר שאם יש עננים – אולי ירד גשם. אדם אחר לוקח מטריה כי אתמול היה אותו מראה, והוא חזר הביתה רטוב.</p>
+<p>יש מי שלומד מהיגיון ויש מי שלומד מניסיון. יש מי שיודע שעכשיו לילה כי הוא רואה בעיניו, ויש מי שיודע זאת בראשו, גם במרחק מאה קילומטרים, בלי לראות ובלי לשמוע.</p>
+<p>מכאן שתי תפיסות של העולם: <strong>תפיסת החושים</strong> ו<strong>תפיסת השכל</strong>.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: ה&#x27; – חמש, חש ומש ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ה&#x27; – חמש, חש ומש</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הנביא אומר:</p>
+<blockquote>"כי בי-ה ה' צור עולמים" (ישעיהו כו, ד)</blockquote>
+<p>חז"ל דרשו שהעולם הזה נברא באות ה', והעולם הבא באות י' (מנחות כט, ב). האות ה' בגימטריה היא חמש – וכמה חושים יש לנו? חמישה. כך אנחנו תופסים את העולם הזה: בחמשת החושים.</p>
+<p>והמילה "חמש" עצמה מורכבת מ"חש" ו"מש": אדם חש כי הוא ממשש. זו תפיסת העולם הזה – דרך המגע, הראייה והשמיעה.</p>
+<p class="bold-para">העולם הזה נתפס בחמישה חושים; העולם הבא – בשכל ובנשמה.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: שני הבדלים בין השכל לחושים ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שני הבדלים בין השכל לחושים</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההבדל הראשון הוא בכמות. החושים מוגבלים: אני ממשש רק את מה שתחת ידיי, רואה רק את מה שבטווח הראייה ושומע רק את מה שבטווח השמיעה. בשכל אני יכול להבין גם מה שקורה בקצה השני של העולם. המילה "שכל" רומזת לכך: השכל מקיף את הכול.</p>
+<p>ההבדל השני: החושים יכולים לטעות, והשכל – לא. כמה פעמים אדם בטוח שראה מישהו, והיה זה אחר; בטוח ששמע משפט, ונאמר משהו שונה לגמרי.</p>
+<p>יש בדיחה על אדם שהתפאר שעבד על כל העיר: "בכל מקום שאלו אותי איך קוראים לי, ואמרתי 'יוסף'. ובאמת קוראים לי משה!" החושים מתעתעים בנו לא פחות מהבחור הזה.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: אז למה השכל טועה? ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אז למה השכל טועה?</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל אנחנו רואים אנשים חכמים מאוד שטועים. אפילו שלמה המלך, החכם מכל אדם, טעה. איך זה מתיישב?</p>
+<p>השכל שלנו איננו אובייקטיבי. הוא מושפע מהחושים, מההרגלים ומהדעות הקדומות – ואת הדעות הקדומות יצרו החושים. השכל עצמו אינו טועה; החושים משבשים אותו. שכל טהור, בלי השפעת החושים, לא היה טועה.</p>
+<p>כך אומר שלמה המלך:</p>
+<blockquote>"אשר עשה האלוקים את האדם ישר והמה בקשו חשבנות רבים" (קהלת ז, כט)</blockquote>
+<p>האדם נברא ישר – לא ימינה ולא שמאלה. החשבונות הרבים שהוא מוסיף הם שמעקמים את הדרך.</p>
+<div class="honey-box">🍯 כשהשכל טועה, כדאי לבדוק מה הסיט אותו: הרגל, רצון או מה שהעיניים רגילות לראות.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: נשמה – נ&#x27; שמה ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">נשמה – נ&#x27; שמה</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החושים הם גשמיים, מן העולם הזה. מקור השכל הוא הנשמה שבאדם – עניין רוחני ואלוקי.</p>
+<p>בלשון הקודש לא רק למילים יש משמעות, אלא גם לאותיות. האות נ' רומזת לבינה ולחכמה, כנגד חמישים שערי בינה. והמילה "נשמה" – "נ' שמה": בתוך הנשמה מונחת הנ', החכמה. הנשמה היא מקור השכל.</p>
+<p>הגוף בא מן האדמה, מן החומר, ולכן הוא מוגבל, וגם החושים שלו מוגבלים. הנשמה באה מהקדוש ברוך הוא, שאין לו גבול – ולכן להבנה השכלית הטהורה אין גבולות ואין טעויות.</p>
+<p class="bold-para">הגוף מוגבל כמו האדמה שממנה בא; הנשמה אינסופית כמו מקורה.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: חמישים שערי בינה ויהושע בן נון ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">חמישים שערי בינה ויהושע בן נון</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אמרו חז"ל: "חמישים שערי בינה נבראו בעולם, וכולם ניתנו למשה חוץ מאחד" (ראש השנה כא, ב). המספר חמישים חוזר שוב ושוב: התורה ניתנה ביום החמישים אחרי היציאה ממצרים, ושנת היובל באה אחרי שבע שמיטות. ביובל כל השדות שנמכרו במשך השנים חוזרים לבעליהם – חוזרים לחלוקה האלוקית שנעשתה בגורל.</p>
+<p>כדי לזכות בכל השערים צריך את סגולת ארץ ישראל. "אוירא דארץ ישראל מחכים" – האוויר של ארץ ישראל מחכים (בבא בתרא קנח, ב), ויעקב אבינו אמר על המקום: "אין זה כי אם בית אלוקים וזה שער השמים" (בראשית כח, יז).</p>
+<p>לכן ביקש משה רבנו כל כך להיכנס לארץ. ה' אמר לו שיראה אותה מרחוק – מהר נבו. "נבו" – נ' בו: שם, ביום מותו, זכה לשער החמישים. ויהושע, שנכנס לארץ, זכה לכך בחייו. לכן הוא נקרא תמיד "יהושע בן נון": האיש שהנ' שלו, השער החמישים, היה חלק ממנו.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: הרעיון שבא פתאום ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הרעיון שבא פתאום</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כולנו מכירים את הרגע הזה: יושבים מול בעיה, שוברים את הראש ולא מוצאים פתרון. ופתאום – רעיון. "איך לא חשבתי על זה קודם?"</p>
+<p>זו <strong>הארה</strong>. גילוי אלוקי. הוא לא בא עכשיו מלמעלה בקולות וברקים; הוא בא דרך הנשמה שבתוכנו.</p>
+<p>וכאן רואים את סוד ההשתלשלות בתוך האדם עצמו: הנשמה היא הארה אלוקית, אבל כשהיא מעבירה את המסר לגוף ולשכל – ביחס אלינו היא נעשית אור.</p>
+<div class="honey-box">🍯 רעיון טוב שעולה פתאום איננו מקרה. זו הנשמה שמאירה, וכדאי להקשיב לה.</div>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: סיבה ומסובב ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌳</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">עילה ועלול: איך יש נברא מאין</h2></div></div>
+<p class="chapter-intro">הבריאה איננה הרכבה של חומרים קיימים, אלא יש מאין. המושגים עילה ועלול מסבירים איך הרוחני משתלשל עד הגשמי.</p>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">סיבה ומסובב</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היצירות שלנו הן לקיחת חומרים קיימים והרכבתם. הבריאה של הקדוש ברוך הוא היא <strong>יש מאין</strong>. לפני הבריאה הייתה רק מציאות רוחנית, והיא הפכה בהדרגה, בשלבים רבים, למציאות גשמית. השלבים האלה נקראים השתלשלות העולמות.</p>
+<p>בשפת הקבלה מתארים אותם בשני מושגים: <strong>עילה</strong> ו<strong>עלול</strong> – סיבה ומסובב. השורש של "עילה" הוא "על": מי שגורם לקיומו של דבר עומד מעליו.</p>
+<p>בדיוק כמו באור ובהארה: כל עילה יוצרת עלול נמוך ממנה, והעלול, כשהוא יוצר עלול חדש, נעשה בעצמו עילה. כך משתלשלים העולמות, מדרגה לדרגה.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: הרצון לבנות ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הרצון לבנות</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>העילה הראשונה של הכול היא הרצון האלוקי האינסופי. ומה העלול שלו? רצון מוגבל, מצומצם.</p>
+<p>משל: אדם קם בבוקר ואומר לעצמו "בחיים לא עשיתי משהו רציני – היום אני בונה!" הרצון לבנות כולל הכול: אוהל, צריף, בית, גורד שחקים, עיר שלמה. אחר כך הוא מתחיל לחשוב ומחליט: אבנה בית. ברגע הזה הוא צמצם את הרצון. מי שמע ש"הוא רוצה לבנות" חשב שעוד רגע תקום עיר; כששמע "בית", ההתלהבות ירדה.</p>
+<p>הרצון הכללי הוא העילה, והרצון הפרטי הוא העלול. ואחר כך "בית בן קומה אחת" הוא צמצום נוסף, עלול של העלול.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: העלול כלול בעילה שלו ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">העלול כלול בעילה שלו</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אצלנו נדמה שסיבה ותוצאה הן שני דברים נפרדים. ברצון זה לא כך.</p>
+<p>הרצון לבנות בית כבר מקופל בתוך הרצון לבנות. ובית בן קומה אחת כבר כלול ברצון לבנות בית, שכולל קומה, שתיים, חמש ועשר. כל צמצום אינו דבר חדש אלא פרט מתוך מה שהיה כלול קודם.</p>
+<p class="bold-para">כל עלול כלול בעילה שלו; כל תוצאה כבר נמצאת בסיבה הראשונה.</p>
+<p>על הסדר המדויק של ההשתלשלות – איך כל שלב נובע מקודמו – מתבאר בעשר הספירות. בינתיים אלה אבני היסוד של השפה.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: עולם שנולד מרצון ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">עולם שנולד מרצון</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן מסקנה חשובה. אם כל הבריאה הגשמית בנויה על שלשלת של עילה ועלול, וראש השלשלת הוא הרצון האלוקי – הרי שהעולם לא נוצר מעצמו.</p>
+<p>תיאוריות שמתארות עולם שנוצר בתהליך עצמי, בלי כוונה, אינן יכולות לעמוד לפי תורת הקבלה. אם העילה הראשונה היא רצון, כל מה שנובע ממנה הוא גילוי של הרצון הזה, בדרכים של צמצום.</p>
+<p>העולם שסביבנו – כל אבן, כל עלה וכל אדם – הוא רצון ה' שהצטמצם והתלבש בצורה.</p>
+<div class="honey-box">🍯 מי שמתבונן בבריאה רואה רצון ולא מקרה. כל פרט בעולם הוא אור שהצטמצם כדי שנוכל לראות אותו.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
