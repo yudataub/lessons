@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍯 אלול של הכרת הטוב: חודש הרחמים בעיני הרב יואל שוורץ</title>
+<meta name="description" content="למה הדגים בים כבר לא רועדים באלול, מה תפקידו של &quot;דור העקב&quot;, ואיך התבוננות בחסדי ה&#x27; שמתגשמים מול עינינו מביאה אותנו להמליך אותו מאהבה בראש השנה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🍯 אלול של הכרת הטוב: חודש הרחמים בעיני הרב יואל שוורץ</h1>
+  <p class="hero-subtitle">למה הדגים בים כבר לא רועדים באלול, מה תפקידו של &quot;דור העקב&quot;, ואיך התבוננות בחסדי ה&#x27; שמתגשמים מול עינינו מביאה אותנו להמליך אותו מאהבה בראש השנה</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-15 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/vQmBNi7kh0Q" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🌱 הרב שקפץ ראשון למים</a><ul class="toc-stories"><li><a href="#story-1">מי היה הרב יואל שוורץ</a></li><li><a href="#story-2">מחוברת קטנה למהפכה של כשרות</a></li><li><a href="#story-3">החסה שעל האריזה</a></li><li><a href="#story-4">עיניים שמחפשות את הגאולה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🐟 כשהדגים בים רעדו</a><ul class="toc-stories"><li><a href="#story-5">&quot;איך מגיעים לים?&quot;</a></li><li><a href="#story-6">למה הדגים רועדים</a></li><li><a href="#story-7">ירידת הדורות?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">👣 דור העקב</a><ul class="toc-stories"><li><a href="#story-8">כל הגוף עומד על העקב</a></li><li><a href="#story-9">&quot;עם הארץ גדול&quot; או &quot;גדול עם הארץ&quot;</a></li><li><a href="#story-10">גם ברפואה זה כך</a></li><li><a href="#story-11">העלייה הגדולה: עבודה מאהבה</a></li><li><a href="#story-12">&quot;ויראי חטא ימאסו&quot; – פירוש מפתיע</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🦊 נבואות שמתגשמות מול עינינו</a><ul class="toc-stories"><li><a href="#story-13">פרשת הביכורים לפני ראש השנה</a></li><li><a href="#story-14">&quot;כי חדות ה&#x27; היא מעזכם&quot;</a></li><li><a href="#story-15">השועל של רבי עקיבא</a></li><li><a href="#story-16">מה היה רבי עקיבא אומר היום?</a></li><li><a href="#story-17">ילדים וילדות משחקים ברחובותיה</a></li><li><a href="#story-18">ארץ זבת חלב ודבש – כפשוטו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🐻 הכרת הטוב – יסוד היהודי</a><ul class="toc-stories"><li><a href="#story-19">למה קוראים לנו יהודים</a></li><li><a href="#story-20">הנחש והכלב שהכירו טובה</a></li><li><a href="#story-21">הדוב שחזר עם עץ</a></li><li><a href="#story-22">השור, החמור – וישראל</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">☕ לספר לדור הצעיר מה היה כאן</a><ul class="toc-stories"><li><a href="#story-23">אבקת ביצים וקפה ציקוריה</a></li><li><a href="#story-24">התפוח שחיכה לראש השנה</a></li><li><a href="#story-25">גם המצב הרוחני היה אחר</a></li><li><a href="#story-26">התפקיד של דורנו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">👑 להמליך מאהבה</a><ul class="toc-stories"><li><a href="#story-27">מלך או מושל</a></li><li><a href="#story-28">בוס או אבא</a></li><li><a href="#story-29">ומלכותו בכל משלה</a></li><li><a href="#story-30">הדרך להמלכה עוברת בהתבוננות</a></li><li><a href="#story-31">למה &quot;ח&quot;י אלול&quot;</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌱</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הרב שקפץ ראשון למים</h2></div></div>
+<p class="chapter-intro">לפני שלומדים את דבריו על אלול, כדאי להכיר את האיש: תלמיד חכם שראה צורך, ולא חיכה שמישהו אחר ימלא אותו.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מי היה הרב יואל שוורץ</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב יואל שוורץ זצ״ל היה מאלה שנקראים "ראש וראשון לכל דבר שבקדושה". הוא גדל בירושלים, למד בישיבת קול תורה הסמוכה לביתו, אחר כך בישיבת פוניבז', ולאחר נישואיו עבר לישיבת מיר, שם זכה ללמוד ארבע שנים בחברותא עם הגאון רבי חיים שמואלביץ.</p>
+<p>אבל מה שייחד אותו לא היה רק הלמדנות. הוא היה אדם שתופס יוזמה. כשראה דבר שחסר בעם ישראל – קפץ למים, פתח את הדרך, ואחריו באו אחרים והמשיכו.</p>
+<p class="bold-para">יש אנשים שמחכים שהדרך תיסלל. ויש אנשים שסוללים אותה.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מחוברת קטנה למהפכה של כשרות ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מחוברת קטנה למהפכה של כשרות</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בצעירותו ביקשו בישיבה בחור שישגיח על המטבח. הוא קיבל את התפקיד ברצינות: למד איך בודקים אורז, איך בודקים ירקות, ממה צריך להיזהר. באותם ימים לא היה שום ספר בנושא – הכול עבר מפה לאוזן.</p>
+<p>אחרי חתונתו החליט שאי אפשר להשאיר את זה כך. הוא כתב חוברת מסודרת: מה בודקים ואיך בודקים. החוברת הגיעה עד אנגליה, ורב אחד שם התרגש ממנה, תרגם אותה לאנגלית והוציא אותה בצורה מהודרת וצבעונית. כשהגרסה האנגלית חזרה לארץ, הרב שוורץ אמר לעצמו: גם בארץ ישראל צריך ספר כזה. הוא חזר ולמד, בדק, הוסיף – והוציא את אחד הספרים הראשונים בעברית על בדיקת תולעים.</p>
+<div class="honey-box">🍯 כשאתה רואה צורך שאף אחד לא ממלא – אולי זה בדיוק התפקיד שלך.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: החסה שעל האריזה ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">החסה שעל האריזה</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יום אחד נכנס הרב שוורץ לחנות וראה דבר חדש: חסה נקייה מחרקים, מגידולי גוש קטיף, עדיין בלי שום הכשר. הוא התקשר אל המגדלים ואמר להם: מה שאתם עושים הוא דבר גדול, קשה מאוד לגדל חסה נקייה. אם תרצו, אבוא לעזור, להראות מה בודקים ואיך.</p>
+<p>הם שמחו, ובמשך שנים הוא היה המדריך והמורה שלהם. על כל חבילה נכתב: "בהדרכת הרב יואל שוורץ".</p>
+<p>היום הכול כבר ממוסד – לכל בד״ץ יש מכון, יש ועדות מומחים ומערכות השגחה. אבל מישהו היה צריך להיות הראשון. ומי שסולל את הדרך הראשונה זוכה בחלק בכל מי שהולך בה אחריו.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: עיניים שמחפשות את הגאולה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">עיניים שמחפשות את הגאולה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מעבר לכל המפעלים, הרב שוורץ היה אדם שאהב לראות בכל דבר איך הגאולה מתחילה להתקיים. הוא לא הסתכל על המציאות בעיניים של "פעם היה טוב יותר", אלא חיפש בה את יד ה' שמובילה את עם ישראל קדימה.</p>
+<p>מתוך המבט הזה הוא כתב על חודש אלול – איך הוא נראה בדורות הקודמים, ואיך הוא צריך להיראות בדור שלנו. ודבריו מפתיעים, משמחים ומעוררים.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: &quot;איך מגיעים לים?&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🐟</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">כשהדגים בים רעדו</h2></div></div>
+<p class="chapter-intro">פעם, אלול היה חודש של פחד ורעדה. היום האווירה אחרת. האם זו ירידת הדורות – או משהו אחר לגמרי?</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;איך מגיעים לים?&quot;</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב שוורץ מספר על מה שראה בעיניו בישיבת פוניבז'. בחור צעיר, חדש בישיבה, ניגש לאחד הבחורים הוותיקים ושאל בתמימות: "איך מגיעים לים?" – הוא אהב ללכת לים ביום שישי.</p>
+<p>הבחור הוותיק הרים אליו ארבע עיניים: "בחודש אלול? ים?!"</p>
+<p>האווירה בישיבה הייתה כל כך מלאה באימת הדין, שהרעיון ללכת לים באלול נשמע כמו דבר מוזר לגמרי. בכל פינה הרגישו שהמשפט מתקרב.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: למה הדגים רועדים ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה הדגים רועדים</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בזמנם היו אומרים: "באלול, אפילו הדגים בים רועדים". מה פירוש הדבר?</p>
+<p>כשאדם רועד בעצמו, כל מה שהוא רואה נראה לו רועד. הדגים בים זזים, קופצים, מפרפרים כל הזמן – אבל מי שליבו מלא פחד מסתכל עליהם ורואה בהם את מה שהוא מרגיש בתוכו.</p>
+<p class="bold-para">האדם רואה את העולם דרך מה שיש בליבו.</p>
+<p>אבל היום, כותב הרב שוורץ, תחפש אנשים שרועדים באלול כמו אז – וקשה למצוא. הדגים בים, כך נראה, דווקא שמחים.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: ירידת הדורות? ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ירידת הדורות?</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התגובה הרגילה היא: זו ירידת הדורות. פעם היו אנשים גדולים, יראי שמיים, שרעדו מיום הדין. היום הכול נחלש. ובאמת אנחנו מבקשים:</p>
+<blockquote>"השיבנו ה' אליך ונשובה חדש ימינו כקדם" (איכה ה, כא)</blockquote>
+<p>כלומר, שיחזרו הימים של פעם.</p>
+<p>אבל הרב שוורץ רואה את הדברים בצורה אחרת לגמרי. לדבריו, השינוי באווירת אלול איננו רק ירידה. יש בו גם עלייה – ויש בו תפקיד מיוחד שניתן דווקא לדור שלנו.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: כל הגוף עומד על העקב ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">👣</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">דור העקב</h2></div></div>
+<p class="chapter-intro">הדור שלנו נקרא "עקבתא דמשיחא". זה לא תואר של חולשה – זה תיאור של תפקיד.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כל הגוף עומד על העקב</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הדור שלנו נקרא "עקבתא דמשיחא" – עקבות המשיח, הדור שלפני הגאולה. הרב שוורץ מסביר את השם בצורה יפה: כל דור בהיסטוריה היה איבר אחר בגוף של עם ישראל. דור אחד היה הראש, דור אחר היד, דור אחר הרגל.</p>
+<p>הדור שלנו הוא העקב. ועל מה עומד האדם? על העקב! כל המשקל של הגוף כולו מונח עליו.</p>
+<p class="bold-para">כל הדורות כולם עומדים עלינו – כי אנחנו אלה שצריכים להוליך את העולם אל הגאולה.</p>
+<p>אז אי אפשר לומר שהדור הזה נמוך. יש לו תפקיד עצום.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: &quot;עם הארץ גדול&quot; או &quot;גדול עם הארץ&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;עם הארץ גדול&quot; או &quot;גדול עם הארץ&quot;</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב שוורץ מביא הבחנה מעניינת בין הדורות. פעם היו אנשים גדולים בכול – תלמיד חכם היה בקי בכל התורה כולה, בכל התחומים.</p>
+<p>היום, כך נאמר בחיוך, צריך להפוך את הביטוי: פעם אמרו על אדם "עם הארץ גדול", והיום אפשר לומר "גדול – עם הארץ". יש אדם שהוא מומחה עצום בתחום אחד, ובתחום אחר אין לו שום מושג.</p>
+<p>אבל יש בזה גם מעלה: המתמחה בנושא אחד יודע בו לפעמים הרבה יותר מהגדול הכללי. תלמיד חכם אחד מתמחה בעירובין, אחר בכשרות, אחר בבדיקת תולעים – וכל אחד כותב ספר יסודי בתחומו.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: גם ברפואה זה כך ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">גם ברפואה זה כך</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התופעה הזאת איננה רק בעולם התורה. עד לפני כחמישים שנה, בכל קהילה היה רופא אחד – רופא המשפחה – והוא טיפל בכל המחלות, מהראש ועד הרגליים.</p>
+<p>היום יש מומחה ליד ימין ומומחה ליד שמאל, כביכול. כל רופא עמוק בתחום צר משלו.</p>
+<p>הקדוש ברוך הוא מסדר את הדורות בחכמה: כל דור מקבל את הכלים שמתאימים לתפקידו. ובדור שלנו, הכוח איננו בגדלות של יחידים בכל התחומים, אלא בהרבה כוחות שמתחברים יחד.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: העלייה הגדולה: עבודה מאהבה ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">העלייה הגדולה: עבודה מאהבה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ולעומת "ירידת הדורות", הרב שוורץ מצביע על דבר אחד שאפשר לקרוא לו "עליית הדורות": בימינו עבודת ה' מאהבה הולכת ומתחזקת. מדגישים הרבה יותר את האהבה לה', את השמחה במצוות, את הקשר החם עם בורא העולם.</p>
+<p>ולמה דווקא לקראת הגאולה? כי כך מתואר בתהלים יום המשפט הגדול:</p>
+<blockquote>"ישמחו השמים ותגל הארץ... לפני ה' כי בא כי בא לשפט הארץ" (תהלים צו, יא–יג)</blockquote>
+<p>לקראת המשפט – דווקא שמחה! השמים שמחים, הארץ גלה, הנהרות מוחאים כף. כשה' בא לשפוט את העולם ולתקן אותו, כל הבריאה מתמלאת שמחה.</p>
+<div class="honey-box">🍯 הדגים בים לא רועדים היום – הם שמחים. וזה סימן טוב.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: &quot;ויראי חטא ימאסו&quot; – פירוש מפתיע ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;ויראי חטא ימאסו&quot; – פירוש מפתיע</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במשנה בסוף מסכת סוטה (ט, טו) מתוארים סימני עקבתא דמשיחא, ואחד מהם: "ויראי חטא ימאסו". הפירוש הפשוט הוא קשה – שאנשים יזלזלו ביראת שמיים.</p>
+<p>האדמו״ר מסלונים מבאר את הדברים בצורה אחרת לגמרי. בדור שלפני הגאולה, מי שיעמוד ויצעק כל היום כמה צריך לפחד, להיזהר ולרעוד – לא יגיע אל הלבבות. לאנשים לא יהיה "כלי קיבול" לדרך הזאת. הם פשוט לא יוכלו לקבל אותה.</p>
+<p>ממילא, הדרך לעבוד את ה' בדור כזה תהיה בעיקר מאהבה. וזו לא נפילה – זו דווקא הכנה לגאולה. כי בגאולה כולם יכירו את טובו של ה' וימליכו אותו מאהבה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: פרשת הביכורים לפני ראש השנה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🦊</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">נבואות שמתגשמות מול עינינו</h2></div></div>
+<p class="chapter-intro">בדורות הקודמים קראו את הפטרות הנחמה וחיכו. אנחנו קוראים אותן – ורואים אותן ברחוב.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">פרשת הביכורים לפני ראש השנה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפני ראש השנה קוראים תמיד את פרשת כי תבוא. הגמרא (מגילה לא ע״ב) מסבירה שזה בשביל החלק השני של הפרשה – התוכחה – "כדי שתכלה שנה וקללותיה".</p>
+<p>אבל בספרים מובא שיש טעם גם בחלק הראשון של הפרשה: מצוות הביכורים. האיכר מביא את הפרי הראשון, עומד במקדש, ומספר את כל הטובות שה' עשה עם עם ישראל מיציאת מצרים ועד הארץ הטובה.</p>
+<p>זו בדיוק ההכנה לראש השנה: להתבונן בטובות ה', להכיר טובה – ומתוך כך להגיע אל יום הדין.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: &quot;כי חדות ה&#x27; היא מעזכם&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;כי חדות ה&#x27; היא מעזכם&quot;</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספר נחמיה מסופר שבראש השנה קרא עזרא את התורה לפני העם, והעם שמע את הדברים ופרץ בבכי. מה אמרו להם עזרא ונחמיה?</p>
+<blockquote>"לכו אכלו משמנים ושתו ממתקים ושלחו מנות לאין נכון לו כי קדוש היום לאדנינו ואל תעצבו כי חדות ה' היא מעזכם" (נחמיה ח, י)</blockquote>
+<p>השמחה בה' – היא שתיתן לכם כוח. לא הפחד, לא הדכדוך, אלא השמחה בבורא העולם.</p>
+<p>ועל זה כותב הרב שוורץ: בחודש אלול בימינו, העיקר הוא להודות לה' ולהכיר לו טובה על כל הטוב שחנן אותנו. בזה אנחנו ממלאים את התפקיד המיוחד של דורנו – כי זכינו שהפטרות הנחמה שאנו קוראים בשבתות האלה הן נחמות שמתגשמות לעינינו, אחת לאחת.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: השועל של רבי עקיבא ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">השועל של רבי עקיבא</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא בסוף מסכת מכות (כד ע״ב) מספרת: רבן גמליאל, רבי אלעזר בן עזריה, רבי יהושע ורבי עקיבא עלו לירושלים, וכשהגיעו להר הבית ראו שועל יוצא מבית קודש הקדשים. התחילו כולם לבכות – ורבי עקיבא צחק.</p>
+<p>שאלו אותו: למה אתה צוחק? מקום שנאמר עליו "והזר הקרב יומת", ועכשיו שועלים מהלכים בו – ולא נבכה?</p>
+<p>ענה רבי עקיבא: נבואת החורבן ונבואת הגאולה תלויות זו בזו. עכשיו שראיתי שנבואת החורבן התקיימה – אני יודע בוודאות שגם נבואת זכריה תתקיים:</p>
+<blockquote>"עוד ישבו זקנים וזקנות ברחבות ירושלים ואיש משענתו בידו מרב ימים" (זכריה ח, ד)</blockquote>
+<p>אמרו לו: עקיבא, ניחמתנו!</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: מה היה רבי עקיבא אומר היום? ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מה היה רבי עקיבא אומר היום?</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב שוורץ היה חוזר על זה פעמים רבות: אם רבי עקיבא שמח כשראה שועל – רק סימן ראשון שהגאולה תבוא – מה היה אומר אילו ראה את ימינו?</p>
+<p>הוא סיפר שלפני כמה שנים נערך בבית הנשיא כינוס לכל מי שהגיעו לגיל מאה. מירושלים לבדה הגיעו כארבע מאות איש! "עוד ישבו זקנים וזקנות ברחובות ירושלים" – כפשוטו.</p>
+<p>ויש עוד דקות בפסוק: הזקנים יושבים ברחובות. פעם זקן ישב בבית ולא יצא. היום דואגים להוציא אותם החוצה – מועדונים, בתי אבות, פעילויות וטיולים. כל המערך הזה הוא חלק מנבואה שמתקיימת.</p>
+<p class="bold-para">מה שרבי עקיבא חלם עליו כשראה שועל – אנחנו רואים בכל רחוב.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: ילדים וילדות משחקים ברחובותיה ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ילדים וילדות משחקים ברחובותיה</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הנבואה ממשיכה:</p>
+<blockquote>"ורחבות העיר ימלאו ילדים וילדות משחקים ברחבתיה" (זכריה ח, ה)</blockquote>
+<p>הרב שוורץ מעיר שכמעט אין מקום בעולם שבו ילדים – ובוודאי ילדות – יכולים להסתובב ברחוב בלילה לבד, בבטחה. בערים גדולות רבות בעולם, אחרי שעה מסוימת בערב אף ילד לא יוצא החוצה, מפחד שודדים ופושעים.</p>
+<p>בארץ ישראל, לעומת זאת, ילדים חוזרים מחתונות מאוחר בלילה, והמראה הזה רגיל לגמרי. מתקיים הפסוק "וישבתם לבטח בארצכם" (ויקרא כו, ה).</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: ארץ זבת חלב ודבש – כפשוטו ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ארץ זבת חלב ודבש – כפשוטו</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עוד דוגמה שהרב שוורץ מביא: ארץ ישראל נקראת "ארץ זבת חלב ודבש", ובימינו זה מתקיים ממש. הפרות בארץ ישראל נחשבות מהמניבות ביותר בעולם – יותר אפילו מהפרה ההולנדית המפורסמת. וה"דבש" שבתורה הוא דבש תמרים – והתמרים של ארץ ישראל הם מהמשובחים בעולם ומגדלים כאן כמויות גדולות במיוחד יחסית לגודל הארץ.</p>
+<p>והפירות שהתורה משבחת בהם את הארץ – מהמשובחים בעולם ובכמות גדולה פי כמה. ומעל הכול: עולם התורה פורח בארץ במידה שלא הייתה כמותה.</p>
+<div class="honey-box">🍯 תפתח את הפטרות הנחמה, ותחפש מה מהן אתה רואה מתקיים בימיך. תופתע כמה.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: למה קוראים לנו יהודים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🐻</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הכרת הטוב – יסוד היהודי</h2></div></div>
+<p class="chapter-intro">הכרת הטוב איננה רק נימוס. היא שורש שמו של היהודי – ואפילו בעלי חיים יודעים אותה.</p>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה קוראים לנו יהודים</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החידושי הרי״ם שאל: למה קוראים לעם ישראל "יהודים"? על שם יהודה. ולמה קראה לאה לבנה כך?</p>
+<blockquote>"הפעם אודה את ה' על כן קראה שמו יהודה" (בראשית כט, לה)</blockquote>
+<p>השם שלנו בא מהודאה. הכרת הטוב היא היסוד של היהודי. מי שיודע להגיד תודה – הוא יהודי בעצם מהותו.</p>
+<p>ולכן, כשאנחנו מתבוננים בחסדי ה' ומודים עליהם, אנחנו לא עושים "עוד מצווה" – אנחנו חוזרים אל מי שאנחנו.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: הנחש והכלב שהכירו טובה ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הנחש והכלב שהכירו טובה</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתלמוד הירושלמי מסופר על נחש ביתי שראה נחש ארסי נכנס לבית ומטיל ארס בתבשיל. כשבעל הבית התיישב לאכול, הנחש הביתי התחיל לזרוק עפר לתוך התבשיל כדי שלא יאכל. בעל הבית לא הבין – והנחש קפץ בעצמו לתוך הקדירה, כדי שבעל הבית לא יאכל ממנה.</p>
+<p>עוד מסופר שם על כלב שראה נחש שותה מחלב שעמד בבית. כשבני הבית רצו לשתות, הכלב נבח ונבח, ואיש לא הבין. בסוף קפץ הכלב ושתה את החלב בעצמו – ומת, והציל את חייהם.</p>
+<p>בעלי החיים האלה הכירו טובה למי שהאכיל אותם – עד מסירות נפש.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: הדוב שחזר עם עץ ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הדוב שחזר עם עץ</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מספרים על שומר יערות שהלך ביער ונפל לתוך בור שחפרו ציידים ללכידת דובים – בור עמוק שמכוסה בקש. כשהגיע לתחתית, גילה שדוב גדול כבר לכוד שם.</p>
+<p>השומר היה בטוח שזה סופו. אבל הדוב טיפס עליו, השתמש בו כמדרגה – וקפץ החוצה מן הבור. השומר נשאר לבד, שמח שניצל ומודאג איך ייצא.</p>
+<p>כעבור חצי שעה חזר הדוב, גורר עץ ענק, והכניס אותו לתוך הבור. השומר טיפס על העץ ויצא. הדוב הרגיש שהוא חייב טובה למי שבזכותו השתחרר – וחזר להציל אותו.</p>
+<p>בין שהסיפור קרה בדיוק כך ובין שלא, הוא ממחיש דבר אמיתי: ה' ברא בבעלי החיים חוש של הכרת הטוב.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: השור, החמור – וישראל ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">השור, החמור – וישראל</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ישעיהו הנביא מוכיח את עם ישראל:</p>
+<blockquote>"ידע שור קנהו וחמור אבוס בעליו ישראל לא ידע עמי לא התבונן" (ישעיהו א, ג)</blockquote>
+<p>שים לב להבדל: השור מכיר את קונהו – את הבעלים עצמו. החמור מכיר רק את "אבוס בעליו" – את האבוס, המקום שממנו מגיע האוכל. הוא לא מבין יותר מזה.</p>
+<p>ויש מי שמדייק כך גם מהגמרא (שבת קכח ע״ב) על "מרחמים על הבהמה ביום טוב": כשבהמה ילדה ושכחה את ולדה, היו מעוררים אצלה את זכר הלידה כדי שתרחם עליו – ודבר זה נאמר על בהמה טהורה. אצל הבהמה הטהורה הרגש וההכרה עמוקים יותר.</p>
+<p>והנביא שואל: השור יודע, החמור יודע – וישראל לא מתבוננים מי מביא להם את כל הטוב?</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: אבקת ביצים וקפה ציקוריה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">☕</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">לספר לדור הצעיר מה היה כאן</h2></div></div>
+<p class="chapter-intro">כדי להכיר טובה צריך לזכור. הרב שוורץ מבקש מהזקנים לספר – כדי שהצעירים יבינו כמה זכינו.</p>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אבקת ביצים וקפה ציקוריה</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב שוורץ מבקש מהזקנים בארץ ישראל שיספרו לבני הדור הנוכחי את גודל המחסור שהיה – בגשמיות וברוחניות. לא כדי להתלונן, אלא כדי שהצעירים ידעו להודות.</p>
+<p>הוא מתאר את ימי הצנע: מחסור בכל הירקות, ביצים שהובאו מחוץ לארץ, אבקת ביצים שנשלחה כמתנה מארצות הברית. קפה אמיתי כמעט לא היה – שתו "ציקוריה", תחליף קפה. הממשלה חייבה לאפות "לחם אחיד", ולחמניות עם אבקת חלב כדי שהגוף יקבל את מה שהוא צריך.</p>
+<p>במשך ארבע שנות לימודיו בישיבת פוניבז' – לא ראה בחדר האוכל בשר או עוף, אפילו לא בשבת ובחג. הורים שהייתה להם יכולת דאגו שבנם יקנה לעצמו צנצנת לבן בכל יום, כי בישיבה כמעט לא היו מוצרי חלב, ובבוקר ובערב שתו תה בלבד.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: התפוח שחיכה לראש השנה ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">התפוח שחיכה לראש השנה</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דודו של הרב שוורץ, שגר בארצות הברית, היה שולח חבילות מזון למשפחה. אם הגיע תפוח עץ בחבילה בקיץ – שמרו אותו לראש השנה, ל"תפוח בדבש". ואם הגיע בחורף – שמרו אותו לחרוסת של פסח.</p>
+<p>תפוח אחד. שמור חודשים. לחג.</p>
+<p>היום אנחנו נכנסים לחנות ובוחרים בין עשרה סוגי תפוחים. מי שלא יודע מה היה – לא יודע להודות על מה שיש.</p>
+<div class="honey-box">🍯 ספרו לילדים שלכם מה היה בימי ההורים והסבים. זה אחד המתנות הגדולות שאפשר לתת להם – היכולת להודות.</div>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: גם המצב הרוחני היה אחר ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גם המצב הרוחני היה אחר</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם ברוחניות המצב היה קשה מאוד. הרב שוורץ מספר שמבוגרי ישיבת עץ חיים הירושלמית נשארו שומרי מצוות רק מעטים. בישיבות לא רק שלא גבו שכר לימוד – היו ישיבות ששילמו לתלמידים כדי שיבואו ללמוד. מי שבא ללמוד לכמה שנים, ולא לזמן קצר, היה חידוש.</p>
+<p>מגדלי זקן היו מעטים, בעיקר ביישוב הישן. ציציות הסתירו, ויש מי שקשרו אותן סביב החגורה כדי שלא ייראו.</p>
+<p>והיום? יש בארץ ישראל יותר אברכים יושבי כולל ממה שהיה, כך אומרים, בכל אירופה לפני השואה. אין לתאר את הפער בהידור המצוות – ארבעת המינים, המצות, הציצית, התפילין, הספרים. מה שאז היה נדיר ויקר, היום מצוי ומהודר.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: התפקיד של דורנו ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">התפקיד של דורנו</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אז מה התפקיד המיוחד של הדור שלנו באלול?</p>
+<p>לדור הזה קשה עם דיבורים של פחד ויראה. זו המציאות. אבל יש לו כלי אחר, עוצמתי לא פחות: להתבונן כמה חסדים ה' עושה איתנו, כמה דברים טובים קורים, כמה המצב השתפר בכל התחומים.</p>
+<p>דווקא משום כך זו מצווה לזקנים לספר לצעירים מה היה – כדי שידעו להעריך את הטוב.</p>
+<p class="bold-para">ההתבוננות בחסדי ה' היא העבודה של אלול בדור העקב.</p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: מלך או מושל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">להמליך מאהבה</h2></div></div>
+<p class="chapter-intro">התפקיד שלנו בראש השנה הוא להמליך את ה'. אבל מלך – לא מושל. וההבדל הזה הוא כל הסיפור.</p>
+<article class="story-card" id="story-27" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מלך או מושל</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כתוב בתהלים:</p>
+<blockquote>"כי לה' המלוכה ומשל בגוים" (תהלים כב, כט)</blockquote>
+<p>מה ההבדל בין מלך למושל? כשהאחים אמרו ליוסף על חלומותיו, הם השתמשו בשתי המילים: "המלך תמלך עלינו אם משול תמשל בנו" (בראשית לז, ח).</p>
+<p>"מלך" הוא מלשון "נמלך" – העם מתייעץ, בוחר ומקבל עליו את המלך מרצונו. "מושל" שולט בכוח, בין שרוצים ובין שלא.</p>
+<p>אצל עם ישראל, ה' הוא מלך – אנחנו בוחרים בו מאהבה. אצל אומות העולם הוא מושל – שולט בהם, גם כשאינם מכירים בו.</p>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: בוס או אבא ←</a></div>
+</article>
+<article class="story-card" id="story-28" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">בוס או אבא</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לראות את ההבדל הזה גם בצורת התפילה. יש עמים שמתפללים הרבה, משתחווים ומקפידים על זמנים – ובכל זאת, כמעט לא תשמע אצלם שירי אהבה לבורא. למה? כי בעיניהם הוא "הבוס": אם לא אתחנן לפניו – לא אקבל. אם לא אעשה מה שהוא דורש – אענש.</p>
+<p>היהודי מרגיש אחרת לגמרי. הוא פותח את התפילה ב"אהבה רבה אהבתנו" ו"אהבת עולם", ומברך את "הבוחר בעמו ישראל באהבה". הוא קורא לה' "אבינו, אב הרחמן".</p>
+<p>ולכן בר מצווה הוא שמחה גדולה. על מה שמחים? שנהייתי חייב במצוות! כי היהודי מרגיש שהמצוות אינן עול שסוחטים ממנו, אלא מתנה מאבא שרוצה לתת לו כמה שיותר. יש דין ויש דיין – כדי שתהיה לנו יכולת לקבל את הטוב – אבל בורא העולם אוהב אותך.</p>
+</div><div class="story-next"><a href="#story-29">הקטע הבא: ומלכותו בכל משלה ←</a></div>
+</article>
+<article class="story-card" id="story-29" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ומלכותו בכל משלה</h3><button class="copy-link" type="button" data-id="story-29">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה יהיה בגאולה? מה שהיום הוא "ממשלה" יהפוך ל"מלכות":</p>
+<blockquote>"ומלכותו בכל משלה" (תהלים קג, יט)</blockquote>
+<blockquote>"והיה ה' למלך על כל הארץ" (זכריה יד, ט)</blockquote>
+<p>כל העולם כולו יכיר שה' טוב, וכולם יבחרו בו כמלך. מה שהיום הוא שליטה – יהפוך לבחירה מאהבה.</p>
+<p>וזה בדיוק התפקיד שלנו בראש השנה: להמליך את בורא העולם. להגיע למצב שבו אנחנו אוהבים אותו ורוצים שהוא יהיה מלך – ולא רק עלינו, אלא על כל העולם כולו.</p>
+</div><div class="story-next"><a href="#story-30">הקטע הבא: הדרך להמלכה עוברת בהתבוננות ←</a></div>
+</article>
+<article class="story-card" id="story-30" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הדרך להמלכה עוברת בהתבוננות</h3><button class="copy-link" type="button" data-id="story-30">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך אדם מגיע למצב שבו הוא רוצה בכל ליבו להמליך את ה'?</p>
+<p>על ידי שהוא מתבונן כמה בורא העולם אוהב אותו. מתבונן בחסדי ה', ברחובות שמתמלאים זקנים וילדים, בתורה שפורחת, בארץ שנותנת פריה, בגאולה שמתקדמת צעד אחר צעד. הוא רואה בעיניו את נבואות הגאולה – ומתלהב.</p>
+<p>מתוך ההתבוננות הזאת נולדת אהבת ה'. ומתוך האהבה – הרצון להמליך אותו על העולם כולו.</p>
+<p class="bold-para">זו עבודת חודש אלול: לראות את הטוב, להודות עליו, ולהמליך מאהבה.</p>
+</div><div class="story-next"><a href="#story-31">הקטע הבא: למה &quot;ח&quot;י אלול&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-31" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה &quot;ח&quot;י אלול&quot;</h3><button class="copy-link" type="button" data-id="story-31">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ח"י באלול הוא יום הולדתם של הבעל שם טוב ושל בעל התניא. החסידים אומרים שאין זה מקרה שהוא נקרא "ח"י" – חי.</p>
+<p>בעל התניא הרבה לדבר על השמחה בחודש אלול, על עבודת ה' מתוך חיות ואהבה. ואמרו החסידים: הצדיקים האלה הפכו את אלול להיות "חי" – מלא חיות, שמחה וקרבה, ולא רק פחד ורעדה.</p>
+<p>זה בדיוק מה שהרב שוורץ ראה בדור שלנו: אלול חי, שמח, מלא הכרת טוב.</p>
+<div class="honey-box">🍯 השנה, באלול, נסו לכתוב בכל יום דבר אחד שה' עשה איתכם או עם עם ישראל. זו ההכנה הטובה ביותר להמליך אותו בראש השנה.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
