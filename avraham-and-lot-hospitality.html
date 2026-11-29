@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏃 רץ או מתמהמה: הכנסת האורחים של אברהם ושל לוט</title>
+<meta name="description" content="שני אנשים שמכניסים אורחים – ורק אחד מהם זוכה לשבחי התורה. מה ההבדל בין מי שעושה חסד למי שאוהב חסד, ואיך מקיימים את המצווה הזאת בימינו">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏃 רץ או מתמהמה: הכנסת האורחים של אברהם ושל לוט</h1>
+  <p class="hero-subtitle">שני אנשים שמכניסים אורחים – ורק אחד מהם זוכה לשבחי התורה. מה ההבדל בין מי שעושה חסד למי שאוהב חסד, ואיך מקיימים את המצווה הזאת בימינו</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/e-Po9Moyo1M" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">⛺ שלושה הבדלים בפסוקים</a><ul class="toc-stories"><li><a href="#story-1">יושב בפתח – או יושב בשער</a></li><li><a href="#story-2">רץ – או קם</a></li><li><a href="#story-3">&quot;מהרי&quot; – או &quot;ויתמהמה&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">❤️ מי שאוהב – מחפש</a><ul class="toc-stories"><li><a href="#story-4">שני סוגים של חסד</a></li><li><a href="#story-5">חלב לקפה בחצות</a></li><li><a href="#story-6">למה כאב לאברהם?</a></li><li><a href="#story-7">שבתות בלי אורחים</a></li><li><a href="#story-8">כשהחסד הוא רק מנהג</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🕊️ גדולה מקבלת פני השכינה</a><ul class="toc-stories"><li><a href="#story-9">למה התורה סיפרה דווקא את זה?</a></li><li><a href="#story-10">יותר מהשכמת בית המדרש?</a></li><li><a href="#story-11">שלושה פירושים</a></li><li><a href="#story-12">המעיל של החפץ חיים</a></li><li><a href="#story-13">&quot;אל נא תעבר מעל עבדך&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🏚️ בית של אורחים בעיר</a><ul class="toc-stories"><li><a href="#story-14">הסנדלר ששמע עצה</a></li><li><a href="#story-15">מי ישן שם</a></li><li><a href="#story-16">כשאין מי שידאג</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🕯️ הכנסת אורחים בימינו</a><ul class="toc-stories"><li><a href="#story-17">הכנסת אורחים רוחנית</a></li><li><a href="#story-18">חיילים בודדים ועולים חדשים</a></li><li><a href="#story-19">מקום לשמחות</a></li><li><a href="#story-20">מה זה &quot;אורח&quot; בדיוק</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">👶 סגולה לבנים</a><ul class="toc-stories"><li><a href="#story-21">רבקה ליד הבאר</a></li><li><a href="#story-22">&quot;כעת חיה והנה בן&quot;</a></li><li><a href="#story-23">המזוודה שנשכחה</a></li><li><a href="#story-24">האורח שבא בזמן</a></li><li><a href="#story-25">תשעה חודשים בדיוק</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">⛺</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שלושה הבדלים בפסוקים</h2></div></div>
+<p class="chapter-intro">גם אברהם וגם לוט מכניסים אורחים הביתה. אבל התורה משבחת רק את אחד מהם. התשובה מסתתרת בפרטים הקטנים.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">יושב בפתח – או יושב בשער</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם אברהם אבינו וגם לוט הכניסו אורחים לביתם. ובכל זאת, התורה משבחת מאוד את אברהם, ועל לוט היא לא אומרת שום מילת שבח. מה ההבדל?</p>
+<p>ההבדל הראשון – איך הגיעו האורחים:</p>
+<blockquote>"וירא אליו ה' באלני ממרא והוא ישב פתח האהל כחם היום" (בראשית יח, א)</blockquote>
+<p>למה אברהם יושב בפתח האוהל, בשעה החמה ביותר של היום? הוא מחפש אורחים.</p>
+<p>ולוט? "ולוט ישב בשער סדם" (בראשית יט, א). הוא ישב שם כשופט, כחלק מתפקידו. האורחים פשוט הגיעו אליו. הוא לא חיפש אותם – הם נקלעו לדרכו.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: רץ – או קם ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">רץ – או קם</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההבדל השני – איך קיבלו את האורחים.</p>
+<p>אצל אברהם:</p>
+<blockquote>"וישא עיניו וירא והנה שלשה אנשים נצבים עליו וירא וירץ לקראתם" (בראשית יח, ב)</blockquote>
+<p>הוא רץ! אצל לוט:</p>
+<blockquote>"וירא לוט ויקם לקראתם" (בראשית יט, א)</blockquote>
+<p>הוא קם. ברוכים הבאים, בבקשה, תיכנסו. יפה מאוד – אבל לא ריצה.</p>
+<p>ריצה היא סימן של התלהבות. אדם לא רץ לקראת משהו שהוא עושה מתוך חובה. הוא רץ לקראת מה שהוא מחכה לו.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: &quot;מהרי&quot; – או &quot;ויתמהמה&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;מהרי&quot; – או &quot;ויתמהמה&quot;</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההבדל השלישי – הזריזות.</p>
+<p>אצל אברהם הכול נעשה במהירות: "וימהר אברהם האהלה אל שרה ויאמר מהרי" (בראשית יח, ו), "ואל הבקר רץ אברהם" (בראשית יח, ז). מהר, מהר, מהר.</p>
+<p>אצל לוט לא כתוב שום "מהר". "ויעש להם משתה ומצות אפה ויאכלו" (בראשית יט, ג) – הוא עושה מה שצריך, בנחת.</p>
+<p>ויותר מזה: מאוחר יותר באותה פרשה, כשהמלאכים מאיצים בו לברוח מסדום, כתוב "ויתמהמה" (בראשית יט, טז). ועל המילה הזאת מופיע אחד הטעמים הנדירים בתורה – השלשלת, שבקריאה האשכנזית נשמעת כסלסול ארוך ומתמשך. כאילו הטעם עצמו מתמהמה.</p>
+<p class="bold-para">הסמל של לוט נשאר לדורות: ויתמהמה.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: שני סוגים של חסד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">❤️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מי שאוהב – מחפש</h2></div></div>
+<p class="chapter-intro">שני סוגים של חסד: חסד מתוך חובה ומנהג, וחסד מתוך אהבה. ההבדל ניכר בכל תנועה.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שני סוגים של חסד</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המפרשים מסבירים את שלושת ההבדלים בנקודה אחת: יש שני סוגים של עושי חסד.</p>
+<p>יש אדם שעושה חסד כי צריך. כי זה מנהג המקום, כי ההורים לימדו אותו, כי מקבלים על זה שכר, כי זו מצווה. הוא עושה – ועושה טוב. אבל זה לא בוער בו.</p>
+<p>ויש אדם שאוהב חסד. וכשאדם אוהב משהו – הוא מחפש אותו. הוא יוצא מגדרו. הוא לא מחכה שהחסד יגיע אליו; הוא הולך לחפש איפה אפשר לעשות טוב.</p>
+<div class="honey-box">🍯 השאלה איננה רק "האם עשיתי חסד", אלא "האם אני אוהב לעשות חסד".</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: חלב לקפה בחצות ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">חלב לקפה בחצות</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כולנו מכירים את זה מהחיים. אדם שמאוד אוהב קפה עם חלב, ובשתים עשרה בלילה הוא מגלה שנגמר החלב. מה הוא עושה? נכנס לרכב ונוסע לתחנת דלק רחוקה, רק כדי להביא חלב. מי שלא אוהב קפה לא מבין מה העניין. מי שאוהב – לא יכול אחרת.</p>
+<p>כך הוא אוהב החסד. הוא לא שואל "האם אני חייב". הוא שואל "איפה אני יכול".</p>
+<p>אברהם אבינו לא רק עשה חסד – הוא אהב חסד. ואם לא היו אורחים, הוא יצא לחפש אותם. וכשראה אותם – רץ: הנה, סוף סוף הגיעו!</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: למה כאב לאברהם? ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה כאב לאברהם?</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז״ל מספרים שביום שבו ישב אברהם בפתח האוהל, הקדוש ברוך הוא הוציא חמה מנרתיקה כדי שלא יבואו אורחים ולא יטריחו אותו, כי היה ביום השלישי למילתו. ואברהם ישב והצטער שאין אורחים.</p>
+<p>לכאורה – על מה הצער? אם אין אורחים, אין מצווה. אף אחד לא מצטער שאין סוכה בחנוכה! אדם לא יושב בחנוכה ובוכה שאין לו איפה לשבת בסוכה – זה פשוט לא הזמן של המצווה הזאת.</p>
+<p>אבל זה ההבדל. מי שעושה חסד מתוך חובה – כשאין הזדמנות, הוא פטור ורגוע. מי שאוהב חסד – כשאין הזדמנות, חסר לו. זו השמחה שלו, זו החיות שלו. הוא לא יכול בלי זה.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: שבתות בלי אורחים ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שבתות בלי אורחים</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בימי הקורונה, כשאסור היה לארח, אפשר היה לראות את ההבדל הזה בבירור. היו אנשים שנהנו מאוד: סוף סוף שבת בשקט, רק בני הבית.</p>
+<p>והיו אנשים שהיה להם קשה מאוד. כל שבת היה אצלם שולחן מלא אורחים, ופתאום – איש ואשתו לבד. הם לא יכלו לשאת את זה. חיפשו דרכים לשלוח אוכל, לדאוג למישהו, לעשות משהו.</p>
+<p>זה אברהם אבינו: אוהב חסד, ולכן מחפש איך לעשות. ולוט – עושה כי ככה עשו אצל אברהם, כי ככה נהוג, וזהו.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: כשהחסד הוא רק מנהג ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כשהחסד הוא רק מנהג</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה קורה כשחסד הוא רק מנהג, בלי הבנה ובלי אהבה? לוט ראה את אברהם מכניס אורחים, וידע שזה דבר קדוש. אבל הוא לא הבין את המהות – לדבוק בדרכי ה', לאהוב את הבריות. הוא פשוט המשיך הרגל.</p>
+<p>ומספרים על תרבויות מסוימות שבהן הכנסת אורחים היא כבוד עצום: מקבלים אותך ביום הראשון כמו מלך – ולמחרת, כשאתה יוצא מהבית, אותו מארח עלול לפגוע בך. איך זה ייתכן? כי הם לא עושים זאת משום שזו מצווה או משום שהם אוהבים את האדם. הם עושים כי כך המסורת של בית אבא.</p>
+<p class="bold-para">חסד בלי לב יכול להתהפך. חסד מתוך אהבה – נשאר.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: למה התורה סיפרה דווקא את זה? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🕊️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">גדולה מקבלת פני השכינה</h2></div></div>
+<p class="chapter-intro">חז״ל אומרים דברים מפתיעים על הכנסת אורחים: גדולה מהשכמת בית המדרש, וגדולה מקבלת פני השכינה.</p>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה התורה סיפרה דווקא את זה?</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החפץ חיים, בספרו "אהבת חסד" (חלק ג, פרק א), מגדיר את הכנסת האורחים: להשתדל לקבל את האורחים בפנים יפות, אפילו אם אינם צריכים לטובתו.</p>
+<p>והוא שואל: אברהם אבינו עשה בוודאי חסדים רבים – הלווה כסף, ביקר חולים, שימח חתן וכלה. למה התורה בחרה לספר בהרחבה דווקא על הכנסת האורחים?</p>
+<p>תשובתו: כדי ללמד אותנו שגם אנחנו נתחזק בזה כל ימי חיינו. ואכן, מיד אחרי המעשה הזה משבח הכתוב את אברהם:</p>
+<blockquote>"כי ידעתיו למען אשר יצוה את בניו ואת ביתו אחריו ושמרו דרך ה' לעשות צדקה ומשפט" (בראשית יח, יט)</blockquote>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: יותר מהשכמת בית המדרש? ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">יותר מהשכמת בית המדרש?</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת שבת (קכז ע״א) אומרת: "אמר רבי יוחנן: גדולה הכנסת אורחים כהשכמת בית המדרש". ורב דימי מנהרדעא אמר: "יותר מהשכמת בית המדרש".</p>
+<p>המקור הוא במשנה שם, שמתירה לפנות ארגזי תבואה בשבת "מפני האורחים ומפני ביטול בית המדרש" – האורחים קודמים בלשון המשנה.</p>
+<p>אבל זה מעורר קושיה גדולה. הרי אנחנו אומרים כל בוקר: "ואלו דברים שאדם אוכל פירותיהם בעולם הזה... והכנסת אורחים... ותלמוד תורה כנגד כולם". התורה גדולה מהכול! איך ייתכן שהכנסת אורחים גדולה מלימוד בבית המדרש?</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: שלושה פירושים ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שלושה פירושים</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המפרשים מציעים כמה דרכים:</p>
+<ul class="story-list"><li><strong>הכנה ולא לימוד:</strong> "השכמת בית המדרש" איננה הלימוד עצמו, אלא מי שמשכים כדי לסדר ולהכין את בית המדרש עבור הלומדים. לדאוג לאורחים חשוב יותר מלדאוג לסידור המקום.</li><li><strong>מקום הלימוד:</strong> הוא לומד בכל מקרה – רק שבבית המדרש הלימוד מעולה יותר מאשר בבית. ובכל זאת, אם צריך לוותר על המעלה הזאת לטובת אורחים – מוותרים.</li><li><strong>כשאין אחר:</strong> הגמרא מדברת על מצב שבו אין מי שיטפל באורחים מלבדך. במקרה כזה, דע לך שזה חשוב מאוד, אפילו יותר מהלימוד.</li></ul>
+<p>ולכן לאורך הדורות גדולי ישראל רבים, שתורתם הייתה אומנותם, עסקו בעצמם בהכנסת אורחים.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: המעיל של החפץ חיים ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">המעיל של החפץ חיים</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ראש עיר אחד בארץ ישראל, אדם שלא חבש כיפה, היה ידוע כמי שעזר מאוד לציבור החרדי – בתקופה שבה הדבר לא היה מקובל כלל. שאלו אותו: מה העניין שלך?</p>
+<p>הוא סיפר: בצעירותי הייתי דתי. נסעתי לראדין להתקבל לישיבת החפץ חיים. החפץ חיים הבין מיד, בעין החדה שלו, שכבר התחברתי למשכילים – שאני קורא את ספריהם ועיתוניהם. הוא אמר לי: מצטער, אין לך מקום בישיבה. זה מסוכן לבחורים.</p>
+<p>אמרתי לו: הרב, הרכבת האחרונה כבר יצאה. אין לי לאן ללכת. אמר לי החפץ חיים: אפילו לילה אחד בישיבה זה מסוכן. אבל אתה יכול לישון אצלי בבית.</p>
+<p>באמצע הלילה, בחורף הקר של רוסיה, ראיתי את החפץ חיים מוריד את המעיל שלו, ניגש אליי ומכסה אותי – ונשאר בעצמו בלי מעיל.</p>
+<p>"הרב צדק," אמר ראש העיר. "נמשכתי למשכילים, ואתה רואה לאן הגעתי. אבל עד היום, המעיל של החפץ חיים מחמם אותי."</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: &quot;אל נא תעבר מעל עבדך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;אל נא תעבר מעל עבדך&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועוד אומרת הגמרא שם: "גדולה הכנסת אורחים מהקבלת פני שכינה". מנין? אברהם עומד לפני הקדוש ברוך הוא – וכשהוא רואה אורחים, הוא אומר:</p>
+<blockquote>"אדני אם נא מצאתי חן בעיניך אל נא תעבר מעל עבדך" (בראשית יח, ג)</blockquote>
+<p>כלומר: ריבונו של עולם, המתן לי – אני הולך לקבל את האורחים.</p>
+<p>איך ייתכן? אדם עוזב את הקדוש ברוך הוא בשביל אורחים?</p>
+<p>התשובה יפה: הכנסת אורחים היא "והלכת בדרכיו" – מה הוא רחום, אף אתה רחום; מה הוא גומל חסדים, אף אתה. אברהם לא עזב את בורא העולם. הוא אמר: ריבונו של עולם, אתה בא לבקר אותי – עכשיו אני רוצה ללכת בדרך שלך, להתנהג כמוך.</p>
+<div class="honey-box">🍯 לקבל את פני השכינה – זה לעמוד מול ה'. להכניס אורחים – זה להידבק בו. ולהידבק עדיף.</div>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: הסנדלר ששמע עצה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🏚️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">בית של אורחים בעיר</h2></div></div>
+<p class="chapter-intro">פעם, הכנסת אורחים הייתה צורך של חיים ומוות. סיפורו של בית אחד בקריית אתא.</p>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הסנדלר ששמע עצה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בעבר היה בקריית אתא בית מיוחד להכנסת אורחים. מי שבנה אותו היה סנדלר פשוט, שהסנדלרייה שלו עמדה ליד בית הכנסת.</p>
+<p>לפני עשרות שנים ביקר בעיר האדמו״ר משומרי אמונים. הוא אמר לסנדלר שכדאי לו מאוד, לתיקון נפשו, להקים בית להכנסת אורחים.</p>
+<p>הסנדלר קיבל את העצה. לאט לאט אסף כסף. בתחילה בנה צריף, אחר כך שכלל ובנה מאבן, עד שהעמיד בית של ממש עם שמונה חדרים – כולם לאורחים. השלט של "הכנסת אורחים" עומד שם עד היום, בגן שנבנה במקום.</p>
+<p class="bold-para">אדם פשוט, עצה אחת – ובית שאירח מאות אנשים במשך שנים.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: מי ישן שם ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מי ישן שם</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>באותם ימים הגיעו לארץ אנשים אחרי השואה – בלי כלום. לא אבא, לא אמא, לא בית לישון בו, לא בגד להחליף. הם היו צריכים מקום ללון. הבית אפשר לכל אחד להישאר עד שלושה לילות, כדי שיוכל להתארגן.</p>
+<p>סוג אחר של אורחים היו הנוסעים למירון. היום יש קו אוטובוס ישיר מירושלים למירון; פעם הנסיעה הייתה מסע של ממש – מירושלים לחיפה, מחיפה לטבריה, ומשם הלאה. לא תמיד אפשר היה לעשות את כל הדרך ביום אחד, ורבים עצרו ללון בדרך. הכנסת האורחים של הסנדלר הייתה תחנה בשבילם.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: כשאין מי שידאג ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כשאין מי שידאג</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עם השנים התמעטו האנשים שאין להם בית. הסנדלר נפטר, והמקום עבר מיד ליד בלי הנהלה מסודרת. נכנסו לגור בו אנשים שונים שלא היה להם מקום אחר, אף אחד לא שילם ואף אחד לא טיפל, והמקום הוזנח מאוד. כשבאו לבסוף לפנות ולנקות אותו, אי אפשר היה להתקרב. בסוף סגרו אותו, ובמקומו נבנה גן.</p>
+<p>יש בזה לקח מעשי: חסד צריך גם ניהול ואחריות. לא מספיק לפתוח דלת – צריך לדאוג שהמקום יישאר נקי, מכובד וראוי לאורחים.</p>
+<div class="honey-box">🍯 הכנסת אורחים טובה היא לא רק לב פתוח, אלא גם ידיים שדואגות.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: הכנסת אורחים רוחנית ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🕯️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הכנסת אורחים בימינו</h2></div></div>
+<p class="chapter-intro">היום כמעט אין אנשים בלי קורת גג. אז איך מקיימים את המצווה של אברהם אבינו?</p>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הכנסת אורחים רוחנית</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היום כמעט כל אחד יש לו בית. אז איך מקיימים הכנסת אורחים?</p>
+<p>התשובה: הכנסת אורחים רוחנית. יש אנשים רבים מאוד שמעולם לא ראו שבת יהודית – לא שולחן ערוך, לא קידוש, לא זמירות. הם רוצים לראות, רוצים להתקרב, ואין להם איפה.</p>
+<p>למשל, מי שמתגייר צריך משפחה מלווה שתארח אותו בשבתות במשך תקופה ארוכה, ותמליץ עליו. יש בהם אנשים שקורעים את הלב בכמיהה שלהם. יש גם חוזרים בתשובה שלא יודעים איך עורכים שולחן שבת, ובליל הסדר אין להם לאן ללכת – ההורים קוראים את ההגדה במהירות, ואין להם מקום אמיתי.</p>
+<p>לפתוח להם את הבית – זו הכנסת אורחים במלוא מובן המילה.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: חיילים בודדים ועולים חדשים ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">חיילים בודדים ועולים חדשים</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עוד אורחים של ימינו: חיילים בודדים, שמשפחתם בחוץ לארץ ואין להם בית לחזור אליו בשבת.</p>
+<p>ועולים חדשים. אחת הדוגמאות היפות היא אירוח של עולים חדשים יהודים, יחד עם מתרגם שמדבר בשפתם. הם מתרגשים מאוד – שמעו על יהדות, אבל מעולם לא ראו. ובנוסף לשבת עצמה, הם מקבלים קשר עם משפחה מקומית: עם מי להתייעץ, איך מסתדרים, איפה קונים, ואפילו דברים פשוטים כמו איך מוצאים רהיטים יד שנייה.</p>
+<p>וגם זקנים בודדים, יתומים, ומי שאין לו עם מי לשבת – כולם אורחים שמחכים לדלת פתוחה.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: מקום לשמחות ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מקום לשמחות</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עוד צורך גדול בימינו הוא אירוח בשמחות. משפחה שעורכת שבת שבע ברכות או שבת חתן צריכה מקום לאורחים. לא כולם יכולים לממן בית מלון – שבת כזאת במלון יכולה לעלות סכום עצום לאדם. והמשפחה הקרובה לבדה מגיעה לעשרות אנשים.</p>
+<p>מי שמעמיד דירה או חדר לרשות אורחים של שמחה – מקיים הכנסת אורחים של ממש. ואם הדירה ניתנת בתשלום סמלי, יש בזה לפעמים גם יתרון מעשי: מי שמשלם משהו מרגיש מחויב לשמור על המקום, והמארח יכול להשקיע בניקיון ובמיטות טובות.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: מה זה &quot;אורח&quot; בדיוק ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מה זה &quot;אורח&quot; בדיוק</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חשוב להגדיר: לא כל חסד הוא הכנסת אורחים. מטבח שמחלק ארוחות לנזקקים בביתם – הוא חסד גדול וחשוב מאוד, אבל זו לא הכנסת אורחים במובן המדויק.</p>
+<p>הכנסת אורחים היא כשאדם עובר אורח – נמצא בדרך, רחוק מביתו – ואתה מכניס אותו אליך. לכן דוכני מים לעולי רגל בדרך לכותל, מקומות לינה פשוטים במירון למי שנתקע בדרך, או מקום חם לנוסע שנקלע לעיר בלילה – הם הכנסת אורחים במלוא מובנה.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: רבקה ליד הבאר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">👶</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">סגולה לבנים</h2></div></div>
+<p class="chapter-intro">התורה מבשרת לאברהם על בנו מיד אחרי הכנסת האורחים. לא במקרה.</p>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">רבקה ליד הבאר</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>החפץ חיים ממשיך: כמה גדול שכר הכנסת האורחים – ראו את רבקה. עבד אברהם ביקש סימן: "והיה הנערה אשר אמר אליה הטי נא כדך ואשתה ואמרה שתה וגם גמליך אשקה – אתה הכחת לעבדך ליצחק" (בראשית כד, יד).</p>
+<p>הסימן שבו נבחרה רבקה להיות אמו של עם ישראל היה הכנסת אורחים. אדם זר הגיע צמא – והיא לא רק נתנה לו לשתות, אלא הוסיפה מעצמה: השקתה את כל הגמלים, והזמינה אותו ללון בבית אביה. בזכות לב טוב כזה זכתה להינשא ליצחק.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: &quot;כעת חיה והנה בן&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;כעת חיה והנה בן&quot;</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועוד כותב החפץ חיים, בשם המדרש: הכנסת אורחים היא סגולה לבנים.</p>
+<p>תראו מתי התבשר אברהם על הולדת יצחק: מיד אחרי שהאכיל את האורחים.</p>
+<blockquote>"שוב אשוב אליך כעת חיה והנה בן לשרה אשתך" (בראשית יח, י)</blockquote>
+<p>וכך גם בהפטרה של אותה פרשה: האישה השונמית, שלא היה לה ילד, הקימה לאלישע הנביא חדר קטן בביתה – "ונשים לו שם מטה ושלחן וכסא ומנורה" (מלכים ב ד, י). ובשכר זה התבשרה: "למועד הזה כעת חיה את חבקת בן" (שם, טז).</p>
+<p class="bold-para">שתי נשים, שתי הכנסות אורחים, שתי בשורות על ילד.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: המזוודה שנשכחה ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">המזוודה שנשכחה</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סיפור אישי, בחמישה חלקים.</p>
+<p>נסעתי לירושלים לקנות מלאי של חוברות שאני מפיץ – שישים חוברות, כמות גדולה. הכנסתי הכול למזוודה ונסעתי הביתה באוטובוס לחיפה. רק באוטובוס השני, בדרך לקריית אתא, הבנתי: המזוודה נשארה באוטובוס הראשון.</p>
+<p>התקשרתי לחברת האוטובוסים. "נבדוק", אמרו. יום, יומיים, שלושה – אף אחד לא חזר אליי. התייאשתי, ונסעתי שוב לירושלים לקנות עוד ארבעים חוברות.</p>
+<p>אחרי כמה ימים נזכרתי באדם שפתח גמ״ח לאבדות – נהג אוטובוס שיצא לפנסיה. התקשרתי אליו וסיפרתי. הוא שאל מתי נסעתי ומאיפה. עשרים דקות אחר כך קיבלתי תמונה של המזוודה. הוא איתר את הנהג, התקשר אליו – והמזוודה חיכתה לי בחניון הנהגים.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: האורח שבא בזמן ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האורח שבא בזמן</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עברו כשבועיים, ואותו נהג התקשר אליי. "אתה גר בקריית אתא, נכון? אחי בא לעזור לאחותי שעוברת דירה. הם חשבו לגמור עד הערב, אבל העבודה התארכה והוא צריך להישאר עד מחר. אין לו איפה לישון."</p>
+<p>אמרתי לו: התקשרת לכתובת הנכונה. שיבוא בשמחה.</p>
+<p>"כמה זה עולה?" שאל.</p>
+<p>אמרתי: מה פתאום! אתה לא לקחת ממני כסף כשמצאת לי את המזוודה. שיבוא.</p>
+<p>הוא בא, ישן, היה מאושר, ונסע לשלום. ויומיים אחר כך התקשרה אישה וביקשה מאה חוברות – כמות שאני לא מחזיק אף פעם. אבל בדיוק אז היו לי שישים מהמזוודה שנמצאה ועוד ארבעים שקניתי. בדיוק מאה.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: תשעה חודשים בדיוק ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תשעה חודשים בדיוק</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>והחלק האחרון של הסיפור. מאז שנולד הילד הקודם שלנו עברו כמעט שנתיים. חיכינו, וחיכינו, ולא נולד ילד.</p>
+<p>בדיוק תשעה חודשים אחרי שהאורח ההוא ישן אצלנו – נטו לשם שמיים, בלי שום תשלום – נולד לנו ילד.</p>
+<p>כמו אצל אברהם אבינו: אורחים – ומיד אחריהם בשורה. כמו שכותב החפץ חיים: הכנסת אורחים היא סגולה לבנים.</p>
+<div class="honey-box">🍯 פתחו את הבית. לפעמים האורח שמגיע במקרה הוא בדיוק השליח שה' שלח עם ברכה.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
