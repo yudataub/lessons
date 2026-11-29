@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚖️ להתרחב או לצמצם: הספירות והנהגת העולם</title>
+<meta name="description" content="מה באמת פירוש חסד ודין, איך עשר הספירות פועלות כמו מחשבה, לב וידיים, ולמה דווקא בעולם שלנו לפעמים הרע בא מאהבה והטוב בא מדין">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">⚖️ להתרחב או לצמצם: הספירות והנהגת העולם</h1>
+  <p class="hero-subtitle">מה באמת פירוש חסד ודין, איך עשר הספירות פועלות כמו מחשבה, לב וידיים, ולמה דווקא בעולם שלנו לפעמים הרע בא מאהבה והטוב בא מדין</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-15 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/VmSBqpZzDKA" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🗺️ מפת הספירות</a><ul class="toc-stories"><li><a href="#story-1">עשר ספירות בשלוש קבוצות</a></li><li><a href="#story-2">ימין, שמאל ואמצע</a></li><li><a href="#story-3">מוחין, חג&quot;ת ונה&quot;י</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🌊 מה זה באמת חסד ומה זה דין</a><ul class="toc-stories"><li><a href="#story-4">התפשטות מול צמצום</a></li><li><a href="#story-5">משל הפרס: מחשבה, לב וידיים</a></li><li><a href="#story-6">תתן אמת ליעקב</a></li><li><a href="#story-7">הוד - מלשון הודאה</a></li><li><a href="#story-8">דין יכול להציל מעונש</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">👑 מנהיג העולם</a><ul class="toc-stories"><li><a href="#story-9">מנהיג פירושו מקיים</a></li><li><a href="#story-10">בחן בחסד וברחמים</a></li><li><a href="#story-11">למה העולם לא נברא בדין</a></li><li><a href="#story-12">ברזל, זהב ואוויר</a></li><li><a href="#story-13">העודף שנברא בגלל הרע</a></li><li><a href="#story-14">כשהשתנה טעם הפירות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🧭 למה העולם שלנו לא יכול לחיות בקו אחד</a><ul class="toc-stories"><li><a href="#story-15">רוב טובה שמקלקל</a></li><li><a href="#story-16">לא דין, וגם לא אמת גמורה</a></li><li><a href="#story-17">הנהגת המשפט</a></li><li><a href="#story-18">תפארת נוטה לימין, יסוד נוטה לשמאל</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">⚖️ צדיק ורע לו, רשע וטוב לו</a><ul class="toc-stories"><li><a href="#story-19">נצח: דין שבא מאהבה</a></li><li><a href="#story-20">רק אתכם ידעתי</a></li><li><a href="#story-21">כשאבא מעניש</a></li><li><a href="#story-22">הוד: טובה שבאה מצד הדין</a></li><li><a href="#story-23">כל ספירה כלולה מכולן</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🏠 מלכות: השכינה בתוכנו</a><ul class="toc-stories"><li><a href="#story-24">גילוי מלכות שמים</a></li><li><a href="#story-25">גשר בשני הכיוונים</a></li><li><a href="#story-26">חסד שבא ממידת הדין</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מפת הספירות</h2></div></div>
+<p class="chapter-intro">לפני שמבינים איך ה' מנהיג את העולם, צריך לפרוש מפה: עשר ספירות, שלוש קבוצות ושלושה קווים.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">עשר ספירות בשלוש קבוצות</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בראש הספירות עומד ה<strong>כתר</strong>. תחתיו <strong>חכמה</strong> ו<strong>בינה</strong>, ובאמצע, כמו בסוגריים, ה<strong>דעת</strong>. אחריהן באות שש ספירות: <strong>חסד, גבורה, תפארת, נצח, הוד, יסוד</strong>. ובתחתית - <strong>מלכות</strong>.</p>
+<p>כך עשר הספירות מתחלקות לשלוש קבוצות: שלוש הספירות העליונות, שש הספירות האמצעיות, והמלכות לבדה.</p>
+<p>הספירות העליונות שייכות לעולם ה<strong>מחשבה</strong>. שש הספירות שייכות כבר למעשה - לא למעשה הגשמי עצמו, אלא לשורשים הרוחניים של המעשים. והמלכות היא המקבלת: היא מקבלת את כל ההשפעה מתשע הספירות שמעליה.</p>
+<p class="bold-para">מחשבה, שורשי המעשה, וקבלה - זה השלד של כל ההנהגה האלוקית.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: ימין, שמאל ואמצע ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ימין, שמאל ואמצע</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את אותן עשר ספירות אפשר לסדר גם לאורך, בשלושה קווים.</p>
+<ul class="story-list"><li><strong>קו הימין</strong> - חכמה, חסד, נצח. בספרי הקבלה הוא נקרא "סטרא דימינא", ושמו הכללי: <strong>קו החסד</strong>.</li><li><strong>קו השמאל</strong> - בינה, גבורה, הוד. "סטרא דשמאלא", <strong>קו הדין</strong>.</li><li><strong>קו האמצע</strong> - כתר, דעת, תפארת, יסוד, מלכות. זהו <strong>קו הרחמים</strong>.</li></ul>
+<p>כשפוגשים בספרי הקבלה את המילים "מסטרא דימינא" או "מסטרא דשמאלא", זו הכוונה: מאיזה קו מגיעה ההשפעה.</p>
+<div class="honey-box">🍯 כדאי לצייר לעצמכם את המפה הזו פעם אחת על דף. כל מה שיבוא אחר כך יתיישב עליה.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: מוחין, חג&quot;ת ונה&quot;י ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מוחין, חג&quot;ת ונה&quot;י</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספרי הקבלה יש קיצורים שחוזרים בכל עמוד, וכדאי להכיר אותם.</p>
+<p>שלוש הספירות העליונות - כתר, חכמה, בינה (או דעת במקום הכתר) - נקראות <strong>מוחין</strong>, מלשון מוח. הן עדיין בעולם המחשבה, ואין להן קשר ישיר עם המעשה. בראשי תיבות: <strong>כח"ב</strong>.</p>
+<p>שש הספירות מתחלקות לשתי שלישיות: <strong>חג"ת</strong> - חסד, גבורה, תפארת; ו<strong>נה"י</strong> - נצח, הוד, יסוד.</p>
+<p>למה צריך שתי שלישיות? כי כל פעולה עוברת שלבים. קודם אני חושב ומתכנן. אחר כך הדבר עובר ללב - מתעורר רצון, דחף, התלהבות לעשות. ורק אחר כך אני מתרגם את ההתלהבות להוראות ביצוע.</p>
+<p class="bold-para">מוחין הם המחשבה, חג"ת הם הלב, ונה"י הם העברת ההוראות. והמלכות - היא שמקבלת את ההוראות ומחברת אותן לעולם המעשה.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: התפשטות מול צמצום ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🌊</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מה זה באמת חסד ומה זה דין</h2></div></div>
+<p class="chapter-intro">רוב האנשים חושבים שחסד הוא טוב ודין הוא רע. בלשון הקבלה זה בכלל לא כך.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">התפשטות מול צמצום</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשאומרים "חסד", כולם חושבים על מתנות, על חלוקת טוב. וכשאומרים "דין" - חושבים על משהו רע ומפחיד. זו לא הכוונה.</p>
+<p class="bold-para">חסד פירושו התפשטות בלי גבול. דין פירושו צמצום והגבלה.</p>
+<p>נניח שאני רוצה להיטיב עם קבוצת אנשים שיושבים מולי. יש לי שתי דרכים. אני יכול להעמיד כאן ערימות על גבי ערימות של דברים טובים, וכל אחד ייקח כמה שירצה, בלי שום חשבון של כמה צריך, כמה נחוץ וכמה מגיע. ואני יכול גם לעשות חשבון נוקב ומדויק: כמה בדיוק מגיע לכל אחד, וכמה צריך להביא לקבוצה בגודל כזה.</p>
+<p>הדרך הראשונה היא חסד. השנייה היא דין. התכונה להתרחב ולהתפשט נקראת חסד; התכונה לבדוק ולצמצם לפרטי פרטים נקראת דין.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: משל הפרס: מחשבה, לב וידיים ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">משל הפרס: מחשבה, לב וידיים</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ילד עשה מעשה טוב - הראה נאמנות, מסירות, תכונה נפלאה. ברגע הראשון אני מרגיש: "כל העולם מגיע לו!" זו <strong>החכמה</strong> - המחשבה הראשונית, השפע הבלתי מוגבל. היא לא מודדת כמה שווה המעשה.</p>
+<p>רגע אחר כך מתחילה מחשבה אחרת: האם המעשה באמת כל כך גדול? האם בכלל טוב לתת לו את כל העולם? אולי זה יקלקל אותו? זו <strong>הבינה</strong> - היא שוקלת את המעשה על המאזניים ומצמצמת. המילה "מגיע לו" לבדה יכולה להיות עולם ומלואו; כשמוסיפים "מגיע לו צעצוע" - כבר הגבלנו מאוד. מן השתיים נולד ממוצע: לא עולם ומלואו, וגם לא חשבון שוק קר. זו <strong>הדעת</strong>.</p>
+<p>עכשיו זה עובר ללב. הלב מתלהב לתת ביד רחבה - <strong>חסד</strong>. מולו קול שאומר "אל תתלהב כל כך" - <strong>גבורה</strong>. והאיזון ביניהם - <strong>תפארת</strong>.</p>
+<p>ולבסוף - ההוראות: "לך, קנה, תן לו". הרצון לבצע בלי סוף - <strong>נצח</strong>. מה שכולם מודים שמגיע - <strong>הוד</strong>. האיזון - <strong>יסוד</strong>, והוא מעביר את ההוראה ל<strong>מלכות</strong>, שמביאה אותה אל המעשה.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: תתן אמת ליעקב ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">תתן אמת ליעקב</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התפארת נקראת במקומות רבים <strong>מידת האמת</strong>. למה? כי האמת היא בדיוק הנקודה המאוזנת שבין ההתלהבות של החסד לבין הצמצום של הגבורה.</p>
+<p>שלושת האבות מכוונים כנגד שלוש המידות האלה: אברהם - כנגד החסד, יצחק - כנגד הגבורה, ויעקב - כנגד התפארת. והנביא אומר:</p>
+<blockquote>"תִּתֵּן אֱמֶת לְיַעֲקֹב חֶסֶד לְאַבְרָהָם" (מיכה ז, כ)</blockquote>
+<p>חסד לאברהם, ואמת ליעקב. יעקב אינו מוותר על החסד של אברהם, וגם לא על הגבורה של יצחק; הוא מחבר אותם לנקודה אחת נכונה.</p>
+<div class="honey-box">🍯 אמת אינה קשיחות ואינה ותרנות. אמת היא המידה הנכונה בדיוק - וזה מה שהתפארת מלמדת.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: הוד - מלשון הודאה ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הוד - מלשון הודאה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המילה "הוד" באה מלשון <strong>הודאה</strong>. מה פירוש להודות?</p>
+<p>מישהו אומר לי: "עשיתי לך עבודה, הלוויתי לך כסף, אתה חייב לי אלף שקלים". ואני עונה: "נכון, אני מודה שאני חייב לך - עשרים שקלים". ההודאה היא מה שאני באמת מכיר בו שמגיע. היא תמיד צמצום של מה שהתובע דורש.</p>
+<p>זו מידת ההוד: לא כמה שהלב המתלהב רוצה לתת, אלא מה שכולם מודים שמגיע. הנצח רוצה לבצע בלי סוף, וההוד מצמצם אותו למה שמוסכם על הכול. מן השניים נולד היסוד.</p>
+<p class="bold-para">הנצח הוא היד הפתוחה, ההוד הוא החשבון המוסכם, והיסוד מחבר ביניהם ומעביר את ההשפעה הלאה.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: דין יכול להציל מעונש ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">דין יכול להציל מעונש</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו נהפוך את המשל. ילד עשה מעשה רע. המחשבה הראשונה: "צריך להעניש אותו!" - והעונש הזה יכול להיות אינסופי. ברגע שאני קובע "העונש יהיה שהוא לא ייצא הערב" - כבר צמצמתי מאוד. את הצעצועים לא אקח, בבית לא אסגור אותו.</p>
+<p>כאן רואים חידוש גדול: <strong>החסד יכול לפעול גם בעונש.</strong> חסד הוא התפשטות - וכשההתפשטות פוגשת עונש, העונש מתרחב. ו<strong>הדין יכול לפעול גם לטובה</strong>: הבינה אומרת "המעשה לא כל כך נורא, בוא נבדוק בדיוק מה מגיע", והגבורה מקטינה את העונש.</p>
+<p>לכן דין, לפעמים, הוא דווקא מניעת עונש. הוא בודק בדיוק כמה מגיע - ולא נותן לרוגז להתפשט מעבר לזה.</p>
+<div class="honey-box">🍯 כשאנחנו מבקשים "רחמים", אנחנו לא מבקשים שה' יוותר על החשבון. אנחנו מבקשים שהחשבון יהיה מדויק, מאוזן ומלא אהבה.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: מנהיג פירושו מקיים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">מנהיג העולם</h2></div></div>
+<p class="chapter-intro">מלך בשר ודם אומר לנו מה לעשות. ה' עושה הרבה יותר מזה: הוא מחזיק את העולם בקיום בכל רגע.</p>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מנהיג פירושו מקיים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשאומרים על אדם שהוא מנהיג העם, הכוונה שהוא מכוון: "עשה כך, אל תעשה כך". אבל הוא אינו נותן לי את הלחם - אני זורע בשדה שלי, קוצר, אופה ואוכל לבד. המנהיגות האנושית היא בעיקר סמכות, שררה שאני כפוף לה.</p>
+<p>כשאומרים שה' הוא <strong>מנהיג העולם</strong>, המשמעות רחבה הרבה יותר. אין לעולם קיום עצמאי. ה' דואג לכל מה שחסר לו, מספק את כל צרכיו, וכל רגע של קיום הוא מכוחו.</p>
+<p>יש לכך כינוי יפה: "רועה הצאן". הרועה לא רק מוביל את הצאן - הוא מאכיל אותו, משקה אותו ושומר עליו. כך ה' מנהיג את העולם.</p>
+<p class="bold-para">הנהגת ה' איננה רק "מה לעשות" - היא "ממה לחיות".</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: בחן בחסד וברחמים ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">בחן בחסד וברחמים</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש שלוש צורות של הנהגה: בחסד, בדין וברחמים - כנגד שלושת הקווים.</p>
+<p>כשה' מנהיג <strong>בחסד</strong>, ההשפעה עוברת דרך המידות שבקו הימין, וכל מה שהעולם צריך מגיע בשפע, הרבה יותר מן הנדרש. כשה' מנהיג <strong>בדין</strong>, ההשפעה עוברת דרך גבורה והוד, ומגיעה בצמצום - בדיוק לפי הצורך, טיפה לא יותר. וכשה' מנהיג <strong>ברחמים</strong>, ההשפעה עוברת בקו האמצע - דרך ממוצעת בין השפע לצמצום.</p>
+<p>בברכת המזון אנחנו אומרים שה' זן את העולם כולו "בחן בחסד וברחמים". שימו לב - "בדין" לא אומרים. איננו מבקשים להתפרנס בצמצום מדוקדק; אנחנו מבקשים חן, חסד ורחמים.</p>
+<p>והשפע איננו רק בכמות. גם האיכות שייכת לכך: שפע אמיתי הוא גם טעם, גם יופי, גם ברכה בתוך הדבר עצמו.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: למה העולם לא נברא בדין ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה העולם לא נברא בדין</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התורה פותחת:</p>
+<blockquote>"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ" (בראשית א, א)</blockquote>
+<p>השם "אלוקים" מסמל את מידת הדין. אבל אחר כך כתוב:</p>
+<blockquote>"בְּיוֹם עֲשׂוֹת ה' אֱלֹקִים אֶרֶץ וְשָׁמָיִם" (בראשית ב, ד)</blockquote>
+<p>כאן כבר מופיע גם שם ה', שמסמל את מידת הרחמים. רש"י מביא את דברי חז"ל: בתחילה עלה במחשבה לברוא את העולם במידת הדין, ראה שאין העולם מתקיים - הקדים מידת רחמים ושיתפה למידת הדין.</p>
+<p>מה פירוש "אין העולם מתקיים"? ולמה העולם לא יכול לעמוד בדין? יש לכך פירושים רבים. נראה פירוש אחד שמאיר את הדברים באור חדש לגמרי.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: ברזל, זהב ואוויר ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ברזל, זהב ואוויר</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבנו בחיי, בספר "חובות הלבבות", מתבונן בבריאה: ה' ברא אינסוף דברים, ולא בכמויות שוות. יש הרבה יותר ברזל מזהב, הרבה יותר אבנים מיהלומים.</p>
+<p>ואם כמות הזהב והברזל הייתה שווה? אז הברזל היה יקר הרבה יותר מהזהב - כי משתמשים בו להרבה יותר דברים. הזהב יקר רק משום שהוא נדיר. ויהלום שמתגלגל בכל דרך עפר כבר לא היה קישוט לטבעת.</p>
+<p>העיקרון: <strong>ה' ברא כל דבר לפי הצורך.</strong> מה שהעולם צריך הכי הרבה - אוויר - יש הכי הרבה. אחריו מים, ואחריהם אדמה. כל הבריאה מסודרת לפי סדר הצורך.</p>
+<p>אבל יש פרט מפתיע: ה' לא ברא בדיוק כמה שצריך. יש בעולם אוויר רב יותר ממה שכל בני האדם צריכים לנשימה, ומים רבים יותר ממה שצריך לשתייה ולהשקיה. למה? הרי אין בבריאה דבר לבטלה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: העודף שנברא בגלל הרע ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">העודף שנברא בגלל הרע</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן מתברר עומק המדרש. <strong>מידת הדין</strong> היא בריאה מדויקת: צריך כמות כזו - נברא כמות כזו. אין עודפים, ואין צורך בהם. בעולם שלם ומתוקן זו האמת הגמורה: כל אחד לוקח בדיוק את מה שהוא צריך, ולא חסר לאף אחד.</p>
+<p>אבל בעולם יש רע. ומה הוא הרע? <strong>שאדם לוקח יותר ממה שהוא צריך.</strong> אילו נברא הכול בדיוק, מי שלא היה ראשון בתור לא היה נשאר לו כלום.</p>
+<p>לכן אי אפשר היה לברוא את העולם במידת הדין. וגם לא בחסד גמור, בשפע אינסופי. הוא נברא <strong>ברחמים</strong> - בממוצע: מעט יותר מן הצורך, כך שגם כשיש מי שחוטף, נשאר לאחרים כדי קיומם.</p>
+<p>ומכאן מבט חד על המציאות: אם יש רעב במקום אחד ומחסנים מלאים במקום אחר, זו לא אשמת הבריאה. מבחינת מה שה' ברא, יש די לכולם, ואף יותר.</p>
+<div class="honey-box">🍯 העודף שבעולם הוא מתנת רחמים - הוא קיים כדי שיהיה לנו מה לחלק.</div>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: כשהשתנה טעם הפירות ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כשהשתנה טעם הפירות</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הצמצום של מידת הדין איננו רק בכמות - הוא גם באיכות.</p>
+<p>במשנה בסוף מסכת סוטה מסופר שמיום שחרב בית המקדש ניטל טעם הפירות. חז"ל מספרים גם על פירות בגודל שקשה לנו היום לדמיין, ועל ברכה שהייתה מצויה בכל דבר.</p>
+<p>מה קרה? כשבית המקדש היה קיים, העולם הונהג בשפע - ממידת החסד והרחמים. השפע הזה היה גם בכמות וגם באיכות. מיום החורבן ההנהגה עברה למידת הדין, ומידת הדין היא צמצום - והצמצום נגע גם בכמות וגם בטעם.</p>
+<p>כאן אפשר להבין גם את הקשר בין רוחני לגשמי: לכל דבר בעולם הזה יש שורש בעולמות העליונים. השפע יורד קודם אל השורש הרוחני, ומשם מתורגם לשפע גשמי שאנחנו טועמים בפה.</p>
+<p class="bold-para">כשהשורש מקבל בשפע - גם הפרי מתוק יותר.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: רוב טובה שמקלקל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🧭</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">למה העולם שלנו לא יכול לחיות בקו אחד</h2></div></div>
+<p class="chapter-intro">לא חסד גמור, לא דין גמור, וגם לא אמת גמורה. אז איך בכל זאת מונהג העולם שלנו?</p>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">רוב טובה שמקלקל</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האם העולם שלנו יכול להתנהל רק בחסד, בשפע אינסופי? ברור שכל אחד "מוכן" לקבל. אבל השאלה איננה אם אנחנו מוכנים - השאלה אם אנחנו <strong>מסוגלים</strong>. האם קבלה כזו תביא תיקון או קלקול?</p>
+<p>חז"ל דורשים (ברכות לב ע"א) שרוב הכסף והזהב שהשפיע ה' על ישראל ביציאת מצרים הוא שגרם להם לעשות את העגל. רוב טובה יכול להפוך לסיבה לחטא.</p>
+<p>כך גם בחיים. ילד שמעולם לא סירבו לו, שכל מה שביקש קיבל בנגיעת כפתור - לא פעם הוא הראשון למרוד בהוריו.</p>
+<p>בעולם שמעורב בו שורש של רע, שפע בלי גבול סופו להתהפך לרע. לכן העולם שלנו לא יכול להיות מונהג בקו החסד לבדו.</p>
+<div class="honey-box">🍯 כל אחד יכול לבדוק את זה על עצמו: אילו קיבלתי הכול, מיד, בלי גבול - האם הייתי נעשה אדם טוב יותר?</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: לא דין, וגם לא אמת גמורה ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לא דין, וגם לא אמת גמורה</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>העולם גם לא יכול להתקיים במידת הדין. דין הוא דקדוק מקסימלי, אף טיפה מעבר למה שמגיע. בעולם שיש בו רע, דקדוק כזה לא היה משאיר לו קיום.</p>
+<p>ואולי בקו האמצע, ברחמים? גם זה לא. כי התפארת, כפי שראינו, היא <strong>מידת האמת</strong> - מידה כנגד מידה מדויקת ומאוזנת. אילו היה העולם שלנו עולם של אמת, בלי שום שקר, היה זה מצוין עבור מידת האמת. אבל העולם שלנו, איך לומר בעדינות, איננו מצטיין במיוחד באמת. לכן גם הנהגת האמת הטהורה איננה מתאימה לו.</p>
+<p>אז איך הוא מונהג? לא בקו אחד, אלא <strong>בכל שש הספירות יחד</strong> - בשילוב משתנה של כולן.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: הנהגת המשפט ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הנהגת המשפט</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאן ההבחנה החשובה ביותר. שלוש הספירות העליונות - המוחין - משפיעות חסד ורחמים <strong>בלי שום תלות במעשי האדם</strong>. גם הבינה, שבקו הדין, איננה דין של התחשבנות עם האדם; היא רק צמצום של החסד. על הנהגה כזו אומר הכתוב:</p>
+<blockquote>"הַשֹּׁכֵן אִתָּם בְּתוֹךְ טֻמְאֹתָם" (ויקרא טז, טז)</blockquote>
+<p>ורש"י מפרש: אף על פי שהם טמאים, השכינה ביניהם.</p>
+<p>אבל שש הספירות שונות: הן <strong>קשורות במעשים שלנו</strong>. כשאדם חוטא, הוא מונהג בסוג אחד של מידות; כשהוא צדיק - בסוג אחר. לכן הן נקראות <strong>מידות המשפט</strong>, והעולם שלנו מונהג בהן.</p>
+<p>גם החסד שבתוכן הוא משפט: הוא מתרחב, נותן אפילו יותר ממה שמגיע - אבל רק למי שמגיע לו. הגבורה מדייקת בדיוק לפי המעשים. והתפארת מאזנת, בין לשכר ובין לעונש.</p>
+<p class="bold-para">במוחין יש נתינה שאינה תלויה בנו. בשש הספירות - מה שנעשה לנו קשור למה שאנחנו עושים.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: תפארת נוטה לימין, יסוד נוטה לשמאל ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">תפארת נוטה לימין, יסוד נוטה לשמאל</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שתי ספירות עומדות בקו האמצע בתוך שש הספירות: תפארת ויסוד. שתיהן ממוצע - אבל לא אותו ממוצע.</p>
+<p>ה<strong>תפארת</strong>, אף שהיא ממוצעת בין חסד לגבורה, נוטה יותר אל החסד. ה<strong>יסוד</strong>, אף שהוא ממוצע בין נצח להוד, נוטה יותר אל ההוד.</p>
+<p>כלומר: הרחמים שבלב נוטים לכיוון הנתינה, ואילו הרחמים שבשלב הביצוע נוטים לכיוון הדיוק והחשבון.</p>
+<p>למה זה כך - זה נושא שדורש עיון בפני עצמו. אבל כבר עכשיו כדאי לזכור: גם קו האמצע איננו נקודה אחת קבועה. יש בו תנועה, ויש בו נטייה.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: נצח: דין שבא מאהבה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">צדיק ורע לו, רשע וטוב לו</h2></div></div>
+<p class="chapter-intro">השאלה העתיקה מכולן מקבלת כאן תשובה מפתיעה: לפעמים הרע בא מצד החסד, והטוב בא מצד הדין.</p>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">נצח: דין שבא מאהבה</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש בעולם מציאות של "צדיק ורע לו". חז"ל מסבירים: הצדיק עשה הרבה מצוות, אבל גם כמה עבירות. ה' מעניש אותו עליהן כבר בעולם הזה, כדי לנקות אותו, וכך יוכל לקבל את כל שכרו בעולם הבא.</p>
+<p>נתבונן: העונש עצמו - דין או חסד? ברור שהוא דין. אבל <strong>זה שמביאים אותו עכשיו</strong> - זה חסד. כי ה' אוהב את הצדיק ורוצה להיטיב לו באחריתו.</p>
+<p>זו <strong>מידת הנצח</strong>: היא בקו החסד, אבל מעורב בה דין. העונש נוצר ממידת הדין, אבל הוא נשלח בצינור של חסד.</p>
+<p class="bold-para">הנצח הוא חסד שמתבטא דווקא על ידי הדין.</p>
+<div class="honey-box">🍯 לא כל קושי הוא סימן לריחוק. לפעמים הוא בדיוק להפך - ניקוי עכשיו, כדי שהשכר יישאר שלם.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: רק אתכם ידעתי ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">רק אתכם ידעתי</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך מתנהג ה' עם עם ישראל:</p>
+<blockquote>"רַק אֶתְכֶם יָדַעְתִּי מִכֹּל מִשְׁפְּחוֹת הָאֲדָמָה עַל כֵּן אֶפְקֹד עֲלֵיכֶם אֵת כָּל עֲוֹנֹתֵיכֶם" (עמוס ג, ב)</blockquote>
+<p>מי שקורא את התנ"ך רואה שאצל ישראל השכר והעונש פועלים כמו מאזניים: חוטאים - ומיד עונש. אצל שאר העמים לא כך. יש עמים שחוטאים זמן רב בלי שייענשו. למה? כי אצלם העונש בא ממידת הדין, ומידת הדין מחכה "עד שתתמלא סאתם" - ואז החשבון כולו נגבה בבת אחת.</p>
+<p>אצל ישראל - "רק אתכם ידעתי". אותם ה' אוהב, ולכן הוא לא נותן לחטא להצטבר עד שיחייב כליה. הוא גומר את החשבון מיד, מעט בכל פעם. העונש הוא דין, אבל הוא נשלח בצינור של חסד.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: כשאבא מעניש ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כשאבא מעניש</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש הבדל עצום בין זר שמכה ילד לבין אב שמעניש את בנו.</p>
+<p>זר שמכה איננו מרחם. הוא לא חושב איפה המכה תיפול ומה היא תעשה. אבא, כשהוא חייב להעניש, מחשב כל תנועה: שהעונש לא יפגע יותר מדי, שלא יזיק, שיחנך ולא ישבור. בתוך העונש עצמו יש אהבה.</p>
+<p>כך בדיוק מתנהג ה' עם ישראל. העונש הוא אמיתי - אבל הוא מגיע מאבא. הוא מדוד, מכוון, ונועד לטובת הבן.</p>
+<p class="bold-para">כשהעונש בא מאבא, האהבה נמצאת בתוך העונש עצמו.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: הוד: טובה שבאה מצד הדין ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הוד: טובה שבאה מצד הדין</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מידת ההוד היא בדיוק ההפך. יש בעולם מציאות של "רשע וטוב לו". חז"ל מסבירים: לרשע יש הרבה יותר עבירות ממצוות. אבל גם על המעט שעשה, ה' לא יקפח את שכרו. לכן הוא נותן לו את השכר כבר עכשיו, בעולם הזה - וכך, בסוף, לא נשאר לו אלא חשבון העבירות.</p>
+<p>השכר הזה ודאי טובה, שפע. אבל הוא לא בא מצד החסד - הוא בא <strong>מצד הדין</strong>, "מסטרא דשמאלא". נותנים לו עכשיו את הטוב כדי לסגור את החשבון.</p>
+<p>מכאן הביטוי העממי "גם ההצלחה היא מעשה שטן": יש הצלחות שהן באמת הצלחות, אבל סופן לרעת האדם, כי הן באות לגמור איתו את החשבון.</p>
+<div class="honey-box">🍯 לא כל טובה היא באמת טובה, ולא כל צער הוא באמת רע. השאלה איננה רק מה קיבלתי - אלא מאיזה צד זה הגיע.</div>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: כל ספירה כלולה מכולן ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כל ספירה כלולה מכולן</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך ייתכן שהנצח, שהוא בקו החסד, יביא עונש? ואיך ההוד, שבקו הדין, מביא שכר?</p>
+<p>התשובה: אין ספירה שעומדת לבדה. בתוך הנצח יש <strong>חסד שבנצח</strong>, <strong>גבורה שבנצח</strong>, <strong>תפארת שבנצח</strong>, <strong>נצח שבנצח</strong>, <strong>הוד שבנצח</strong>, <strong>יסוד שבנצח</strong> ו<strong>מלכות שבנצח</strong>. כל מידה בנויה מחלקים של כל שאר המידות, אלא שיש בה נטייה ברורה לכיוון אחד.</p>
+<p>לכן הנצח יכול להיות גם הכלי שמבצע דבר ששורשו בצד הדין, וההוד יכול לשמש צינור לטובה.</p>
+<p>וכדאי להוסיף זהירות חשובה: על אדם פרטי קשה מאוד לדבר. איך נדע בדיוק כמה מצוות יש לו וכמה עבירות? מי ישקול את זה במאזניים? המושגים האלה עוזרים להבין את דרכי ההנהגה בכלל - לא לשפוט אדם מסוים.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: גילוי מלכות שמים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🏠</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">מלכות: השכינה בתוכנו</h2></div></div>
+<p class="chapter-intro">הספירה האחרונה היא גם התכלית של כולן: שמלכות שמים תיראה כאן, בעולם הגשמי.</p>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גילוי מלכות שמים</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה פירוש <strong>מידת המלכות</strong>? התגלות מלכות שמים בעולם. זו התכלית של כל הבריאה: שהמלכות האלוקית תיראה גם בעולם הגשמי.</p>
+<p>כשאיננו מרגישים את ההנהגה האלוקית, כשדרכי ה' נעלמות מאיתנו - זה "הסתר פנים", ומלכות שמים איננה ניכרת. כשאנחנו כן רואים שהעולם מונהג דרך הספירות, כשאנחנו מרגישים שיש כאן מלך - זו מידת המלכות.</p>
+<p>זו גם <strong>השכינה</strong>. "שכינה" מלשון "שוכן": ההרגשה שה' שוכן בתוכנו. לכן המשכן נקרא כך - מקום שבו אפשר היה להרגיש בבירור שהאלוקות שוכנת בתוך העולם שלנו.</p>
+<p class="bold-para">המלכות היא הרגע שבו ההנהגה הנסתרת נעשית מורגשת.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: גשר בשני הכיוונים ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גשר בשני הכיוונים</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למידת המלכות יש תפקיד כפול, והיא נקראת לכן "דו-סטרית" - פועלת בשני כיוונים.</p>
+<p><strong>כיוון אחד - מלמעלה למטה.</strong> המלכות מתרגמת את השורשים הרוחניים של שש הספירות למציאות גשמית. דרכה אנחנו רואים, במה שקורה בפועל בעולם, את ההנהגה האלוקית.</p>
+<p><strong>כיוון שני - מלמטה למעלה.</strong> הנהגת המשפט תלויה במעשים שלנו. אבל המעשים שלנו גשמיים - אנחנו אוכלים, מדברים, נותנים. המלכות היא שהופכת את המצוות ואת העבירות הגשמיות למשהו בעל משמעות רוחנית, וכך הן משפיעות על הספירות שמעליה.</p>
+<p>איך בדיוק מעשה גשמי מקבל משמעות רוחנית, ואיך שורש רוחני הופך למציאות גשמית - זו שאלה עמוקה שדורשת עיון בפני עצמה.</p>
+<div class="honey-box">🍯 כל מעשה קטן שלנו כאן למטה עולה דרך המלכות ומשפיע על כל ההנהגה שלמעלה.</div>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: חסד שבא ממידת הדין ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חסד שבא ממידת הדין</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומה עם אדם שכל חייו, מתחילתם ועד סופם, מקבל רק טוב? האם הוא מונהג רק בקו הימין?</p>
+<p>כדי להבין, נתרגם את המילה "תיקון" למשהו מוחשי: <strong>תיקון פירושו ניסיון.</strong> אם נכשלתי בדבר מסוים, מעמידים אותי שוב באותו ניסיון. אם הפעם אני עומד בו - תיקנתי את מה שלא עמדתי בו קודם. כמו מבחן שנכשלים בו וניגשים אליו שוב.</p>
+<p>נניח שבגלגול קודם קיבל אדם הרבה טוב, והטוב הזה שימש אותו לחטא. כשהוא חוזר לעולם, נותנים לו שוב טוב - כדי לראות איך ישתמש בו הפעם. כל חייו נראים כמו שפע של קו הימין.</p>
+<p>אבל זה חסד שבא ממידת הדין. שורת הדין מחייבת לתת לו את הטוב - לא בתור שכר, אלא בתור ניסיון חוזר.</p>
+<p class="bold-para">לפעמים השפע עצמו הוא המבחן. השאלה איננה כמה קיבלנו, אלא מה נעשה בזה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
