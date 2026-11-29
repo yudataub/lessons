@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌾 שנת השמיטה: מתנה, לא בעיה</title>
+<meta name="description" content="למה התורה מחמירה כל כך בשמיטה, איך היא מזכירה לנו שהארץ שייכת לבורא העולם ושאנחנו אורחים בארמונו, ומה כל אחד יכול לקחת ממנה לחייו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · הרב יהודה טאוב · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🌾 שנת השמיטה: מתנה, לא בעיה</h1>
+  <p class="hero-subtitle">למה התורה מחמירה כל כך בשמיטה, איך היא מזכירה לנו שהארץ שייכת לבורא העולם ושאנחנו אורחים בארמונו, ומה כל אחד יכול לקחת ממנה לחייו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-10 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/7B5MGJktkHY" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🎁 מצווה כמתנה</a><ul class="toc-stories"><li><a href="#story-1">&quot;המכון לפתרון בעיות ההלכה&quot;</a></li><li><a href="#story-2">שעה של חדשות, שעה של תורה</a></li><li><a href="#story-3">מי מוותר על שנת שבתון?</a></li><li><a href="#story-4">שדה הדלעת</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🌳 כבר עכשיו מרגישים את השמיטה</a><ul class="toc-stories"><li><a href="#story-5">ט״ו באב: היום האחרון לנטיעה</a></li><li><a href="#story-6">לכל גידול הזמן שלו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">⚖️ שמיטה והגלות</a><ul class="toc-stories"><li><a href="#story-7">ברשימה אחת עם שלוש העבירות החמורות</a></li><li><a href="#story-8">שבעים שנה כנגד שבעים שמיטות</a></li><li><a href="#story-9">לאמת יש המשך</a></li><li><a href="#story-10">עונש, או משהו אחר?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🍇 לפני הברכה ואחרי הברכה</a><ul class="toc-stories"><li><a href="#story-11">לה&#x27; הארץ, והארץ נתן לבני אדם</a></li><li><a href="#story-12">התאנה והזקן שבחלום</a></li><li><a href="#story-13">&quot;לא בראו אלא לכבודו&quot;</a></li><li><a href="#story-14">ים כנרת וים המלח</a></li><li><a href="#story-15">שני סוגי אורחים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🏰 טעם השמיטה: הארץ שלי</a><ul class="toc-stories"><li><a href="#story-16">&quot;כדי שתדעו שהארץ שלי היא&quot;</a></li><li><a href="#story-17">שנה של &quot;זה לא שלי&quot;</a></li><li><a href="#story-18">אורח שאומר &quot;הבית שלי&quot;</a></li><li><a href="#story-19">ומה עושים בפועל?</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🎁</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מצווה כמתנה</h2></div></div>
+<p class="chapter-intro">לפני שנכנסים להלכות, צריך לשאול איך ניגשים לתורה ולמצוות: כבעיה שצריך לפתור, או כברכה.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;המכון לפתרון בעיות ההלכה&quot;</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש אנשים שההלכה אצלם היא בעיה. הם רוצים לחיות את חייהם כרצונם, וההלכה מפריעה, ולכן הם מחפשים לכל דבר "פתרון". הדוגמה המוכרת: תפילת שחרית. במקום להרגיש איזו זכות יש לעמוד בבוקר לפני מי שיכול לפתור את כל הבעיות, יש מי שמרגיש שהתפילה היא עול, ומחפש איך לסיים אותה בעשרים דקות.</p>
+<p>הכול תלוי באיך אדם ניגש. התורה אומרת:</p>
+<blockquote>ראה אנכי נתן לפניכם היום ברכה וקללה. את הברכה אשר תשמעו... והקללה אם לא תשמעו.</blockquote>
+<p>האור החיים שם לב לשינוי הלשון: על הקללה כתוב "<strong>אם</strong> לא תשמעו", ועל הברכה "<strong>אשר</strong> תשמעו". הוא מבאר שהשמיעה לדבר ה' איננה רק הסיבה לברכה; <strong>השמיעה עצמה היא הברכה</strong>.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: שעה של חדשות, שעה של תורה ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שעה של חדשות, שעה של תורה</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דמיינו אדם שיושב בערב בשיעור תורה וחושב: "עוד שעה, ואני כבר רוצה ללכת הביתה". ומה מחכה לו בבית? המהדורה של שמונה בערב, שמראה לו בצבעים את כל הצרות שקרו היום, מי חלה, מי נפצע, מה רע בעולם. אחרי חצי שעה כזו הוא קם עצוב ומדוכא.</p>
+<p>לעומת זאת, מי שבא לשיעור תורה, מתדבק בחיים עצמם:</p>
+<blockquote>ואתם הדבקים בה' אלקיכם חיים כלכם היום.</blockquote>
+<p>הוא יוצא אחרי שעה מרומם ושמח. לא "תקעו אותו" לשעה; <strong>נתנו לו חיים</strong> לשעה.</p>
+<div class="honey-box">🍯 "כי הם חיינו ואורך ימינו": מי שלומד תורה מרגיש שיש בשביל מה לחיות, וזה ניכר בכל חייו.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: מי מוותר על שנת שבתון? ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מי מוותר על שנת שבתון?</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם לשמיטה יש מי שמצא "פתרון": מוכרים את הקרקע לגוי, וכאילו נגמרה הבעיה. השאלה ההלכתית אם המכירה מועילה היא נושא בפני עצמו. אבל גם אם מועילה, מה עשה מי שמכר? <strong>ברח</strong> מן המצווה.</p>
+<p>מורים מקבלים שנת שבתון. האם יש מורה שימכור את שנת השבתון שלו? ודאי שלא. זו מתנה.</p>
+<p>כך צריך לראות את השביעית: אלוקים נותן לך שנה שלמה שבה אינך עובד את האדמה, ומבטיח שהפרנסה תבוא ממנו. ויש ארגונים שדואגים לחקלאים שומרי שמיטה לשנה של שיעורים, הרצאות ולימוד, כמו שנת שבתון אמיתית. בשמיטה הקודמת שמרו כשליש מן השדות בארץ על השביעית, והשאיפה עכשיו להגיע לרוב.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: שדה הדלעת ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שדה הדלעת</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בדורות האחרונים יש סיפורים רבים על יהודים ששמרו שמיטה ובורא העולם עזר להם בדרכים מופלאות.</p>
+<p>חקלאי אחד שמר שמיטה, וכשנגמרה השנה פנה למשרד החקלאות לקנות זרעים. כולם כבר לקחו את שלהם, ונשארו במחסן רק זרעי דלעת. לקח את כולם וזרע שדה שלם, אף שלא הבין מי יקנה כמות כזאת של דלעת.</p>
+<p>כעבור כמה חודשים התקשרו אליו: באירופה פרץ חורף קשה במיוחד, וכולם מחפשים דלעת למרק חם. רוצים לקנות את כל היבול במחיר גבוה פי כמה. שיירות של משאיות יצאו מן השדה לשדה התעופה, והדלעת נחטפה באירופה. מאותו יבול זכה לפרנסה שנים רבות.</p>
+<blockquote>וצויתי את ברכתי לכם בשנה הששית.</blockquote>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: ט״ו באב: היום האחרון לנטיעה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🌳</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">כבר עכשיו מרגישים את השמיטה</h2></div></div>
+<p class="chapter-intro">השמיטה מתחילה לפני ראש השנה. בארץ ישראל של היום כל חקלאי מרגיש את זה.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ט״ו באב: היום האחרון לנטיעה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ט״ו באב בשנה השישית הוא היום האחרון שבו נוטעים עצי פרי לקראת שנת השמיטה. במקומות רבים רצו לנטוע עד הרגע האחרון.</p>
+<p>כאן מרגישים מה זו ארץ שההלכה חיה בה: זה לא רק כתוב בספרים, כל חקלאי יודע את זה על בשרו. לכל עץ במטעים יש כמעט "תעודת זהות", ועל עץ פרי שנוטע אחרי ט״ו באב בשנה הזאת מחייבים לעקור אותו.</p>
+<p>למה דווקא ט״ו באב, אף שהשמיטה עוד לא התחילה? יש לזה טעם מעניין בהלכות נטיעה, שקשור לזמן ההשרשה של העץ ולשנות הערלה. זה נושא שראוי ללימוד בפני עצמו.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: לכל גידול הזמן שלו ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לכל גידול הזמן שלו</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ט״ו באב נוגע לעצי פרי. לגידולים אחרים יש זמנים אחרים: תבואה, קטניות, ירקות ופרחים, ולכל אחד מהם הזמן האחרון שבו זורעים או שותלים לפני השמיטה. גם בשאלות של עציצים, גינה בבית, צמח בתוך הבית או מחוץ לו, יש פרטים רבים.</p>
+<p>כאן הכלל פשוט: לא מנחשים. מי שיש לו גינה או עציצים, שואל רב או פונה לאחד ממכוני ההלכה שעוסקים בשמיטה. הם עונים בפירוט ובאהבה.</p>
+<div class="honey-box">🍯 השמיטה איננה רק לחקלאים. כל מי שיש לו עציץ במרפסת פוגש אותה.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: ברשימה אחת עם שלוש העבירות החמורות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">שמיטה והגלות</h2></div></div>
+<p class="chapter-intro">המשנה מונה את השמיטה ברשימה אחת עם העבירות החמורות ביותר. למה?</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ברשימה אחת עם שלוש העבירות החמורות</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כולם מכירים את שלוש העבירות שבגללן חרב בית ראשון: עבודה זרה, גילוי עריות ושפיכות דמים. אבל המשנה במסכת אבות מוסיפה עוד דבר:</p>
+<blockquote>גלות באה לעולם על עובדי עבודה זרה, ועל גלוי עריות, ועל שפיכות דמים, ועל השמטת הארץ.</blockquote>
+<p>השמיטה עומדת באותה רשימה. ומכאן שהשמיטה חמורה מאוד, ומצריכה זהירות גדולה.</p>
+<p>ויש מי שראו בזה הסבר לדברים שקשה להבין: כאשר מוכרים את הקרקע לגוי כדי להימנע מן השמיטה, אולי זה עצמו גורם לכך שבמקומות אחרים ניטלת הקרקע מאיתנו. בדורנו ראינו יישובים יפים בארץ ישראל שנעקרו, ויש רבנים שתלו זאת בחיזוק השמיטה שנדרש מאיתנו.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: שבעים שנה כנגד שבעים שמיטות ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שבעים שנה כנגד שבעים שמיטות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מנין המשנה יודעת שהגלות באה בגלל השמיטה? מן התוכחה שבפרשת בחוקותי:</p>
+<blockquote>אז תרצה הארץ את שבתתיה.</blockquote>
+<p>בית ראשון חרב, וישראל גלו לבבל. כמה זמן? שבעים שנה בלבד, ובית שני נבנה. כל כך קצר, שעוד היו אנשים שזכו לראות את שני הבתים.</p>
+<p>ולמה דווקא שבעים? כנגד <strong>שבעים שמיטות</strong> שלא נשמרו. שבעים כפול שבע הם ארבע מאות ותשעים שנה שבהן לא שמרו כראוי את השמיטה, ועל כל שמיטה שלא נשמרה, שנה אחת של גלות. הארץ "קיבלה" את השבתות שלה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: לאמת יש המשך ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לאמת יש המשך</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מעשה בבית כנסת רפורמי בארצות הברית שחגג מאה שנה. רצו להביא לחגיגה נכד של אחד המייסדים, שיספר שסבו התפלל שם. חיפשו, ולא מצאו אף אחד שנשאר יהודי. הנכדים כולם התבוללו.</p>
+<p>לשקר אין רגליים. יהדות שהומצאה לפי הרצון לא החזיקה מעמד אפילו שלושה דורות. לעומת זאת, בבית כנסת שבו לומדים תורה ומקיימים מצוות יושבים סבא, אבא ונכד זה לצד זה, ושלושת הדורות ממשיכים יחד.</p>
+<p><strong>לאמת יש המשך.</strong> כמו בית ראשון ובית שני: הגלות הייתה קצרה, והאמת חזרה ונבנתה.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: עונש, או משהו אחר? ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">עונש, או משהו אחר?</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועדיין צריך להבין: למה החמירה התורה כל כך בשמיטה, עד שהיא עומדת לצד העבירות החמורות ביותר? וזו גם הסיבה שמשקיעים מאמצים כה גדולים לשכנע כמה שיותר חקלאים לשמור שביעית, אפילו חקלאים שאינם שומרים מצוות אחרות. השמיטה נוגעת לכולנו, כי היא שומרת על הארץ שלנו.</p>
+<p>יש מי שמבאר הבדל יסודי: בשלוש העבירות החמורות הגלות היא <strong>עונש</strong> על העבירה. בשמיטה הגלות היא דבר אחר, תוצאה טבעית של מה שקרה. כדי להבין את זה צריך להבין קודם מה השמיטה מלמדת.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: לה&#x27; הארץ, והארץ נתן לבני אדם ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🍇</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">לפני הברכה ואחרי הברכה</h2></div></div>
+<p class="chapter-intro">השמיטה עוסקת בשאלה: של מי העולם? חז״ל שואלים את אותה שאלה על כל פרי שאנחנו אוכלים.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לה&#x27; הארץ, והארץ נתן לבני אדם</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת ברכות מביאה שני פסוקים שסותרים זה את זה. פסוק אחד אומר:</p>
+<blockquote>לה' הארץ ומלואה.</blockquote>
+<p>ופסוק אחר אומר:</p>
+<blockquote>השמים שמים לה' והארץ נתן לבני אדם.</blockquote>
+<p>של מי הארץ? התשובה: לא קשה. כאן <strong>קודם ברכה</strong>, וכאן <strong>לאחר ברכה</strong>. לפני שאדם בירך, הכול שייך לבורא העולם. אחרי שבירך, הכול ניתן לו.</p>
+<p>ולכן אומרים חז״ל שמי שנהנה מן העולם הזה בלא ברכה, כאילו גזל את הקדוש ברוך הוא. הוא לקח דבר שעדיין לא ניתן לו.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: התאנה והזקן שבחלום ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">התאנה והזקן שבחלום</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יהודה פתיה, מגדולי המקובלים בבבל ובירושלים לפני כמאה שנה, כתב ספר בשם "רוחות מספרות", ובו סיפורים על נשמות ותיקוניהן.</p>
+<p>באה אליו פעם אישה וסיפרה: אכלה תאנה, ונרדמה. בא אליה בחלום זקן ואמר: "תודה רבה לך, העלית אותי מדרגת צומח. אבל חבל, אילו בירכת כראוי, היית מעלה אותי הרבה יותר". שאל אותה הרב: "איזו ברכה בירכת על התאנה?" אמרה: "בורא פרי האדמה".</p>
+<p>אמר הרב: עכשיו אני מבין. נשמה הייתה מגולגלת בתאנה. הברכה העלתה אותה, אבל לא עד הסוף, כי הברכה הנכונה היא "בורא פרי העץ".</p>
+<div class="honey-box">🍯 אינך יודע כמה דברים אתה מתקן בברכה אחת שאתה מברך מכל הלב.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: &quot;לא בראו אלא לכבודו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;לא בראו אלא לכבודו&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז״ל אומרים במסכת אבות:</p>
+<blockquote>כל מה שברא הקדוש ברוך הוא בעולמו, לא בראו אלא לכבודו.</blockquote>
+<p>כל דבר שבורא העולם ברא נועד שנגלה בו את היופי ואת הגדולה שלו. כשאדם מודה לה' על המזון, הוא מכיר שהכול בא מידו, ואז האוכל הופך לחלק מעבודת ה'.</p>
+<p>ולא רק במזון. בכל דבר שאדם נהנה ממנו, בנוף של ארץ ישראל, בים, בהרים, הוא יכול לראות את כבוד שמים. ולכן תיקנו חז״ל ברכות גם על מראות: הרואה את הים מברך "עושה מעשה בראשית". אבל על ים המלח יש פוסקים שכתבו שאין מברכים, מפני שהוא מקום של פורענות, מקום מהפכת סדום.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: ים כנרת וים המלח ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ים כנרת וים המלח</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ים המלח הוא מקום מופלא. אי אפשר לטבוע בו, צפים על המים בשקט, והמים מרפאים פצעים מהר יותר מכל משחה. ובכל זאת שום דבר אינו חי בו. מי שנבהל שם ממדוזה ישמע מיד: "אין סיכוי, בים הזה אין דבר חי".</p>
+<p>למה? כל ים מקבל מים ומוציא מים. הכנרת מקבלת מן הירדן ומוציאה אותו הלאה, והיא מתוקה ומלאה חיים. ים המלח מקבל את מי הירדן, אבל אין לו יציאה. הכול נכנס ונשאר, ולכן הוא מר ומת.</p>
+<p>זה מוסר השכל לחיים: אדם שרק מקבל, שכל היום חושב מה מגיעה לו ומה חייבים לו, הוא כמו ים המוות. אדם שמקבל ונותן הלאה הוא כמו הכנרת, מלא חיים ומתיקות.</p>
+<p class="bold-para">מי שרוצה שחייו יהיו מתוקים, צריך להיות כנרת.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: שני סוגי אורחים ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שני סוגי אורחים</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לראות את זה בעיניים. מי שמשכיר דירת נופש פוגש שני סוגי אורחים. יש שמגיעים עם רשימת תלונות: המחיר יקר, הדירה לא מספיק נקייה, לא קיבלנו מספיק. בסוף הם עוזבים דירה מלוכלכת, כי "שילמנו, מגיע לנו". ומה הם מספרים? שלא נהנו אפילו רגע.</p>
+<p>ויש אורחים אחרים. הם מודים, משאירים את הדירה נקייה ומסודרת כמו שקיבלו, ולפעמים אפילו מוסיפים משהו על המחיר. והם מספרים כמה נהנו, כמה היה יפה.</p>
+<p>הפלא הוא שדווקא מי שחשב כל הזמן מה מגיע לו לא נהנה, ומי שחשב איך לתת, נהנה מכל רגע.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: &quot;כדי שתדעו שהארץ שלי היא&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🏰</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">טעם השמיטה: הארץ שלי</h2></div></div>
+<p class="chapter-intro">עכשיו מגיעים לעיקר: למה ציוותה התורה על השמיטה, ולמה מי שאינו שומר אותה מאבד את הארץ.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;כדי שתדעו שהארץ שלי היא&quot;</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת סנהדרין מבארת את טעם מצוות השביעית:</p>
+<blockquote>אמר להם הקדוש ברוך הוא לישראל: זרעו שש והשמיטו שבע, כדי שתדעו שהארץ שלי היא.</blockquote>
+<p>ארץ ישראל איננה שייכת לנו. היא <strong>מתנת אהבה</strong> מבורא העולם, ואנחנו צריכים להכיר לו טובה עליה. כולנו אורחים בעולמו, ומי שגר בארץ ישראל זוכה שמלך המלכים מארח אותו בתוך ארמונו ממש.</p>
+<p>מכל העולם כולו בחר ה' ארץ אחת להיות ארמונו, והגרים בה זוכים להיות קרובים אליו. שנת השמיטה נועדה להזכיר לנו את זה, ולהודות על הזכות.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: שנה של &quot;זה לא שלי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שנה של &quot;זה לא שלי&quot;</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך נזכרים בזה? שנה שלמה לא זורעים, לא חורשים, לא קוצרים ולא עובדים את האדמה, אלא רק במה שנחוץ כדי לקיים את מה שכבר גדל. אדם עומד מול השדה שלו ואומר: השנה זה לא שלי.</p>
+<p>והארץ הזאת ניכר עליה שהיא ארמונו של מלך. אנחנו רואים כמה אויבים קמים עלינו ובורא העולם מציל אותנו. ובגשמיות: ארץ זבת חלב ודבש. ארץ קטנה כל כך, והיא מהיצרניות הגדולות בעולם של תמרי מג'הול. נוסעים לים המלח ורואים את מטעי התמרים לאורך הדרך, ולא מאמינים.</p>
+<blockquote>ארץ אשר ה' אלקיך דרש אתה תמיד, עיני ה' אלקיך בה מרשית השנה ועד אחרית שנה.</blockquote>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: אורח שאומר &quot;הבית שלי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אורח שאומר &quot;הבית שלי&quot;</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו מובן למה בגלל השמיטה גולים מן הארץ.</p>
+<p>מי שמשכיר דירה מציץ מדי פעם לראות שהאורחים מתנהגים כראוי. ואם אורח מתחיל לומר: "כאן אני עושה מה שאני רוצה, זה הבית שלי", בעל הבית לא יחכה עד מחר. באותו יום יבקש ממנו לצאת. אורח שמרגיש שהבית שלו הוא אורח מסוכן.</p>
+<p>לעומת זאת, אורח שמתנהג כאורח, שומר על הבית ומכיר טובה, לו בעל הבית אומר: "תבוא גם בשנה הבאה".</p>
+<p>זו לשון התורה עצמה בפרשת השמיטה והיובל:</p>
+<blockquote>כי לי הארץ, כי גרים ותושבים אתם עמדי.</blockquote>
+<div class="honey-box">🍯 כשאנחנו שומרים שמיטה, אנחנו אומרים: הארץ של ה', ואנחנו אורחיו. ואורח כזה בעל הבית רוצה להשאיר.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: ומה עושים בפועל? ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ומה עושים בפועל?</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כאשר עובדים בשמיטה, או מוכרים את הקרקע כדי לא לשמור אותה, אנחנו אומרים בלי מילים: הארץ שלנו. ואז, חלילה, אנחנו מאבדים את הזכות לגור בארץ הקודש. זה ההבדל שראינו: הגלות שבאה על השמיטה איננה רק עונש, אלא התוצאה הטבעית של אורח ששכח שהוא אורח.</p>
+<p>הפתרון הטוב ביותר: <strong>לשמור שמיטה</strong>. אף פוסק לא אמר שהמכירה היא הידור. היתר המכירה נועד למי שלא ישמור בכל מקרה, וכמו שכתב הרב עובדיה יוסף: עדיף שחקלאי שאינו שומר מצוות יעבוד בהיתר מכירה מאשר יעבור על איסור. אבל מי שיכול לשמור, אין דבר טוב מזה. ולצרכנים יש היום דרכים לחזק את השומרים, כמו מנוי לאוצר בית דין, שדרכו הפירות מגיעים בקדושת שביעית.</p>
+<p>העיקר לזכור את המטרה: לדעת שהארץ שייכת לקדוש ברוך הוא. וכשאנחנו יודעים את זה, הוא רוצה לתת לנו להמשיך לגור בה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
