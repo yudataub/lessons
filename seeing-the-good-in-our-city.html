@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏡 העיירה שבתוכך: כוחה של ראיית הטוב</title>
+<meta name="description" content="למה מי שמספר טוב נעשה בעצמו טוב, מה למדנו מהמן הרע ומהלשון הרע, ואיך סיפורי הטוב של כפר אתא – המוכתר החסידי והמכתב שאיש לא הכיר – יכולים לשנות את העיר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏡 העיירה שבתוכך: כוחה של ראיית הטוב</h1>
+  <p class="hero-subtitle">למה מי שמספר טוב נעשה בעצמו טוב, מה למדנו מהמן הרע ומהלשון הרע, ואיך סיפורי הטוב של כפר אתא – המוכתר החסידי והמכתב שאיש לא הכיר – יכולים לשנות את העיר.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-13 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/6FE15dz-UEI" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🏘️ שני בחורים מאותה עיירה</a><ul class="toc-stories"><li><a href="#story-1">אותו חינוך, שתי תוצאות</a></li><li><a href="#story-2">מה סיפר הצדיק</a></li><li><a href="#story-3">מה סיפר הרשע</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🎶 מי שמשבח – משתבח</a><ul class="toc-stories"><li><a href="#story-4">להשתבח, לא לשבח</a></li><li><a href="#story-5">למה קוראים לו נבל</a></li><li><a href="#story-6">הללו – ותהיו מהוללים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">👑 המן הרע: כשהרע נעשה שם</a><ul class="toc-stories"><li><a href="#story-7">איש צר ואויב – המן הרע הזה</a></li><li><a href="#story-8">השכן הרע</a></li><li><a href="#story-9">שבת היום, פסח היום</a></li><li><a href="#story-10">תעמולה של שנים</a></li><li><a href="#story-11">וכל זה איננו שוה לי</a></li><li><a href="#story-12">הנקודה השחורה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">👅 לשון של אדם רע</a><ul class="toc-stories"><li><a href="#story-13">למה לא &quot;לשון רעה&quot;</a></li><li><a href="#story-14">מדבר רע – נעשה רע</a></li><li><a href="#story-15">וראה בטוב ירושלים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">📜 הסיפורים שלא מספרים על העיר</a><ul class="toc-stories"><li><a href="#story-16">מפעלים של בדים, ולא של רוח</a></li><li><a href="#story-17">למה זה כל כך חשוב</a></li><li><a href="#story-18">סיפור על דלת פתוחה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🏠 המוכתר החסידי של כפר אתא</a><ul class="toc-stories"><li><a href="#story-19">הבית של המוכתר</a></li><li><a href="#story-20">המכתב של הרב מנדלסון</a></li><li><a href="#story-21">רבותיו הקדושים</a></li><li><a href="#story-22">הבית שניתן לתורה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🗺️ איך נקנתה האדמה</a><ul class="toc-stories"><li><a href="#story-23">עד 1840 – אדמה סגורה</a></li><li><a href="#story-24">גואל האדמה</a></li><li><a href="#story-25">תשעים ותשעה אחוז</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🏘️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שני בחורים מאותה עיירה</h2></div></div>
+<p class="chapter-intro">משל ישן שפותח את הכול: שני אנשים שגדלו באותו מקום בדיוק, ויצאו הפוכים לגמרי.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אותו חינוך, שתי תוצאות</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היה או לא היה – אבל כך מספרים: בעיירה אחת בחוץ לארץ גדלו שני בחורים, דומים זה לזה כמו שני השעירים של יום הכיפורים. אותה עיירה, אותה ישיבה, אותו מלמד, אותם חברים. הכול היה זהה. ובכל זאת, כשגדלו – אחד יצא צדיק, והשני יצא רשע.</p>
+<p>אנשי העיירה לא הבינו. איך ייתכן? אותו חינוך, אותו מורה, אותו בית ספר – ושתי תוצאות הפוכות? הלכו אל אדם חכם וביקשו ממנו שיסביר להם את הפלא.</p>
+<p>החכם חשב רגע ואמר: "לכו ובקשו מכל אחד מהם שיספר לכם על העיירה שבה גדל".</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מה סיפר הצדיק ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה סיפר הצדיק</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ניגשו קודם אל הצדיק. "ספר לנו על העיירה שלך". מיד אורו עיניו, והוא פתח את פיו בשבחה: איזו עיירה נפלאה! החזן התפלל תפילות מעומק הלב – כשהגיע ל"מודים" ירדו לו דמעות. הגבאי היה ישר כמו סרגל. הרב שלט בכל הש״ס והפוסקים עד שכולם השתוממו. וכך המשיך ושיבח את כולם, אחד אחד, כבעלי מידות טובות ויראי שמיים.</p>
+<p>נגמרה הרשימה – והוא עוד רצה להוסיף.</p>
+<p class="bold-para">הצדיק ראה בעיירה שלו עיירה של צדיקים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: מה סיפר הרשע ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה סיפר הרשע</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עברו אל השני. "ספר לנו איך הייתה העיירה שבה למדת וגדלת". גם הוא לא היסס: החזן? ידע את מילות התפילה, אבל הכול אצלו הפוך – במקום לשיר הוא בוכה, ובמקום לבכות הוא שר. הגבאי? מדקדק בכל דבר קטן, טיפוס מרובע שלא יודע לעגל פינות. הרב? נכון, שלט בש״ס, אבל למדן גדול הוא לא היה – רק הלכה והלכה והלכה, בלי פלפולים.</p>
+<p>חזרו אל החכם וסיפרו לו. אמר להם: "מה אתם שואלים? הם בכלל לא גדלו באותה עיירה! הראשון גדל בעיירה של מידות טובות – וזה מה שעשה אותו צדיק. השני גדל בעיירה של חסרונות ומידות רעות – וזה מה שעשה אותו רשע".</p>
+<div class="honey-box">🍯 העיירה עצמה לא משנה. משנה איך אתה מסתכל עליה – כי מה שאתה רואה, זה מה שאתה נעשה.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: להשתבח, לא לשבח ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🎶</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מי שמשבח – משתבח</h2></div></div>
+<p class="chapter-intro">מה שאדם מספר ורואה משפיע קודם כול לא על אחרים, אלא עליו עצמו. גדולי החסידות והמוסר מצאו את זה בתוך מילים שאנחנו אומרים כל יום.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">להשתבח, לא לשבח</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתפילת שחרית אנחנו אומרים: "להודות לשם קדשך, להשתבח בתהלתך". האמרי אמת מגור היה שואל: למה "להשתבח"? היה צריך לומר "לשבח". "להשתבח" זה לשון שבה אדם פועל על עצמו – כמו להתלבש, להתרחץ.</p>
+<p>ותשובתו: כשאדם מודה ומשבח את בורא עולם, חוץ ממה שהוא נותן כביכול לבורא עולם – הוא משביח את עצמו. השבח עושה אותו אדם טוב יותר, משובח יותר.</p>
+<p class="bold-para">מי שמשבח את ה' – משתבח בעצמו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: למה קוראים לו נבל ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה קוראים לו נבל</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת ערכין (י:) אומרת: "נבל הוא כנור, ולמה נקרא שמו נבל? שמנבל כמה מיני זמר". כשהנבל מנגן, כל שאר כלי הנגינה נשמעים לידו כמו כלום. הוא כל כך יפה, שהוא כביכול "מנבל" את כולם.</p>
+<p>אבל שימו לב לשאלה: אם הוא מנבל אחרים, למה קוראים לו "נבל"? היה צריך לקרוא לו "מנבל"! ומכאן לימוד לכיוון ההפוך: מי שמבזה ומקטין אחרים – בסוף נקרא בעצמו נבל. ההקטנה של האחר נדבקת דווקא במקטין.</p>
+<div class="honey-box">🍯 כל ביקורת שאני זורק החוצה משאירה סימן קודם כול עליי.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: הללו – ותהיו מהוללים ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הללו – ותהיו מהוללים</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אותו רעיון מופיע גם במילה "הללו". כשאדם מהלל את בורא עולם – הוא עצמו נעשה מהולל. השבח שיוצא מפיו חוזר אליו ומרומם אותו.</p>
+<p>וזה נכון גם בין אדם לחברו. כשאדם מספר דברים טובים על אחרים, הוא עצמו נעשה טוב. כשהוא מפרגן – הוא נעשה אדם מפרגן, אדם שאוהב את הטוב ומתחבר לטוב. וכשהוא מספר עליהם דברים רעים – הוא בעצמו נעשה רע.</p>
+<p>זה לא רק עניין של מה ששומעים ממנו. זה עניין של מי שהוא הופך להיות.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: איש צר ואויב – המן הרע הזה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">המן הרע: כשהרע נעשה שם</h2></div></div>
+<p class="chapter-intro">מגילת אסתר מסתירה בתוך מילה אחת – "הרע" – את כל הסוד הזה.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">איש צר ואויב – המן הרע הזה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחשוורוש שואל את אסתר: "מי הוא זה ואי זה הוא אשר מלאו לבו לעשות כן?" ואסתר עונה (אסתר ז, ו):</p>
+<blockquote>איש צר ואויב, המן הרע הזה.</blockquote>
+<p>שימו לב לסדר. אסתר נותנת להמן כמה תארים, אבל היא מחלקת אותם: "איש צר ואויב" – לפני השם. ו"הרע" – אחרי השם, צמוד אליו, כאילו זה חלק מהשם עצמו. למה לא "המן, הצר האויב והרע הזה"? מי לקח את ה"רע" מכאן והדביק אותו שם?</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: השכן הרע ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">השכן הרע</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם, כשגרתי במקום אחר, היה לנו שכן שכל הזמן התלונן על הילדים. אם צעקו חזק מדי – "למה אתם צועקים?". אם לכלכו קצת – "למה אתם מלכלכים?". כל היום תלונות, בלי סוף. עד שהילדים התחילו לקרוא לו "השכן הרע": "השכן הרע מגיע! השכן הרע מגיע!"</p>
+<p>והמצחיק היה, שהכינוי כל כך נדבק, שיום אחד שמעתי מבוגרים מדברים ביניהם, בעניין של תשלום שלא שולם, ואחד אמר בפשטות: "השכן הרע עוד לא שילם". מה שהתחיל כצעקה של ילדים נעשה פשוט השם שלו.</p>
+<p class="bold-para">כך בדיוק "המן הרע" – הרע כבר אינו תיאור. הוא שם.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: שבת היום, פסח היום ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שבת היום, פסח היום</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המהר״ל מפראג, בפירושו "אור חדש" על מגילת אסתר, מסביר. הגמרא (מגילה יג:) אומרת שלא היה מי שידע לדבר לשון הרע כמו המן. מה אמר לאחשוורוש? "דמפקי לן כולה שתא בשה״י פה״י" – הם מוציאים לנו את כל השנה ב"שבת היום, פסח היום".</p>
+<p>וזה נכון! תשאל אישה ביום רביעי אם היא יכולה לבוא – "צריך להכין לשבת". ביום חמישי – "אני צריכה לצאת מוקדם". ביום ראשון – "אגיע מאוחר, היה הרבה לנקות". וחודש לפני פסח אי אפשר להשאיל דירה לשבוע, כי "יאכלו חמץ". יהודים טובים רואים בזה חיים של מצוות, של שמחה. המן ראה את אותו דבר בדיוק – וקרא לזה עצלנות: "כל הזמן הם בחופש".</p>
+<div class="honey-box">🍯 אותה מציאות בדיוק יכולה להיות שבח או לשון הרע – תלוי בעין שמסתכלת.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: תעמולה של שנים ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">תעמולה של שנים</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא שם מוסיפה שהמן תיאר את היהודים כמי שאם נפל זבוב לכוסם הם זורקים אותו ושותים, ואם המלך נוגע בכוסם – הם חובטים אותה בקרקע ואינם שותים. כך דיבר, ודיבר, עד ששכנע את אחשוורוש.</p>
+<p>גם צאצאיו של המן בדורות האחרונים לא קמו יום אחד והחליטו להרוג יהודים. במשך שנים עשו תעמולה – כמה היהודים גרועים, כמה הם מסוכנים – עד שלאט לאט שכנעו עם שלם.</p>
+<p>אבל המהר״ל מוסיף דבר עמוק יותר: הדיבור הרע לא רק השפיע על השומעים. הוא השפיע על המן עצמו. מי שכל הזמן רואה רע – נעשה רע. וזה לא רק שהוא רע: הוא גם רואה רע בעצמו, בחייו שלו.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: וכל זה איננו שוה לי ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">וכל זה איננו שוה לי</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איפה רואים שהמן ראה רע גם בעצמו? היה לו הכול: עושר, כבוד, בנים, משרה ליד המלך. ויש יהודי אחד שלא משתחווה לו. ומה הוא אומר (אסתר ה, יג)?</p>
+<blockquote>וכל זה איננו שוה לי.</blockquote>
+<p>כל העושר, כל הכבוד – כלום. רק דבר אחד הוא רואה. ולכן, אומר המהר״ל, "צר ואויב" הם מעשים – זה מה שהמן עשה לישראל. אבל "הרע" אינו מעשה. זו המהות שלו, ולכן הוא צמוד לשמו. מי שמדבר רע ורואה רע – נעשה בעצמו "המן הרע".</p>
+<p class="bold-para">מה שאתה עושה הוא "צר ואויב". מה שאתה רואה – הופך להיות מי שאתה.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: הנקודה השחורה ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הנקודה השחורה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חשבתם שזה היה רק פעם? אתמול קיבלתי מטח של תלונות. אני אחראי על דירה יפה, דירה גדולה שאנשים מתחננים לקבל. מה הבעיה? קורי עכביש. "איך אפשר לתת דירה עם קורי עכביש? לא ישנו כל הלילה! בשתיים בלילה עברנו עם אקונומיקה על כל הדירה!"</p>
+<p>את הרצפה הנקייה, את מה שסודר והוכן – לא ראו. רק את קורי העכביש.</p>
+<p>בארגון אחד חילקו פעם לעובדים דף לבן עם נקודה שחורה קטנה, ושאלו: מה אתם רואים? הרוב הגדול כתבו על הנקודה. רק מעטים כתבו על הדף הלבן העצום שמסביב.</p>
+<div class="honey-box">🍯 לפני שאתה מתלונן על הנקודה – תסתכל רגע על כל הדף.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: למה לא &quot;לשון רעה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">👅</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">לשון של אדם רע</h2></div></div>
+<p class="chapter-intro">וורט מנכדו של החפץ חיים, שמסכם את הכול בשתי מילים.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה לא &quot;לשון רעה&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>זכיתי לשמוע כמה פעמים את רבי הלל זקס זצ״ל, נכדו של החפץ חיים, שעוד ראה את סבו בעיניו. פעם אחת אמר וורט – ומה מתאים יותר מנכד של החפץ חיים לדבר על לשון הרע?</p>
+<p>הוא שאל: למה קוראים לזה "לשון הרע"? "לשון" היא מילה בלשון נקבה. אומרים "לשון נקייה", אז היה צריך לומר "לשון רעה". למה "לשון הרע" – לשון של נקבה עם תואר של זכר, וה"ה" עברה מצד לצד?</p>
+<p>ותשובתו: זו לא לשון שמדברת רעה. זו לשון ששייכת לאדם – לאדם הרע. "לשון הרע" פירושה: הלשון של הרע.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: מדבר רע – נעשה רע ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מדבר רע – נעשה רע</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה קבעו חכמים דווקא את הביטוי הזה? כי כשאדם מדבר לשון הרע, לא רק שהוא אמר משהו רע. הוא עצמו נהפך, לא עלינו, לאדם רע. הלשון שלו כבר שייכת ל"רע".</p>
+<p>ומידה טובה מרובה: כשאדם זוכה לראות את הטוב שהקדוש ברוך הוא נתן לו – במשפחה, בבריאה, באנשים סביבו – ומחפש תמיד איך לראות דברים טובים, הוא עצמו נהפך להיות טוב. "הודו לה' כי טוב" – על ידי ההודאה, אתה עצמך רואה טוב ונעשה טוב.</p>
+<div class="honey-box">🍯 בכל פעם שאני בוחר לספר טוב, אני בונה את עצמי.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: וראה בטוב ירושלים ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">וראה בטוב ירושלים</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפסוק (תהלים קכח, ה) נאמר:</p>
+<blockquote>יברכך ה' מציון, וראה בטוב ירושלים.</blockquote>
+<p>הברכה היא לא רק שירושלים תהיה טובה – אלא שאתה תראה את הטוב שלה. מסופר על רבי יוסף חיים זוננפלד, רבה של ירושלים, שבכל פעם שאנשים באו אליו בקובלנות על העיר, היה משיב להם בפסוק הזה: "וראה בטוב ירושלים". תמיד תחפש לראות את הטוב של ירושלים.</p>
+<p>ומירושלים – לכל עיר ועיר. כי העיר שבה אתה חי היא העיירה של המשל: אתה יכול לגדול בה צדיק או רשע, תלוי במה שתבחר לראות בה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: מפעלים של בדים, ולא של רוח ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הסיפורים שלא מספרים על העיר</h2></div></div>
+<p class="chapter-intro">כל זה הוא הקדמה לעבודה גדולה: לאסוף את סיפורי הטוב הרוחניים של כפר אתא וקריית אתא – כי עד היום איש לא עשה זאת.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מפעלים של בדים, ולא של רוח</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>על המפעלים הגשמיים של קריית אתא נכתב הרבה. ילדי בתי הספר לומדים על מפעל "אתא" ועל מפעלי הצבע והטקסטיל, עושים עבודות, נבחנים, ויש אפילו תחרויות בין בתי ספר. יש מסלולי סיור מסודרים שיוצאים מבית פישר ומספרים על המייסדים ועל מוכתר הכפר.</p>
+<p>אבל כשביקרתי כמה פעמים בבית פישר ושאלתי: ומה עם המפעלים הרוחניים? הישיבות, בתי הכנסת, האנשים הגדולים שחיו כאן? – התשובה הייתה: "הייתי שמחה מאוד, אבל אף אחד לא התחיל את העבודה. אין שום דבר".</p>
+<p class="bold-para">עיר שלא מספרת את הטוב שלה – מגדלת את ילדיה בעיירה של הרשע מהמשל.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: למה זה כל כך חשוב ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה זה כל כך חשוב</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו מבינים למה כל ההקדמה הזאת. אם אדם מתרגל לשמוע כמה צדיקים גרו כאן, אילו מפעלים רוחניים קמו כאן במשך הדורות, איזה דברים טובים נעשו ברחוב שבו הוא הולך – זה משפיע עליו. הוא נעשה אדם טוב יותר.</p>
+<p>זה בדיוק הצדיק מהמשל: הוא גדל באותה עיירה, אבל שמע וסיפר עליה את הטוב, ולכן נעשה צדיק. כשמספרים לילדים ולמבוגרים על הטוב שבעיר שלהם, נותנים להם עיירה של צדיקים לגדול בה.</p>
+<div class="honey-box">🍯 לספר את ההיסטוריה הטובה של המקום זה לא נוסטלגיה – זה חינוך.</div>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: סיפור על דלת פתוחה ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">סיפור על דלת פתוחה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך, למשל, נשמר זיכרון על אחד המורים הוותיקים בתלמוד התורה של העיר, יהודי חסידי חביב ושקט, שלא הרים את קולו מעולם.</p>
+<p>פעם, כשכבר היה מבוגר, בא לבדיקת לחץ דם במרפאה הישנה. האחות סיימה, וניגשה לסגור את הדלת כדי שיהיה שקט. והוא – שתמיד היה רגוע – נבהל וקרא: "לא, לא, לא לסגור!" הוא חשש שאפילו לרגע אחד יהיה שם ייחוד, חס ושלום.</p>
+<p>מי שהיה שם זוכר את זה עד היום. רגע קטן, אבל הוא מספר על אדם שלם – כמה זהיר היה, כמה חרד לדבר ה'.</p>
+<p class="bold-para">סיפור כזה, שמסופר בעיר, מחנך יותר מהרבה דרשות.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: הבית של המוכתר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🏠</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">המוכתר החסידי של כפר אתא</h2></div></div>
+<p class="chapter-intro">בכניסה לבית פישר יכול היה להיות תלוי מכתב אחד – ואף אחד שם לא ידע על קיומו.</p>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הבית של המוכתר</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בית פישר הוא אחד המבנים הוותיקים במקום. עוד בימי השלטון הטורקי, כשכל האדמות כאן היו שייכות למשפחת סורסוק העשירה מלבנון, ישב בבית האבן הזה מוכתר הכפר. כל ערבי שקיבל כאן שדה היה צריך להביא חמישית מהיבול למשפחת סורסוק – כמו החמישית שניתנה לפרעה במצרים – והוא היה מביא אותה לכאן. כמעט כל השאר גרו בצריפים; זה היה בית האבן, וגם עמדת שמירה.</p>
+<p>כשנקנו האדמות על ידי היהודים, עבר הבית לידי יהושע פישר, והוא נעשה מוכתר כפר אתא. לא הייתה עדיין עירייה ולא מועצה; כל דבר שרצו להקים בכפר היה צריך את חתימתו – כמו ראש עיר בימינו.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: המכתב של הרב מנדלסון ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">המכתב של הרב מנדלסון</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנת תשט״ז נפטר יהושע פישר, ביום רביעי של שבוע פרשת קורח. הרב מנדלסון, הרב הראשון של כפר אתא, שלח מכתב תנחומים לאלמנתו. וכך הוא כותב, בין השאר: שכל דבר טוב שזכו לעשות בכפר – תלמוד תורה, שחיטה כשרה, הבאת תלמיד חכם וירא שמיים לכפר – היה המנוח "עומד כחומה להבריח המסטינים".</p>
+<p>והוא מוסיף, שהמוכתר ביטל את עצמו, את דעתו ואת מפלגתו, "ואוי כמה קשה דבר זה" – והתגבר על הכול: אם הרב אומר כן, צריך להיות כן. וכל הטוב שבא על ידי זה נחשב לזכותו, ובזכות הביטול הזה יבטלו ממנו כל הדינים, ויזכה לבוא למקומו בגן עדן, מקום אבותיו ורבותיו הקדושים.</p>
+<div class="honey-box">🍯 מוכתר שמבטל את דעתו מפני דעת תורה – זה סיפור שעיר צריכה לזכור.</div>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: רבותיו הקדושים ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">רבותיו הקדושים</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"רבותיו הקדושים" – מי הם? מתברר שיהושע פישר, שבתמונה היחידה שנשארה ממנו רואים אותו רק מרחוק, היה חסיד ראדזין. הוא הלך עם ציציות של תכלת, כמנהג חסידי ראדזין. יהודי חסידי לכל דבר.</p>
+<p>המכתב הזה הוא כמעט ההוכחה היחידה לכך. הוא נדפס בקובץ מכתבים, ומי שאינו לומד את הקובץ הזה לא ידע עליו. צילמתי אותו ושלחתי לבית פישר, ושם אמרו שלא ראו אותו מעולם. לא שמישהו מסתיר – פשוט אף אחד לא ידע.</p>
+<p class="bold-para">כמה טוב יש בעיר שלנו שפשוט אף אחד לא סיפר.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: הבית שניתן לתורה ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הבית שניתן לתורה</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך נמסר: יהושע פישר לא השאיר ילדים, ולפני פטירתו תרם את ביתו שישמש לתורה – לתלמוד תורה, לבית כנסת, לשיעורי הלכה – ומינה אחראי שיפקח על כך. בהמשך פנתה העירייה אל האחראי והציעה עסקה: תנו לנו את הבית הישן והקטן הזה, ובמקומו נבנה לכם בית כנסת גדול. כך נבנה בית הכנסת ברחוב מעלות הגיבורים, והבית עצמו נעשה מוזיאון.</p>
+<p>מסופר גם שתרם קרקע ל"תורה ומלאכה", אלא שבמשך השנים לא שולמו עליה המסים, והחוב תקוע עד היום.</p>
+<p>כל פרט כזה – מי שיודע עליו עוד, מוזמן להוסיף. כך נבנה יחד את הסיפור הטוב של העיר.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: עד 1840 – אדמה סגורה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">איך נקנתה האדמה</h2></div></div>
+<p class="chapter-intro">כדי להבין את כפר אתא צריך להבין איך יהודים בכלל יכלו לקנות כאן אדמה.</p>
+<article class="story-card" id="story-23" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">עד 1840 – אדמה סגורה</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את תולדות קניית הקרקעות בארץ ישראל אפשר לחלק לתקופות. עד שנת ת״ר (1840) השלטון הטורקי לא הרשה ליהודים לקנות אדמה בארץ ישראל, חוץ מחלקות קבורה בהר הזיתים.</p>
+<p>באותן שנים השתלט על הארץ שליט מצרים, וכדי לגרש אותו ביקשו הטורקים עזרה מהבריטים. הבריטים עזרו – בתנאי: לאזרחים בריטים יהיו זכויות מיוחדות בארץ, ובהן הזכות לקנות קרקעות. כך גם לאזרחים צרפתים.</p>
+<p>משנת ת״ר, השנה שרבים ראו בה ראשית של התעוררות הגאולה, יכלו לקנות קרקעות רק אזרחי בריטניה וצרפת – כמו משה מונטיפיורי הבריטי והברון רוטשילד הצרפתי, שקנה את זכרון יעקב ומושבות רבות אחרות.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: גואל האדמה ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">גואל האדמה</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנת 1917 באה הצהרת בלפור, ובשנת 1920 כבר שלטו הבריטים בארץ. מאז כל יהודי יכול היה לקנות קרקע, בלי הפליות. ואז התחילו רכישות גדולות.</p>
+<p>בשנות העשרים קנה יהושע חנקין, שכונה "גואל האדמה", ממשפחת סורסוק שטחים עצומים בעמק יזרעאל ובסביבתו – עשרות אלפי דונמים. על המחיר מספרים שעמד על כמה לירות לדונם, אבל איש עוד לא הצליח לתרגם את זה בביטחון לכסף של היום: צריך לדעת כמה הרוויח אדם ביום עבודה אז, כמו שיודעים היום שפועל פשוט לא יעבוד בפחות מכמה מאות שקלים ליום.</p>
+<div class="honey-box">🍯 מי שיודע לחשב את ערכה של לירה בשנות העשרים – זה המקום לעזור.</div>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: תשעים ותשעה אחוז ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">תשעים ותשעה אחוז</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומעל הכול – יש מכתב מאותה תקופה שבו נכתב, שמבין אלה שקנו את אדמות כפר אתא, תשעים ותשעה אחוז היו אנשים חרדים לדבר ה'.</p>
+<p>כשמספרים את זה לאנשים, הם לא מאמינים. התמונה המקובלת על ראשית הכפר שונה לגמרי. אבל זו בדיוק הנקודה: אם לא נספר את הטוב, הוא פשוט יישכח, ויישאר רק הסיפור האחר.</p>
+<p class="bold-para">כפר אתא נוסדה ברובה על ידי יהודים יראי שמיים – והגיע הזמן שהעיר תדע את זה.</p>
+<p>ומי שיודע איפה קבור יהושע פישר, או מחזיק תמונה ברורה שלו – כל פרט כזה הוא עוד אבן בבניין הסיפור הטוב של העיר.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
