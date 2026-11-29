@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏡 אורחים שמשלמים, אורחים מגרמניה: גבולות מצוות הכנסת אורחים</title>
+<meta name="description" content="הרצאה אחת שלמה: מקבוצת תיירים שהזמינה דירת אירוח לשבת, דרך השאלה אם יש מצווה כשמקבלים תשלום, ועד השאלה אם יש מצוות הכנסת אורחים בגוי – מהמשנה ברורה, הרמב&quot;ם, המהר&quot;ל וספר החיים ועד &quot;חביב אדם שנברא בצלם&quot;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 הרצאה · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏡 אורחים שמשלמים, אורחים מגרמניה: גבולות מצוות הכנסת אורחים</h1>
+  <p class="hero-subtitle">הרצאה אחת שלמה: מקבוצת תיירים שהזמינה דירת אירוח לשבת, דרך השאלה אם יש מצווה כשמקבלים תשלום, ועד השאלה אם יש מצוות הכנסת אורחים בגוי – מהמשנה ברורה, הרמב&quot;ם, המהר&quot;ל וספר החיים ועד &quot;חביב אדם שנברא בצלם&quot;</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-23 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/OlJhumzoFMM" target="_blank" rel="noopener">🎬 חלק א ביוטיוב: אורחים שמשלמים – האם עדיין יש כאן מצווה?</a> <a class="video-btn" href="https://youtu.be/n1AC7HSFFX8" target="_blank" rel="noopener">🎬 חלק ב ביוטיוב: אורחים מגרמניה בשולחן שבת</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">📩 הודעה ביום חמישי בלילה</a><ul class="toc-stories"><li><a href="#story-1">אסתר רוצה לבוא</a></li><li><a href="#story-2">&quot;אני אדם שומר שבת&quot;</a></li><li><a href="#story-3">לא &quot;אסתר&quot;, ולא לבד</a></li><li><a href="#story-4">שכר שבת: למה טוב שהם הגיעו ביום שישי</a></li><li><a href="#story-5">מצעים כמתנה משמיים</a></li><li><a href="#story-6">האורחים של אברהם אבינו</a></li><li><a href="#story-7">מחפשים בית מארח</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🎯 כשמקבלים כסף: הכל תלוי בכוונה</a><ul class="toc-stories"><li><a href="#story-8">שתי שאלות שונות</a></li><li><a href="#story-9">סוחרי התפילין</a></li><li><a href="#story-10">המשנה ברורה: עיקר הכוונה</a></li><li><a href="#story-11">החלב של השעה שבע</a></li><li><a href="#story-12">הרופא שלא קיבל בלי כרטיס</a></li><li><a href="#story-13">&quot;אני מקנא בך&quot;</a></li><li><a href="#story-14">מצווה גוררת מצווה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🚪 ללוות ולכבד: מה שלא קונים בכסף</a><ul class="toc-stories"><li><a href="#story-15">הרמב&quot;ם: ואהבת לרעך כמוך</a></li><li><a href="#story-16">שכר הלוויה מרובה מן הכל</a></li><li><a href="#story-17">כמה מלווים? ולמה היום פחות</a></li><li><a href="#story-18">האורח שמחכה שיגידו לו ללכת</a></li><li><a href="#story-19">עד שלא רואים אותו</a></li><li><a href="#story-20">המהר&quot;ל: כבוד לאדם שנברא בצלם</a></li><li><a href="#story-21">פנים חדשות</a></li><li><a href="#story-22">יותר מקבלת פני השכינה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">⚖️ מותר להזמין גוי בשבת?</a><ul class="toc-stories"><li><a href="#story-23">מהשאלה הראשונה לשנייה</a></li><li><a href="#story-24">הרב עונה: מותר להזמין גוי בשבת</a></li><li><a href="#story-25">ביום טוב: אסור להזמין</a></li><li><a href="#story-26">הכוס שהופכת למוקצה</a></li><li><a href="#story-27">יין מבושל, ולמה בזמנם הוא לא כיבד</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🍷 שבת אחת עם אורחים מגרמניה</a><ul class="toc-stories"><li><a href="#story-28">שמעון בן שטח והמרגלית</a></li><li><a href="#story-29">שעת הסעודה לא מתאימה</a></li><li><a href="#story-30">&quot;ויעש להם משתה&quot;</a></li><li><a href="#story-31">מי רוצה לבוא לקידוש?</a></li><li><a href="#story-32">אנגלית של בית ספר וגוגל טרנסלייט</a></li><li><a href="#story-33">&quot;תשקיעי באנגלית&quot;</a></li><li><a href="#story-34">&quot;אני נכד של אברהם אבינו&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">📖 יש מצווה בגוי? ספר החיים והרמב&quot;ם</a><ul class="toc-stories"><li><a href="#story-35">אחי המהר&quot;ל</a></li><li><a href="#story-36">&quot;ויעשה כן אף לנוכרי&quot;</a></li><li><a href="#story-37">אבל אברהם עוד לא היה &quot;יהודי&quot;</a></li><li><a href="#story-38">הגמרא: מפרנסים עניי נכרים</a></li><li><a href="#story-39">פשט הגמרא: לחיות זה לצד זה</a></li><li><a href="#story-40">הרמב&quot;ם: טוב ה&#x27; לכל</a></li><li><a href="#story-41">הרב יואל שוורץ ובני נח</a></li><li><a href="#story-42">שתי מצוות, שתי תשובות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">💎 חביב אדם, חביבים ישראל</a><ul class="toc-stories"><li><a href="#story-43">למעשה: לא לחפש, אבל לא לדחות</a></li><li><a href="#story-44">מה מותר לתת יותר מן החוזה</a></li><li><a href="#story-45">אך טוב וחסד ירדפוני</a></li><li><a href="#story-46">רבי עקיבא: שלוש חביבויות</a></li><li><a href="#story-47">כל אדם, כל יהודי, ובן תורה</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">📩</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הודעה ביום חמישי בלילה</h2></div></div>
+<p class="chapter-intro">הכל התחיל בהודעה פשוטה דרך אתר של דירות אירוח: קבוצה מגרמניה רוצה לבוא לשבת. ומשם נפתחו שאלות שלא ציפו להן.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אסתר רוצה לבוא</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יום חמישי, בערך בתשע בלילה. מגיעה הודעה דרך אתר שמתווך בין בעלי דירות אירוח לבין אורחים. אישה בשם אסתר שואלת אם אפשר להגיע לדירה ביום שישי ולהישאר בשבת. יש תמונה קטנה שלה, הכל נראה בסדר גמור. נשלח אישור: אפשר לבוא.</p>
+<p>למחרת בבוקר מגיעה הודעה באנגלית. בעל הבית איננו מומחה גדול באנגלית, אבל היום יש תרגום אוטומטי. כל מה שהיא כותבת מתורגם לעברית בשנייה, וכל תשובה בעברית מתורגמת חזרה לאנגלית.</p>
+<p>היא שואלת: האם אפשר להגיע בשבת בערב?</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: &quot;אני אדם שומר שבת&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;אני אדם שומר שבת&quot;</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשובה ברורה: "מצטער, אני אדם דתי, שומר שבת. אפשר להגיע ביום שישי, עד השעה ארבע". אי אפשר להגיע בשבת עצמה. אסור שיהודי יחלל שבת בגלל החפץ שלך, ואסור למסור לו מפתח בשבת כדי שייסע אליך.</p>
+<p>היא מתעקשת: אולי תשאיר את המפתח, ואנחנו ניכנס לבד? גם זה לא מתאים. צריך להראות להם איך משתמשים בדירה, להסביר. ועוד: "גם אתם יהודים, אז איך אפשר?"</p>
+<p>ואז מגיעה הודעה בלי ציפייה: "בסדר גמור, נבוא עד השעה ארבע. ואגב, אנחנו לא יהודים".</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: לא &quot;אסתר&quot;, ולא לבד ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לא &quot;אסתר&quot;, ולא לבד</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מתברר שזו קבוצה של חמישה אנשים מגרמניה, סטודנטים או משהו כזה. והשם "אסתר"? מסתבר שגם גויים קוראים לבנותיהם בשם הזה.</p>
+<p>בעל הבית כבר הבטיח, כבר נקבעה שעה, כבר נאמר להם: "תבואו מוקדם, ונזמין אתכם גם לסעודת שבת". והם, בהתלהבות: "נשמח מאוד לראות איך נראה שולחן שבת אצל יהודים, עוד לא ראינו".</p>
+<p>עכשיו מה עושים? להזמין חבורה של גויים לסעודת שבת? האם זה מתאים? האם יש בזה מצווה? ואם כן, איזו מצווה בדיוק?</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: שכר שבת: למה טוב שהם הגיעו ביום שישי ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שכר שבת: למה טוב שהם הגיעו ביום שישי</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אילו בעל הבית היה יודע מראש שמדובר בגויים, אולי היה אפשר להשאיר להם מפתח. גוי מותר להיכנס בשבת, אין בזה בעיה לגביו. אבל הייתה מתעוררת בעיה אחרת: <strong>שכר שבת</strong>.</p>
+<p>חז״ל אסרו ליהנות משכר שבת. לא רק על פעולה אסורה, אלא גם על פעולה מותרת. ולא רק אדם שעושה פעולה, אלא גם כשהחפצים שלו "עובדים" בשבת. בדרך כלל אין בעיה עם השכרת דירה לשבת, כי משכירים אותה יחד עם ימי חול, מיום שישי עד מוצאי שבת, והשכר של השבת "נבלע" בתוך שכר הימים האחרים.</p>
+<p>אבל אם האורחים מגיעים בליל שבת ויוצאים בבוקר, אין כאן שום "הבלעה". כל התשלום הוא על השבת. ולך תסביר אחר כך איך מחזירים כסף דרך חברת תיווך. טוב שהדברים הוסדרו מראש.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: מצעים כמתנה משמיים ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מצעים כמתנה משמיים</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בדרך כלל דירת האירוח מושכרת בלי מצעים. מצעים הם הרבה עבודה, כמעט שתי מכונות כביסה. אצל משפחות דתיות וחרדיות זה מקובל: משפחה של חמש או שבע נפשות מעדיפה להביא מצעים משלה, אחרת המחיר יוצא גבוה מאוד.</p>
+<p>אבל אצל אורחים מחוץ לארץ מקובל שהדירה מגיעה עם הכל. איך מסבירים עכשיו, באנגלית, שהמחיר לא כולל מצעים?</p>
+<p>והנה, בדיוק לפני כן היו אורחים שביקשו מצעים, והכל נשאר מוצע ומוכן. "כנראה דאגו להם משמיים". הכל נשאר כמו שהיה, ולא היה צריך להסביר כלום.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: האורחים של אברהם אבינו ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האורחים של אברהם אבינו</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכל פעם שמגיעים אורחים לדירה, ההורים אומרים לילדים: "מגיעים אורחים של אברהם אבינו". והילדים כבר שואלים: איזה אורחים הביא אברהם אבינו? הם נראו לו כמו ערבים, עוברי דרכים שמשתחווים לאבק רגליהם.</p>
+<p>אבל כשמדובר בקבוצה של גויים, וגם בנות שאולי אינן לבושות בצניעות, הילדים מתחילים לחשוש. "אבא, איך הן יהיו לבושות? זה מתאים לבית שלנו?"</p>
+<p>זו שאלה אמיתית. מצד אחד, אברהם אבינו. מצד שני, צריך לשמור על הבית ועל הילדים.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: מחפשים בית מארח ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מחפשים בית מארח</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אולי מישהו אחר יסכים לארח אותם? אחד הרבנים בעיר, שעוסק הרבה בגיור ובקירוב, אולי היה מתאים, אבל הטלפון לא נענה. נשלחה הודעה בקבוצת השכונה.</p>
+<p>אחד שאל במה מדובר, ושמע: גויים שרוצים לראות שבת. הוא היסס: "יש לי ילדים בבית, אני לא יודע כמה זה מתאים". אישה אחת הסכימה, אבל רק לשניים. מאיפה תביא חמש מנות נוספות ביום שישי אחר הצהריים?</p>
+<p>ובינתיים, השאלה הגדולה ממשיכה להטריד: <strong>האם יש כאן בכלל מצווה? האם שווה לטרוח?</strong></p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: שתי שאלות שונות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🎯</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">כשמקבלים כסף: הכל תלוי בכוונה</h2></div></div>
+<p class="chapter-intro">השאלה הראשונה: האורחים משלמים. האם זה עדיין מצווה, או עסק בלבד? המשנה ברורה קובע כלל דק, והחפץ חיים מראה איך מיישמים אותו.</p>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שתי שאלות שונות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשבודקים את המקרה הזה, מתגלות בו שתי שאלות נפרדות, וכל אחת מהן עומדת בפני עצמה.</p>
+<p><strong>השאלה הראשונה:</strong> האם יש מצוות הכנסת אורחים כשמקבלים כסף? הרי האורחים האלה משלמים על הדירה. אולי זה פשוט עסק, ולא מצווה.</p>
+<p><strong>השאלה השנייה:</strong> האם יש מצוות הכנסת אורחים בגוי? אברהם אבינו אירח את כולם, אבל האם המצווה שלנו כוללת גם מי שאינו יהודי?</p>
+<p>מתחילים מן השאלה הראשונה.</p>
+<div class="honey-box">🍯 שאלה גדולה נעשית פשוטה יותר כשמפרקים אותה לחלקים.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: סוחרי התפילין ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">סוחרי התפילין</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השולחן ערוך (אורח חיים לח, ח) כותב שכותבי תפילין ומזוזות, הם והסוחרים שלהם, וכל העוסקים במלאכת שמיים, פטורים מהנחת תפילין כל היום, חוץ משעת קריאת שמע ותפילה.</p>
+<p>מעיקר הדין יש מצווה להיות מוכתר בתפילין כל היום. היום לא נוהגים כך, חוץ מיחידים מיוחדים. אבל מי שעוסק במצווה פטור מן המצווה, ולכן כותב התפילין פטור. רק בזמן קריאת שמע ותפילה, שכל יהודי חייב בהם, גם הוא מניח.</p>
+<p>ומה עם הסוחרים, שמוכרים תפילין ומרוויחים מזה? גם הם נקראים "עוסקים במצווה"?</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: המשנה ברורה: עיקר הכוונה ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">המשנה ברורה: עיקר הכוונה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המשנה ברורה מסביר: אף על פי שמרוויחים מזה, הם נחשבים עוסקים במצווה, <strong>ודווקא אם עיקר כוונתם כדי להמציא את התפילין למי שצריך להם</strong>. אבל אם עיקר כוונתם רק להשתכר, אינם בכלל עוסק במצווה.</p>
+<p>זה דבר דק מאוד. שני סוחרים יכולים לעמוד באותה חנות, למכור אותם תפילין באותו מחיר. האחד רוצה בעיקר להתפרנס, והתפילין הן בשבילו עבודה נחמדה. השני רוצה בעיקר שלכל יהודי יהיו תפילין כשרות, ורק מה לעשות, גם הוא צריך לחיות.</p>
+<p class="bold-para">הראשון הוא סוחר. השני עוסק במצווה, ומרוויח גם פרנסה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: החלב של השעה שבע ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">החלב של השעה שבע</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>איך יודעים איפה הראש של אדם מונח? מסתכלים על המקרים שבהם הוא לא ירוויח כלום.</p>
+<p>פעם הלך אדם למכולת בשש וחצי בבוקר. לא היה לו חלב לילד. המוכר כבר היה שם וסידר את החלב על המדפים, אבל על הדלת היה כתוב: פתוח משעה שבע. "חסר לי חלב בבית, אני רק לוקח אחד". "תבוא בשבע". "אבל אין לי חלב לילד!" "אתה רואה מה כתוב פה? בשבע".</p>
+<p>זה אדם שכל הראש שלו נמצא בכסף. לא מעניין אותו שאדם עומד מולו, שילד מחכה בבית. אם השעה לא הגיעה, החלב לא נמכר.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: הרופא שלא קיבל בלי כרטיס ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הרופא שלא קיבל בלי כרטיס</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סיפור נוסף, מלפני כעשרים שנה. משפחה נסעה כמעט שעה עם ילד לרופא. כשהגיעו, מערכת המחשבים קרסה, ואי אפשר היה להעביר את הכרטיס המגנטי. הרופא אמר: "אי אפשר לקבל אתכם. אני לא עובד בחינם". הוא היה שם בכל מקרה, אלה שעות הקבלה שלו. הבדיקה לא הייתה לוקחת לו זמן נוסף. ובכל זאת, בלי כרטיס, לא נכנסים.</p>
+<p>אפשר להבין את הרופא. אם יקבל אחד בחינם, תבוא כל השכונה. אבל הסיפור הזה מראה עד כמה אפשר לראות, ממש במעשים, איפה ליבו של אדם מונח.</p>
+<div class="honey-box">🍯 אותה עבודה יכולה להיות מצווה גדולה או עסק בלבד. מה שקובע הוא מה עושים כשאין רווח.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: &quot;אני מקנא בך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אני מקנא בך&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יום אחד נכנס החפץ חיים לבית מרקחת, ואמר לרוקח: "אני מקנא בך". הרוקח התפלא: "במה הרב מקנא בי? אני, לצערי, לא לומד הרבה".</p>
+<p>אמר לו החפץ חיים: "אתה מכין תרופות. בכל העיירה ובכל הסביבה, אתה מציל חיי יהודים בכל יום. כמה אנשים אתה זוכה להחיות!"</p>
+<p>"אבל הרב, אני עושה את זה בשביל פרנסה".</p>
+<p>"אז מה? רק תחשוב בכל בוקר: אני הולך עכשיו לקיים מצוות הצלת נפשות. מה לעשות, אני צריך גם להתפרנס, אבל אני עושה את זה כדי להציל חיים. וכך תקיים מהבוקר עד הערב מצוות הצלת נפשות".</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: מצווה גוררת מצווה ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מצווה גוררת מצווה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרוקח שמע, וקיבל. מאותו יום, בכל בוקר כשנכנס לבית המרקחת, היה אומר: "הריני מוכן לקיים מצוות הצלת נפשות".</p>
+<p>וכשאדם מכוון לשם מצווה, המצווה משפיעה עליו. אחרי שבוע חשב: אם אני עושה כל כך הרבה מצוות מהבוקר עד הערב, למה שלא אבוא לפחות בשבת לבית הכנסת? ואחר כך: אם כבר שחרית בשבת, אפשר גם לפני העבודה ביום חול. והניח תפילין. ובסוף חזר בתשובה לגמרי, הוא וכל ביתו.</p>
+<p>הכל התחיל מעצה אחת: לשנות את הכוונה, בלי לשנות את העבודה.</p>
+<div class="honey-box">🍯 מי שעובד לפרנסתו יכול להפוך את כל יום העבודה למצווה, אם רק יכוון בבוקר בשביל מה הוא עושה את זה.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: הרמב&quot;ם: ואהבת לרעך כמוך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🚪</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">ללוות ולכבד: מה שלא קונים בכסף</h2></div></div>
+<p class="chapter-intro">הרמב"ם אומר שעיקר המצווה הוא הליווי, והמהר"ל אומר שעיקרה כבוד צלם אלוקים. על שניהם אף אחד לא משלם.</p>
+<article class="story-card" id="story-15" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הרמב&quot;ם: ואהבת לרעך כמוך</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרמב"ם (הלכות אבל יד, א) מונה מצוות עשה מדברי סופרים: לבקר חולים, לנחם אבלים, להוציא את המת, להכניס כלה, <strong>וללוות את האורחים</strong>. ומוסיף: אף על פי שכל המצוות האלה מדבריהם, הרי הן בכלל "ואהבת לרעך כמוך". כל הדברים שאתה רוצה שיעשו לך אחרים, עשה אתה לאחיך בתורה ובמצוות.</p>
+<p>כלומר, בתורה לא כתוב בפירוט "תבקר חולים" או "תלווה אורחים". חכמים באו ופרטו. אבל השורש של הכל מן התורה: מה שאתה רוצה שיעשו לך, תעשה לאחרים.</p>
+<p>ושים לב לדבר מפתיע: הרמב"ם לא כותב כאן "להכניס אורחים", אלא <strong>"ללוות"</strong> אורחים.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: שכר הלוויה מרובה מן הכל ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שכר הלוויה מרובה מן הכל</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובהלכה הבאה (שם, ב) מסביר הרמב"ם:</p>
+<blockquote>שכר הלוויה מרובה מן הכל, והוא החק שחקקו אברהם אבינו ודרך החסד שנהג בה, מאכיל עוברי דרכים ומשקה אותן ומלוה אותן</blockquote>
+<p>וממשיך: גדולה הכנסת אורחים מקבלת פני שכינה, שנאמר "וירא והנה שלשה אנשים", ולוויים יותר מהכנסתן. אמרו חכמים: כל שאינו מלווה, כאילו שופך דמים.</p>
+<p>פלא פלאים: לפי הרמב"ם, ללוות את האורח בצאתו גדול יותר מלהכניס אותו. אצל אברהם אבינו כתוב "וְאַבְרָהָם הֹלֵךְ עִמָּם לְשַׁלְּחָם" (בראשית יח, טז). הליווי הוא שיא המצווה.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: כמה מלווים? ולמה היום פחות ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כמה מלווים? ולמה היום פחות</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא קובעת שיעורים: הרב מלווה את תלמידו עד סוף העיר, התלמיד את רבו מרחק גדול יותר, וכן הלאה. הרמ"א שואל: למה היום לא נוהגים בשיעורים האלה? ועונה: כי היום אנשים בדרך כלל אינם רוצים שיטריחו אותם כל כך.</p>
+<p>ויש סיבה נוספת. בזמנם, אדם שיצא מן העיר לא תמיד ידע את הדרך. לא היו שלטים, לא היו מפות, ובדרכים היו ליסטים. המלווה הראה את הדרך ושמר מסכנה. לכן "כל שאינו מלווה כאילו שופך דמים".</p>
+<p>היום, המקרה הדומה ביותר הוא כשאדם נכנס בטעות למקום מסוכן, ואינו יודע איך לצאת. לא אומרים לו "סע ברוורס". יוצאים איתו, ורואים שהוא יוצא בשלום.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: האורח שמחכה שיגידו לו ללכת ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">האורח שמחכה שיגידו לו ללכת</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל יש בליווי עומק נוסף. האורח, כל זמן שהוא נמצא אצלך, תמיד שואל את עצמו: רוצים אותי כאן? מחכים שאלך?</p>
+<p>מספרים על בית אחד שהכניס אורחים רבים מאוד. יום אחד ניגש איש זקן למי שחשב שהוא בעל הבית, ואמר: "אני כבר נמצא כאן שבוע-שבועיים, ואף אחד לא אמר לי מתי ללכת. עד מתי אני יכול להישאר?" והלה ענה בפליאה: "מה אתה שואל אותי? אני כבר עשר שנים כאן, ואף אחד לא אמר לי שום דבר!" מתברר שגם הוא היה אורח, שאיש לא שם לב אליו...</p>
+<p>הסיפור מצחיק, אבל מראה כמה אורח תמיד שואל את עצמו אם רוצים בו. <strong>כשמלווים אותו בצאתו, הוא מרגיש: שמחו בי, מצטערים שאני הולך.</strong></p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: עד שלא רואים אותו ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">עד שלא רואים אותו</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש אנשים, ובעיקר נשים, שנוהגים לעמוד בפתח ולהביט באורח עד שהוא נעלם מן העין, עד שהמכונית שלו כבר לא נראית. זה לא סתם הרגשה נחמדה.</p>
+<p>בחז״ל נדרש הפסוק שאומרים זקני העיר על מת שנמצא בשדה: "יָדֵינוּ לֹא שָׁפְכוּ אֶת הַדָּם הַזֶּה וְעֵינֵינוּ לֹא רָאוּ" (דברים כא, ז). וכי עלה על הדעת שזקני בית הדין שופכי דמים? אלא שלא ראוהו ופטרוהו בלא לוויה. ומן המילים "ועינינו לא ראו" יש שלמדו רמז: מלווים את האורח עד שהעיניים כבר לא רואות אותו.</p>
+<p>ומכאן תשובה ראשונה לשאלה שלנו: <strong>גם מי שמקבל כסף על הלינה, לא מקבל כסף על הליווי.</strong> אף אחד לא משלם על כך שתלווה אותו לדלת ותחכה עד שייעלם. אם יש מצוות הכנסת אורחים, היא נשארת כאן במלואה.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: המהר&quot;ל: כבוד לאדם שנברא בצלם ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">המהר&quot;ל: כבוד לאדם שנברא בצלם</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחד הדברים המפורסמים ביותר על הכנסת אורחים כתב המהר"ל בספרו "נתיבות עולם", בנתיב גמילות חסדים. הוא מסביר שהכנסת אורחים היא כבוד לאדם שנברא בצלם אלוקים.</p>
+<p>חז״ל אמרו שהכנסת אורחים גדולה יותר מהשכמת בית המדרש. למה? כי מי שמשכים לבית המדרש מכבד את התורה. אבל מי שמכניס אורח מכבד את צלם אלוקים שבאדם, וזה כביכול כבוד השכינה עצמה.</p>
+<p>והוא מביא את המשנה באבות: "חביב אדם שנברא בצלם", ואחר כך "חביבין ישראל שניתן להם כלי חמדה". שתי חביבויות: לאדם, ולתורה. <strong>לכבד אדם, זה לכבד את מי שברא אותו בצלמו.</strong></p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: פנים חדשות ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">פנים חדשות</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המהר"ל מדגיש דבר מעניין: דווקא <strong>פנים חדשות</strong>. למה צריך אורחים? יש הרי בבית אנשים! אלא שכשנכנס מישהו חדש, זה כביכול לקבל שכינה חדשה, גילוי חדש של צלם אלוקים.</p>
+<p>זה מזכיר את מה שנוהגים בשבע ברכות: בכל סעודה צריך "פנים חדשות". שם הטעם הוא משום שמחה, אבל היסוד דומה. אדם חדש מביא איתו אור חדש.</p>
+<div class="honey-box">🍯 כל אורח שנכנס הביתה הוא פנים חדשות של צלם אלוקים. לא רק עוד אדם לשולחן.</div>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: יותר מקבלת פני השכינה ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">יותר מקבלת פני השכינה</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועכשיו לשאלה הגדולה: איך ייתכן שהכנסת אורחים גדולה מקבלת פני השכינה? הרי אברהם אבינו עזב את השכינה כדי לרוץ אל האורחים!</p>
+<p>המהר"ל מסביר, ואומר שאלה דברים עמוקים מאוד: את השכינה עצמה אי אפשר לראות. "כִּי לֹא יִרְאַנִי הָאָדָם וָחָי" (שמות לג, כ). גם אברהם אבינו לא ראה את הקב״ה, אלא הרגיש גילוי של רוח הקודש. אבל את האדם רואים. את צלם האלוקים שבו אפשר לראות, לחוש, לפגוש בעולם הזה ממש.</p>
+<p class="bold-para">לכן לקבל אדם בכבוד, זה במובן מסוים יותר מקבלת פני השכינה. את השכינה לא רואים בעולם הזה, ואת צלם אלוקים שבאדם רואים.</p>
+<p>ומכאן תשובה שנייה לשאלה שלנו: אם עיקר המצווה הוא הכבוד, הרי גם מי שמשלם על הלינה לא קונה בכסף את הכבוד, את הסבר הפנים ואת השמחה בו.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: מהשאלה הראשונה לשנייה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">מותר להזמין גוי בשבת?</h2></div></div>
+<p class="chapter-intro">לפני שמגיעים לשאלת המצווה, צריך לברר את ההיתר: מה בין שבת ליום טוב, ומה עושים עם היין של הקידוש.</p>
+<article class="story-card" id="story-23" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מהשאלה הראשונה לשנייה</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשובה לשאלה הראשונה כבר ברורה. גם כשמקבלים כסף, נשאר הרבה מאוד ממצוות הכנסת אורחים:</p>
+<ul class="story-list"><li><strong>הכוונה:</strong> לפי המשנה ברורה, מי שעיקר רצונו לתת לאנשים מקום טוב, והכסף הוא פרנסה בלבד, מקיים מצווה.</li><li><strong>הליווי:</strong> לפי הרמב"ם עיקר המצווה הוא הליווי, ועליו אף אחד לא משלם.</li><li><strong>הכבוד:</strong> לפי המהר"ל עיקר המצווה הוא כבוד צלם האלוקים שבאדם, ואת הכבוד ואת הלב לא קונים בכסף.</li></ul>
+<p>אבל באורחים מגרמניה יש עוד קושי, גדול יותר: הם אינם יהודים. האם הכנסת אורחים, ליווי וכבוד צלם אלוקים, שייכים גם כשהאורח הוא גוי? וקודם כל: האם בכלל מותר להזמין גוי לשולחן שבת?</p>
+<p class="bold-para">שלושת היסודות, הכוונה, הליווי והכבוד, משלימים זה את זה. ועכשיו צריך לבדוק אם הם תקפים גם מעבר לגבולות עם ישראל.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: הרב עונה: מותר להזמין גוי בשבת ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הרב עונה: מותר להזמין גוי בשבת</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפני שמחליטים, שואלים רב. נשלחה שאלה לרב של קהילה חרדית בחיפה, דרך חתנו: האם יש מצווה להזמין אותם? האם מותר?</p>
+<p>התשובה ההלכתית הגיעה: <strong>אין בעיה להזמין אותם</strong>. כך פוסק השולחן ערוך (אורח חיים שכה, א): מותר להזמין גוי בשבת.</p>
+<p>אבל למה צריך בכלל לכתוב את זה? למה שיעלה על הדעת שיהיה אסור? כדי להבין, צריך להסתכל על יום טוב.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: ביום טוב: אסור להזמין ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ביום טוב: אסור להזמין</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת ביצה (כא, ב) קובעת שביום טוב אסור להזמין גוי. למה? כי ביום טוב מותר לבשל, אבל רק לצורך יהודים. נאמר "אַךְ אֲשֶׁר יֵאָכֵל לְכָל נֶפֶשׁ הוּא לְבַדּוֹ יֵעָשֶׂה לָכֶם" (שמות יב, טז). חז״ל דרשו: "לכם", ולא לגויים.</p>
+<p>אם תזמין גוי ביום טוב, אתה עלול להוסיף בשבילו עוד קדרה, עוד מנה. לכן חז״ל גזרו: לא מזמינים גויים ביום טוב.</p>
+<p>בשבת אין את החשש הזה, כי בשבת ממילא לא מבשלים, לא בשביל יהודי ולא בשביל גוי.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: הכוס שהופכת למוקצה ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הכוס שהופכת למוקצה</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובכל זאת, הפוסקים דנים בבעיה אחרת בשבת: <strong>היין</strong>. אתה עושה קידוש ונותן לגוי לשתות מן היין. היין שנגע בו גוי נעשה "יין נסך", אסור בהנאה. ומה קורה לכוס? היא מלאה ביין אסור, ונעשית מוקצה. ויש כלל: אסור לגרום לכלי להיות מוקצה בשבת, זה נקרא "מבטל כלי מהיכנו".</p>
+<p>בכוס חד פעמית אולי אין בעיה, כי ממילא זורקים אותה. אבל בזמנם, כוסות היו כלים של ממש.</p>
+<p>למעשה, להלכה, מותר להזמין גוי בשבת, אף על פי שהכוס עלולה להיעשות מוקצה. ויש גם פתרון פשוט: לתת לו יין מבושל, שאין בו דין יין נסך.</p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: יין מבושל, ולמה בזמנם הוא לא כיבד ←</a></div>
+</article>
+<article class="story-card" id="story-27" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יין מבושל, ולמה בזמנם הוא לא כיבד</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יין מבושל אינו נאסר במגע גוי. ולמה? הסבר אחד: בזמן חז״ל יין מבושל היה יין פחות, לא יין שמגישים לאורח מכובד. כל האיסור של יין נסך נועד להרחיק מקרבה יתרה לגויים בשעת שתייה ושמחה. יין מבושל, שלא היה מכובד, לא יצר את הקרבה הזאת.</p>
+<p>זה כמו אורח שמגישים לו תמיד את היין הזול ביותר. הוא מרגיש שלא מכבדים אותו.</p>
+<p>היום רוב היינות הזולים הם מבושלים או מפוסטרים, ויש מחלוקת אם פסטור נחשב בישול לעניין זה. יין משובח בדרך כלל אינו מבושל, כי הבישול פוגע בטעמו.</p>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: שמעון בן שטח והמרגלית ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🍷</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">שבת אחת עם אורחים מגרמניה</h2></div></div>
+<p class="chapter-intro">קידוש השם, פסוק בקריאת התורה שהגיע בדיוק בזמן, וקידוש של שבת בבוקר שהשאיר רושם עמוק.</p>
+<article class="story-card" id="story-28" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שמעון בן שטח והמרגלית</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב הוסיף: אם הם רוצים לראות יהדות, יש בזה גם עניין של <strong>קידוש שם שמיים</strong>. לא כדי שיתגיירו, אלא כדי שיראו כמה נפלא הוא העם היהודי.</p>
+<p>הדוגמה המפורסמת היא שמעון בן שטח. הוא קנה חמור מגוי, ותלמידיו מצאו על צווארו מרגלית יקרה מאוד. מעיקר הדין, אבדת גוי מותרת, אין חובה להחזיר אותה. אבל שמעון בן שטח החזיר את המרגלית לגוי.</p>
+<p>ומה קרה? הגוי לא התגייר ולא שינה את חייו. אבל הוא אמר: "ברוך אלוקי שמעון בן שטח". הוא ראה יהודי ישר, והלל את אלוקי ישראל.</p>
+<p class="bold-para">זה קידוש השם: שגוי יראה יהודי, ויעריך את אלוקי ישראל.</p>
+</div><div class="story-next"><a href="#story-29">הקטע הבא: שעת הסעודה לא מתאימה ←</a></div>
+</article>
+<article class="story-card" id="story-29" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">שעת הסעודה לא מתאימה</h3><button class="copy-link" type="button" data-id="story-29">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בינתיים ההתלבטות נמשכה. שתי משפחות שכנות שהסכימו בהתחלה נסוגו. אחת חששה מחוסר הצניעות, השנייה יכלה לארח רק שניים.</p>
+<p>והאורחים עצמם תכננו תכנונים משלהם. הם חשבו שאצל יהודים, כמו אצלם, קובעים ארוחה בשעה שנוח, למשל בשמונה בערב. אבל בבית יהודי בחורף, הסעודה מתחילה מיד אחרי תפילת ערבית, בסביבות חמש. בשבילם זה היה מוקדם מדי, הם עוד לא יחזרו מטיול בחיפה.</p>
+<p>וכך, נראה היה שהסיפור נגמר בלי סעודת שבת.</p>
+</div><div class="story-next"><a href="#story-30">הקטע הבא: &quot;ויעש להם משתה&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-30" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;ויעש להם משתה&quot;</h3><button class="copy-link" type="button" data-id="story-30">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשבת בבוקר, עלייה לתורה בחמישי, בפרשת תולדות. והפסוק הראשון בעלייה מספר על אבימלך, אחוזת מרעהו ופיכול שר צבאו, שבאו אל יצחק:</p>
+<blockquote>וַיַּעַשׂ לָהֶם מִשְׁתֶּה וַיֹּאכְלוּ וַיִּשְׁתּוּ. וַיַּשְׁכִּימוּ בַבֹּקֶר וַיִּשָּׁבְעוּ אִישׁ לְאָחִיו (בראשית כו, ל-לא)</blockquote>
+<p>יצחק אבינו עשה סעודה לאורחים גויים, הם לנו אצלו, והשכימו בבוקר. התורה מספרת את זה בשבחו.</p>
+<p>זה היה כמו סימן משמיים, ממש באותה שבת: אם התורה מספרת כך על יצחק, כנראה גם כאן צריך לנהוג כך.</p>
+</div><div class="story-next"><a href="#story-31">הקטע הבא: מי רוצה לבוא לקידוש? ←</a></div>
+</article>
+<article class="story-card" id="story-31" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מי רוצה לבוא לקידוש?</h3><button class="copy-link" type="button" data-id="story-31">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי תפילת שחרית הלך בעל הבית ודפק על דלת הדירה: "מי רוצה לבוא לראות קידוש של שבת?". הם תכננו לנסוע לעכו, אבל שמחו מאוד, ובאו.</p>
+<p>קידוש בבוקר, יין, ועל השולחן "לחם משנה" של עוגות. הקיצור שולחן ערוך כותב שיש מצווה לעשות לחם משנה גם בקידוש של הבוקר. ואיך עושים לחם משנה בעוגה? לוקחים שתי עוגות שלמות, ואם יש רק עוגה פרוסה, לא יוצאים בה. מצמידים שתיים, ומברכים.</p>
+<p>הם הרגישו לא נעים לא לברך כשראו שכולם מברכים, ושאלו בדיוק איך מברכים. שמעו שירי שבת, שאלו שאלות, ונהנו מאוד.</p>
+</div><div class="story-next"><a href="#story-32">הקטע הבא: אנגלית של בית ספר וגוגל טרנסלייט ←</a></div>
+</article>
+<article class="story-card" id="story-32" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אנגלית של בית ספר וגוגל טרנסלייט</h3><button class="copy-link" type="button" data-id="story-32">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השיחה לא הייתה פשוטה. בעל הבית לא דובר אנגלית שוטפת, והוזמן שכן שיודע אנגלית טוב, שיעזור לתרגם. בשאר הזמן היה גוגל טרנסלייט: כותבים בעברית, והם קוראים את התרגום על המסך. ומה שנשאר מבית הספר, "good morning", גם עזר.</p>
+<p>בסוף הם יצאו, נרגשים מאוד. זו הייתה הפעם הראשונה בחייהם שראו שבת אצל יהודים.</p>
+<p>וביום שני הגיעה הודעה דרך אתר האירוח: "באנו לראות איך נראית שבת אצל יהודים, ואיך הם עושים שבת. זה היה מרגש מאוד. אתם אנשים נחמדים מאוד". מכתב מרגש לקרוא.</p>
+</div><div class="story-next"><a href="#story-33">הקטע הבא: &quot;תשקיעי באנגלית&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-33" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;תשקיעי באנגלית&quot;</h3><button class="copy-link" type="button" data-id="story-33">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי הסיפור הזה, אבא אמר לבתו: "תשקיעי טוב באנגלית". למה? כי הנביא ישעיהו מתאר את ימי הגאולה, שגויים רבים יבואו לירושלים:</p>
+<blockquote>וְהָלְכוּ עַמִּים רַבִּים וְאָמְרוּ לְכוּ וְנַעֲלֶה אֶל הַר ה' אֶל בֵּית אֱלֹקֵי יַעֲקֹב וְיֹרֵנוּ מִדְּרָכָיו וְנֵלְכָה בְּאֹרְחֹתָיו (ישעיהו ב, ג)</blockquote>
+<p>היום כבר רואים התחלה של זה: גויים שסתם רוצים לבוא לארץ ישראל, לראות יהודים, ללמוד. זה מעט ממה שיהיה, וזה עוד ילך ויגדל.</p>
+<div class="honey-box">🍯 כשגוי בא לראות שבת, הוא פוגש לא רק ארוחה. הוא פוגש את אלוקי ישראל דרך הבית שלך.</div>
+</div><div class="story-next"><a href="#story-34">הקטע הבא: &quot;אני נכד של אברהם אבינו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-34" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;אני נכד של אברהם אבינו&quot;</h3><button class="copy-link" type="button" data-id="story-34">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומה אמרו להם על עצמם? "אני נכד של אברהם אבינו, שהיה מכניס אורחים, ושמח כשיש אורחים". הם, פרוטסטנטים, מכירים את התנ"ך. ברגע אחד הבינו מאיפה מגיעה הכנסת האורחים הזאת.</p>
+<p>אבל השאלה ההלכתית עדיין עומדת: <strong>האם באמת יש מצוות הכנסת אורחים בגוי?</strong> או שמותר, ואולי יש קידוש השם, אבל לא מצווה של הכנסת אורחים? כדי לענות, צריך לחפש בספרים.</p>
+</div><div class="story-next"><a href="#story-35">הקטע הבא: אחי המהר&quot;ל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">📖</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">יש מצווה בגוי? ספר החיים והרמב&quot;ם</h2></div></div>
+<p class="chapter-intro">מקור אחד שמדבר במפורש, ועוד מקור שמגלה בין השורות: הכל תלוי מאיזו מצווה נובעת הכנסת אורחים.</p>
+<article class="story-card" id="story-35" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אחי המהר&quot;ל</h3><button class="copy-link" type="button" data-id="story-35">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את המהר"ל מפראג כולם מכירים. אבל למהר"ל היה אח, רבי חיים, שחיבר "ספר החיים". הוא לא התפרסם כמו אחיו, ורוב האנשים מכירים אותו רק כ"אחי המהר"ל". והוא היה גדול בתורה, תלמיד חבר של הרמ"א, שהאשכנזים נוהגים לפי פסקיו.</p>
+<p>בספר החיים הוא כותב איך צריך אדם לנהוג באורחים שמביא לביתו, ומונה דברים שלמדנו מאברהם אבינו: שיהיה שמח לקראתם, שלא יצער אותם, שיכיר להם טובה על שבאו לביתו, כאילו הם עושים לו טובה ולא הוא להם. כמו אברהם, שרץ לקראתם והשתחווה להם.</p>
+<p>שיפציר בהם שיאכלו אצלו, שיאמר מעט ויעשה הרבה, כמו אברהם שאמר "פת לחם" והביא סעודה שלמה.</p>
+</div><div class="story-next"><a href="#story-36">הקטע הבא: &quot;ויעשה כן אף לנוכרי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-36" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;ויעשה כן אף לנוכרי&quot;</h3><button class="copy-link" type="button" data-id="story-36">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואז מוסיף ספר החיים משפט מפתיע: וכך יעשה <strong>אף לנוכרי</strong>, אף לאיש נוכרי שאינו מכיר אותו, כדרך שעשה אברהם, שהרי סבר שהאורחים שלו ערבים שמשתחווים לאבק רגליהם.</p>
+<p>כלומר, לפי ספר החיים יש מצווה לארח גם גוי, וזה נלמד מאברהם אבינו. אברהם לא ידע שהם מלאכים. הוא חשב שהם עוברי דרכים ערבים, ובכל זאת רץ, השתחווה והאכיל.</p>
+<p class="bold-para">לפי ספר החיים, הכנסת אורחים היא דרכו של אברהם, והיא כוללת כל אדם.</p>
+</div><div class="story-next"><a href="#story-37">הקטע הבא: אבל אברהם עוד לא היה &quot;יהודי&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-37" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אבל אברהם עוד לא היה &quot;יהודי&quot;</h3><button class="copy-link" type="button" data-id="story-37">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לשאול על הלימוד הזה: האם אפשר להביא ראיה מאברהם אבינו? בזמנו עוד לא הייתה הבדלה בין ישראל לעמים. עוד לא ניתנה תורה.</p>
+<p>אחת הסיבות שאנחנו נוהגים היום אחרת עם גויים היא שאחרי מתן תורה צריך שתהיה הבדלה ניכרת בין ישראל לעמים. והמצווה "וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ" (ויקרא יט, יח), ברור שנאמרה על "רעך", על יהודי.</p>
+<p>אז האם אפשר ללמוד מאברהם? זו בדיוק השאלה. ובשביל לענות עליה, צריך להבין מאיזו מצווה בכלל נובעת הכנסת אורחים.</p>
+</div><div class="story-next"><a href="#story-38">הקטע הבא: הגמרא: מפרנסים עניי נכרים ←</a></div>
+</article>
+<article class="story-card" id="story-38" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הגמרא: מפרנסים עניי נכרים</h3><button class="copy-link" type="button" data-id="story-38">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת גיטין (סא, א) אומרת:</p>
+<blockquote>מפרנסים עניי נכרים עם עניי ישראל, ומבקרים חולי נכרים עם חולי ישראל, וקוברין מתי נכרים עם מתי ישראל, מפני דרכי שלום</blockquote>
+<p>דוגמה מעשית: בכולל יש פינת קפה לכל מי שנכנס. הקפה נקנה מתרומות של הרבה אנשים. מגיע מדי פעם הומלס, לא ברור אם הוא יהודי, ולוקח קפה בכוס חד פעמית. מה עושים? אם זו קופה פרטית, זכותו של בעל הקופה. אבל בקופה ציבורית, "מפרנסים עניי נכרים עם עניי ישראל". לא אומרים לו כלום, ונותנים לו לשתות.</p>
+</div><div class="story-next"><a href="#story-39">הקטע הבא: פשט הגמרא: לחיות זה לצד זה ←</a></div>
+</article>
+<article class="story-card" id="story-39" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">פשט הגמרא: לחיות זה לצד זה</h3><button class="copy-link" type="button" data-id="story-39">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה פירוש "מפני דרכי שלום"? הפשט הפשוט: אנחנו חיים בתוך עולם, ולפעמים באותה מדינה עם גויים. אם יהודים יתייחסו לשכן הגוי כאילו הוא אבן, כאילו אינו קיים, גם הוא יתייחס אליהם כך, ויהיה קשה מאוד לחיות.</p>
+<p>כשהיחס הוא יחס נורמלי, מצליחים להסתדר. לא תמיד בנחת, אבל מצליחים.</p>
+<p>ולכן אחת ההשלכות של "דרכי שלום": רופא יהודי צריך להיזהר מאוד לא לדחות גוי בלי הסבר. אם המכשיר לא עובד, כמו בסיפור הרופא, הגוי עלול לחשוב שהיהודי לא מטפל בו כי הוא גוי. וזה בדיוק מה שאסור שיקרה.</p>
+</div><div class="story-next"><a href="#story-40">הקטע הבא: הרמב&quot;ם: טוב ה&#x27; לכל ←</a></div>
+</article>
+<article class="story-card" id="story-40" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הרמב&quot;ם: טוב ה&#x27; לכל</h3><button class="copy-link" type="button" data-id="story-40">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>והרמב"ם (הלכות מלכים י, יב) מביא את אותה הלכה, אבל שימו לב איך הוא מסיים:</p>
+<blockquote>אפילו הגויים, ציוו חכמים לבקר חוליהם ולקבור מתיהם עם מתי ישראל ולפרנס ענייהם בכלל עניי ישראל מפני דרכי שלום, הרי נאמר "טוב ה' לכל ורחמיו על כל מעשיו", ונאמר "דרכיה דרכי נעם וכל נתיבותיה שלום"</blockquote>
+<p>הרמב"ם לא מסתפק ב"שלא יהיה בלגן". הוא מביא פסוקים: ה' טוב לכל, ורחמיו על כל מעשיו. וכל נתיבות התורה הן שלום.</p>
+<p class="bold-para">אצל הרמב"ם "דרכי שלום" אינו רק הסדר מעשי כדי שנוכל לחיות בשקט. זו מטרת התורה: להרבות טוב, אהבה ואחווה בעולם.</p>
+</div><div class="story-next"><a href="#story-41">הקטע הבא: הרב יואל שוורץ ובני נח ←</a></div>
+</article>
+<article class="story-card" id="story-41" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הרב יואל שוורץ ובני נח</h3><button class="copy-link" type="button" data-id="story-41">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את השאלה הזאת חידד הרב יואל שוורץ זצ"ל מירושלים, שכתב כמאתיים ספרים, ספר על כל נושא שלמד. פעם החליט לכתוב ספר שמסכם את הלכות שבע מצוות בני נח.</p>
+<p>יום אחד הגיעו אליו גויים שחיפשו בכל העולם מי כתב את ההלכות שלהם, ומצאו את ספרו. הם באו עם שאלות. "אין לי תשובות כרגע". שבוע אחר כך שוב באו, ושוב. לאט לאט נוצר שיעור קבוע בכל יום ראשון, והקבוצה גדלה, והוא הוציא בשבילם עוד ספרים. כך התחיל העיסוק בבני נח, שרבנים נוספים המשיכו אחר כך.</p>
+<p>בספרו הוא דן בשאלה שלנו, ואומר שלכאורה היא תלויה בשאלה <strong>מאיזו מצווה נובעת הכנסת אורחים</strong>.</p>
+</div><div class="story-next"><a href="#story-42">הקטע הבא: שתי מצוות, שתי תשובות ←</a></div>
+</article>
+<article class="story-card" id="story-42" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי מצוות, שתי תשובות</h3><button class="copy-link" type="button" data-id="story-42">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש שתי אפשרויות:</p>
+<ul class="story-list"><li><strong>"ואהבת לרעך כמוך"</strong>: כך כתב הרמב"ם בהלכות אבל, שכל מצוות החסד הן בכלל "ואהבת לרעך כמוך". לפי זה, אין מצוות הכנסת אורחים בגוי, כי "רעך" הוא יהודי.</li><li><strong>"וְהָלַכְתָּ בִּדְרָכָיו"</strong> (דברים כח, ט): מה הקב״ה מרחם, אף אתה רחם. והקב״ה דואג לכל העולם כולו, גם לגויים, נותן להם מזון ופרנסה. לפי זה, יש מצווה גם בגוי.</li></ul>
+<p>והנה הפלא: הגמרא אמרה רק "דרכי שלום", טעם מעשי. אבל הרמב"ם הוסיף "טוב ה' לכל ורחמיו על כל מעשיו". כלומר, כמו שהקב״ה דואג להם, אף אתה דאג להם. זה בדיוק "והלכת בדרכיו".</p>
+<p>בתשובה ברורה אי אפשר להכריע, כי הרמב"ם כתב את שני הטעמים במקומות שונים. אבל ברור שיש כאן הרבה יותר מסתם היתר.</p>
+</div><div class="story-next"><a href="#story-43">הקטע הבא: למעשה: לא לחפש, אבל לא לדחות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">💎</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">חביב אדם, חביבים ישראל</h2></div></div>
+<p class="chapter-intro">איך נוהגים למעשה, מה רודף אחרי מי שעושה חסד, ומשנה אחת של רבי עקיבא שמסדרת את כל התמונה.</p>
+<article class="story-card" id="story-43" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למעשה: לא לחפש, אבל לא לדחות</h3><button class="copy-link" type="button" data-id="story-43">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למעשה נראה כך: אל תלך לחפש גויים לארח. אברהם אבינו ישב בפתח האוהל בחום היום וחיפש עוברי דרכים. אנחנו מחפשים יהודים. לכתחילה, עדיף שיבואו אליך יהודים.</p>
+<p>אבל אם הזדמנו לפניך גויים, וזה מה שה' שלח לך כרגע, יש בזה מצווה. לפי ספר החיים, לפי "והלכת בדרכיו", ולפעמים גם משום קידוש השם.</p>
+<p>ובאותה שבת, כמו בדרך נס, שלוש משפחות יהודיות שהיו אמורות להגיע ביטלו, כל אחת מסיבה אחרת. נשאר רק הקבוצה מגרמניה. כנראה בורא עולם סובב כך, שדווקא הם יגיעו.</p>
+<div class="honey-box">🍯 לא כל אורח בוחרים. לפעמים האורח שהגיע הוא בדיוק השליחות של אותה שבת.</div>
+</div><div class="story-next"><a href="#story-44">הקטע הבא: מה מותר לתת יותר מן החוזה ←</a></div>
+</article>
+<article class="story-card" id="story-44" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה מותר לתת יותר מן החוזה</h3><button class="copy-link" type="button" data-id="story-44">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ויש כאן עוד שאלה, יומיומית: האם מותר לתת לגוי דברים שאינך חייב לו? המצעים שלא היו בחוזה, עוגה שמשאירים בדירה, הקלה במחיר.</p>
+<p>גם זה תלוי באותה שאלה. אם הכנסת אורחים נובעת מ"ואהבת לרעך כמוך", אולי אין מקום לתת לגוי מתנות חינם. אם היא נובעת מ"והלכת בדרכיו", הרי כמו שה' דואג לכל בריותיו, גם אנחנו מטיבים.</p>
+<p>לפי ספר החיים, שלמד מאברהם אבינו, ולפי הרמב"ם, שהביא "טוב ה' לכל", יש בזה מקום גדול.</p>
+</div><div class="story-next"><a href="#story-45">הקטע הבא: אך טוב וחסד ירדפוני ←</a></div>
+</article>
+<article class="story-card" id="story-45" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אך טוב וחסד ירדפוני</h3><button class="copy-link" type="button" data-id="story-45">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואיך מרגישים צדיק? סיפור יפה. זוג זקנים, פנסיונרים. הבעל היה כל היום עושה חסדים: עוזר, מלווה כסף, סוחב עגלות מן המכולת. היו גם שניצלו אותו. אשתו כעסה: "למה אתה צריך לעזור לכולם? שיסתדרו לבד! תנוח!". הם לא הגיעו להסכמה, והוא נסע אל החפץ חיים לשאול.</p>
+<p>בסעודה שלישית שר החפץ חיים "מזמור לדוד", ועצר אצל הפסוק "אַךְ טוֹב וָחֶסֶד יִרְדְּפוּנִי כָּל יְמֵי חַיָּי" (תהלים כג, ו). "לרדוף" נאמר בדרך כלל על דבר רע. מי צריך שירדפו אחריו? אלא, אמר, על כל אדם נגזר שדברים ירדפו אחריו. מי שלא זוכה, רודפים אותו נזילה שלא נגמרת, תיקונים, מכתבים ממס הכנסה ומביטוח לאומי, רופאים ותרופות. ומי שזוכה, במקום כל אלה רודפים אחריו אנשים שצריכים חסד: "בוא תעזור לי כאן".</p>
+<p>הזקן שמע, הבין שזו התשובה בשבילו, וחזר הביתה. החפץ חיים לא ידע מי יושב מולו. אבל לצדיק יש תחושה: עכשיו צריך לומר את הדבר הזה. ובדיוק אז יושב שם האדם שצריך לשמוע אותו.</p>
+</div><div class="story-next"><a href="#story-46">הקטע הבא: רבי עקיבא: שלוש חביבויות ←</a></div>
+</article>
+<article class="story-card" id="story-46" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">רבי עקיבא: שלוש חביבויות</h3><button class="copy-link" type="button" data-id="story-46">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואת הכל מסכמת המשנה באבות (ג, יד), בדברי רבי עקיבא:</p>
+<blockquote>הוא היה אומר: חביב אדם שנברא בצלם, חבה יתרה נודעת לו שנברא בצלם, שנאמר "כי בצלם אלקים עשה את האדם". חביבין ישראל שנקראו בנים למקום... שנאמר "בנים אתם לה' אלקיכם". חביבין ישראל שנתן להם כלי חמדה... שנאמר "כי לקח טוב נתתי לכם תורתי אל תעזבו"</blockquote>
+<p>שלוש מדרגות של חביבות: כל אדם, כל יהודי, ובן תורה.</p>
+</div><div class="story-next"><a href="#story-47">הקטע הבא: כל אדם, כל יהודי, ובן תורה ←</a></div>
+</article>
+<article class="story-card" id="story-47" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כל אדם, כל יהודי, ובן תורה</h3><button class="copy-link" type="button" data-id="story-47">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p><strong>חביב אדם שנברא בצלם.</strong> כל אדם, גם גוי. עצם זה שה' ברא אותו בצלמו, כבר יש בו חשיבות. וכמו שאמר המהר"ל, כשמכבדים אותו, מכבדים את צלם האלוקים שבו.</p>
+<p><strong>חביבים ישראל שנקראו בנים למקום.</strong> יהודי הוא הרבה יותר: בן של הקב״ה. לכן מלכתחילה מחפשים אורחים יהודים.</p>
+<p><strong>חביבים ישראל שניתן להם כלי חמדה.</strong> ואם זכית לארח יהודי שהוא גם בן תורה, שהתורה חיה בתוכו, זו הזכות הגדולה מכולן.</p>
+<p class="bold-para">כל אורח, מכל מדרגה, הוא הזדמנות לכבד את מי שברא אותו. ונזכה כולנו, בעזרת ה', לקיים את המצווה הזאת בשמחה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
