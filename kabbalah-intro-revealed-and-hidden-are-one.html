@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔭 מבוא לתורת הנסתר: הפשט והסוד הם אחד</title>
+<meta name="description" content="למה הסוד אינו תורה אחרת אלא הפנימיות של הפשט, איך כל העולם הגשמי הוא משל לעולם הרוחני, ואיך עומק הקבלה מתגלה בתוך ההלכה הפשוטה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🔭 מבוא לתורת הנסתר: הפשט והסוד הם אחד</h1>
+  <p class="hero-subtitle">למה הסוד אינו תורה אחרת אלא הפנימיות של הפשט, איך כל העולם הגשמי הוא משל לעולם הרוחני, ואיך עומק הקבלה מתגלה בתוך ההלכה הפשוטה</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-9 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/P9s9eaXaY6A" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🔭 פשט וסוד: חיצוניות ופנימיות</a><ul class="toc-stories"><li><a href="#story-1">משקפת וטלסקופ</a></li><li><a href="#story-2">לא שניים – אחד</a></li><li><a href="#story-3">למה המלאכים רצו את התורה?</a></li><li><a href="#story-4">אמת שמותאמת לכל העולמות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">📜 הלוחות הראשונים והשניים</a><ul class="toc-stories"><li><a href="#story-5">אבן אלוקית ואבן של משה</a></li><li><a href="#story-6">אלמלא חטא העגל</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🌍 העולם הגשמי: משל לעולם הרוחני</a><ul class="toc-stories"><li><a href="#story-7">כוחות שלא רואים</a></li><li><a href="#story-8">&quot;ויהי כן&quot; ו&quot;ויעש&quot;: בריאה כפולה</a></li><li><a href="#story-9">העיוור והחלב</a></li><li><a href="#story-10">&quot;וידבר ה&#x27;&quot; – בלי פה ובלי גלי קול</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">✍️ הקבלה בתוך ההלכה</a><ul class="toc-stories"><li><a href="#story-11">&quot;אחד ואין יחיד כיחודו&quot;</a></li><li><a href="#story-12">סופר, מלך ושם ה&#x27;</a></li><li><a href="#story-13">כתיבה בשבת: חצי מילה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🗝️ &quot;הביאני המלך חדריו&quot;: הסוד בדור הגאולה</a><ul class="toc-stories"><li><a href="#story-14">מן המתכת אל האטום</a></li><li><a href="#story-15">אבן המפתח: רצון ויכולת</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🔭</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">פשט וסוד: חיצוניות ופנימיות</h2></div></div>
+<p class="chapter-intro">התורה נלמדת בארבע דרכים: פשט, רמז, דרש וסוד. נדמה לנו שאלה ארבעה פירושים שונים שפשוט אינם סותרים זה את זה. האמת עמוקה יותר.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">משקפת וטלסקופ</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אדם עומד מול נוף ורואה משהו. אם יש בידו משקפת טובה – הוא רואה הרבה יותר. ואם הוא עומד בראש מגדל גבוה עם טלסקופ גדול, הוא רואה דברים שבעין רגילה לא היה רואה כלל. ולא רק דברים נוספים: גם את אותם הדברים עצמם הוא רואה בבהירות אחרת לגמרי.</p>
+<p>כך התורה. היא לא נכתבה כמו משפט פשוט – "אני רוצה לאכול ביצה", שבו ביצה היא ביצה ולא לחם. מראש היא נכתבה כך שאפשר ללמוד אותה בכמה רבדים, מן הפשוט אל העמוק, בלי שום סתירה ביניהם.</p>
+<div class="honey-box">🍯 הפשט והסוד אינם שני נופים. זה אותו נוף – בעין רגילה ובטלסקופ.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: לא שניים – אחד ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לא שניים – אחד</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נדמה לנו שיש פשט, יש רמז, יש דרש ויש סוד, וכל אחד מהם יחידה בפני עצמה. התורה נכתבה בחכמה כזאת שאפשר לפרש אותה כך וגם כך – וזהו.</p>
+<p>זה לא מדויק. <strong>הפשט והסוד הם בעצם אחד.</strong> הפשט הוא החיצוניות של הדברים, והסוד הוא הפנימיות שלהם. זה לא שני דברים נפרדים שצריך לבדוק אם הם סותרים זה את זה; הסוד הוא הפנים של מה שאנחנו קוראים פשט.</p>
+<p>כמו אדם: יש לו פנים שרואים מבחוץ ויש לו נשמה שבפנים. אף אחד לא יאמר שאלה שני אנשים.</p>
+<p class="bold-para">הסוד אינו תורה אחרת. הוא הלב של אותה תורה.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: למה המלאכים רצו את התורה? ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">למה המלאכים רצו את התורה?</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא מספרת שכאשר עלה משה למרום, אמרו מלאכי השרת לפני הקדוש ברוך הוא: "מה לילוד אשה בינינו?" אמר להם: "לקבל תורה בא." אמרו: חמדה גנוזה שגנוזה לך מאות דורות קודם שנברא העולם – אתה מבקש לתתה לבשר ודם? אמר הקדוש ברוך הוא למשה: "החזר להן תשובה." ומשה ענה: מה כתוב בתורה? "לא תרצח, לא תנאף, לא תגנוב" – קנאה יש ביניכם? יצר הרע יש ביניכם? (שבת פח ע"ב)</p>
+<p>אבל השאלה גדולה: למה בכלל רצו המלאכים את התורה? וכי מלאכים אוכלים, שצריך לומר להם מה מותר ומה אסור? ועוד: חז"ל אמרו שהתורה קדמה לעולם. אם אין עולם, אין גנבים ואין מה לגנוב – בשביל מי נכתב "לא תגנוב"?</p>
+<p class="bold-para">כנראה יש בתורה משהו שאיננו תלוי בעולם שלנו כלל.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: אמת שמותאמת לכל העולמות ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אמת שמותאמת לכל העולמות</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התשובה: התורה כפי שאנחנו קוראים אותה בדרך הפשט היא התורה כפי שהיא מותאמת לעולם החיצוני שלנו. אבל יש לה פנימיות – "סתרי תורה" – והפנימיות הזאת היא אמת מוחלטת, מעל העולם ובלי שום קשר אליו.</p>
+<p>מפני שהתורה היא האמת המוחלטת, היא מתאימה לכל העולמות – לנמוכים ביותר ולגבוהים ביותר – ולכן גם לעולם שלנו. כאן היא לובשת צורה של "לא תגנוב" ו"לא תרצח" כפשוטם. זה מה שנקרא פשט: ההתאמה של האמת לעולם שלנו.</p>
+<p>המלאכים ראו את הפנימיות וחשבו שהיא שלהם. אבל דווקא לאדם יש מה שאין להם: הכוח להתחיל בעולם העשייה הגשמי ולטפס ממנו אל העולמות העליונים.</p>
+<div class="honey-box">🍯 האדם עומד בתחתית הסולם – ולכן רק הוא יכול לעלות בכל שלביו.</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: אבן אלוקית ואבן של משה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">הלוחות הראשונים והשניים</h2></div></div>
+<p class="chapter-intro">ההבדל בין שני זוגות הלוחות הוא ההבדל בין עולם שבו הסוד גלוי לבין עולם שבו הוא מוסתר.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אבן אלוקית ואבן של משה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>על הלוחות הראשונים נאמר:</p>
+<blockquote>"וְהַלֻּחֹת מַעֲשֵׂה אֱלֹקִים הֵמָּה וְהַמִּכְתָּב מִכְתַּב אֱלֹקִים הוּא חָרוּת עַל הַלֻּחֹת" (שמות לב, טז)</blockquote>
+<p>גם האבן וגם הכתב – מעשה אלוקים. אחרי חטא העגל, כשמשה שבר אותם, אמר לו הקדוש ברוך הוא:</p>
+<blockquote>"פְּסָל לְךָ שְׁנֵי לֻחֹת אֲבָנִים כָּרִאשֹׁנִים וְכָתַבְתִּי עַל הַלֻּחֹת אֶת הַדְּבָרִים אֲשֶׁר הָיוּ עַל הַלֻּחֹת הָרִאשֹׁנִים אֲשֶׁר שִׁבַּרְתָּ" (שמות לד, א)</blockquote>
+<p>הכתב שוב אלוקי, אבל האבן – "פסל לך" – אבן של משה, אבן טבעית. ובארון בבית המקדש היו מונחים גם הלוחות השניים וגם שברי הלוחות הראשונים.</p>
+<p class="bold-para">אותו כתב בדיוק – על שני סוגים של חומר.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: אלמלא חטא העגל ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אלמלא חטא העגל</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הלוחות הראשונים הם פנימיות התורה: התגלות אלוקית, אמת מוחלטת, אור כל כך גדול שכל אחד מישראל יכול היה להבין את סודות התורה. אפילו האבן הייתה אלוקית – רואים את האלוקות בתוך החומר עצמו.</p>
+<p>הלוחות השניים הם דרך הפשט: יש בהם את המכתב האלוקי, אבל בחיצוניות רואים אבן רגילה.</p>
+<p>אלמלא חטא העגל, כשישראל היו קוראים בתורה לא היה הבדל בין פשט לסוד – <strong>הסוד היה הפשט</strong>. רק בגלל החטא החיצוניות של התורה הפכה לחיצוניות שאנחנו מכירים, והפנימיות נעשתה נסתרת.</p>
+<div class="honey-box">🍯 הסוד לא נוסף על התורה. הוא היה הפשט – לפני שהחומר התעבה.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: כוחות שלא רואים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🌍</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">העולם הגשמי: משל לעולם הרוחני</h2></div></div>
+<p class="chapter-intro">לא רק לתורה יש פנימיות וחיצוניות. כל הבריאה בנויה כך.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כוחות שלא רואים</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמסתכלים על העולם, נראה שהוא מתנהל לפי חוקי טבע קבועים, בסדר מסודר. זו החיצוניות של הבריאה.</p>
+<p>אבל מכתבי הקודש – ואפשר לומר שהיום גם מתוך המחקר – ברור שקיימים בעולם גם כוחות רוחניים, לא רק הכוחות הפיזיים שאנחנו מכירים. לכל מציאות גשמית יש מציאות רוחנית שאחראית עליה, ומכוחה היא חיה וקיימת.</p>
+<p>מה שאנחנו רואים הוא רק החיצוניות של הבריאה – המציאות הגשמית. הפנימיות שלה היא הכוחות הרוחניים שמחיים אותה.</p>
+<p class="bold-para">מי שמסתכל בעין רגילה רואה טבע. מי שמסתכל במשקפת רואה מה מחיה את הטבע.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: &quot;ויהי כן&quot; ו&quot;ויעש&quot;: בריאה כפולה ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;ויהי כן&quot; ו&quot;ויעש&quot;: בריאה כפולה</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם יש בריאה רוחנית – האם ייתכן שהתורה תספר רק על הבריאה הגשמית? הרי עיקר הבריאה הוא הרוחני! ומי שקורא היטב את מעשה בראשית רואה שבימים השונים הבריאה מתוארת בכפילות.</p>
+<p>ביום השני: "וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם... וַיַּעַשׂ אֱלֹקִים אֶת הָרָקִיעַ... וַיְהִי כֵן" (בראשית א, ו–ז). אם אמר שיהיה רקיע ועשה רקיע – מה מוסיף "ויהי כן"? מי שמספר "רציתי לעשות שולחן ועשיתי שולחן" לא מוסיף "וכך היה".</p>
+<p>ביום הרביעי: "וַיֹּאמֶר אֱלֹקִים יְהִי מְאֹרֹת... וַיְהִי כֵן. וַיַּעַשׂ אֱלֹקִים אֶת שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים" (שם, יד–טז). כבר נאמר "ויהי כן" – למה שוב "ויעש"?</p>
+<p>התשובה: יש כאן שתי בריאות. בריאה רוחנית – המהות של הרקיע, של המאורות – ובריאה גשמית שיונקת ממנה. ברגע שיש המהות הרוחנית, ממילא נמשכת ממנה גם המציאות הגשמית.</p>
+<div class="honey-box">🍯 כל דבר בעולם נברא פעמיים: פעם בשורש, ופעם כאן אצלנו.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: העיוור והחלב ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">העיוור והחלב</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה בכלל צריך מציאות גשמית, אם יש רוחנית? לפי ספרי הקבלה – כי כל המציאות הגשמית היא <strong>משל</strong> למציאות הרוחנית.</p>
+<p>עיוור שואל את חברו: "מה קנית היום במכולת?" – "לחם וחלב." – "מה זה חלב?" – "נוזל כמו מים, בצבע לבן." – "מה זה לבן?" – "כמו הצבע של הקיר." – "ואיזה צבע יש לקיר?" – "לבן..."</p>
+<p>נסו להסביר לבן למי שמעולם לא ראה לבן. אי אפשר. אבל אילו ראה פעם אחת בחייו משהו לבן ורק אחר כך התעוור, אפשר היה לומר לו: "חלב הוא בצבע של הקיר שראית." זה לא יהיה מדויק, אבל יהיה לו כיוון לחשוב.</p>
+<p>זה בדיוק היחס בין הגשמי לרוחני. את העולם הרוחני איננו מסוגלים להבין, אבל העולם הגשמי נותן לנו קצה חוט.</p>
+<p class="bold-para">העולם שלנו הוא הפעם האחת שראינו לבן – כדי שנוכל לדמיין את מה שאי אפשר לראות.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: &quot;וידבר ה&#x27;&quot; – בלי פה ובלי גלי קול ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;וידבר ה&#x27;&quot; – בלי פה ובלי גלי קול</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתורה כתוב "וַיְדַבֵּר ה' אֶל מֹשֶׁה לֵּאמֹר", וכתוב שה' רואה ושומע. האם יש לקדוש ברוך הוא עיניים, אוזניים ופה? ודאי שלא. אבל אילו ניסו להסביר לנו את הדיבור האלוקי כפי שהוא – לא היינו מבינים כלום. מה פירוש דיבור בלי גלי קול? מה המהות הרוחנית של דיבור?</p>
+<p>לכן קיבלנו את כוח הדיבור: כדי שיהיה לנו משל, ונבין שיש מציאות של העברת דברים ממי שמדבר אל מי ששומע. כך יש לנו כיוון לדמיין את "וידבר ה'".</p>
+<p>ומה עם התפילה? אנחנו מדברים אל ה' בכלים שלנו, לא בכלים שלו – וכך צריך להיות. התורה לא תבקש מאדם להניח תפילין על זנב, לא מפני שזה לא מכובד, אלא מפני שאין לו זנב. ה' מבקש שנעבוד אותו בכלים שנתן לנו.</p>
+<div class="honey-box">🍯 איך פעולה גשמית – הנחת תפילין, נטילת לולב, אכילת מצה – משפיעה על עולמות רוחניים? זו שאלה עמוקה, ולפני שמגיעים אליה צריך ללמוד את שפת הקבלה, כמו שכל מקצוע מתחיל במושגים שלו.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: &quot;אחד ואין יחיד כיחודו&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">✍️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">הקבלה בתוך ההלכה</h2></div></div>
+<p class="chapter-intro">אם הפשט והסוד הם אחד, אפשר לראות את הסוד גם בהלכה הכי יבשה. שתי דוגמאות, שתיהן מאותו נושא.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;אחד ואין יחיד כיחודו&quot;</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>העולם שלנו הוא עולם של פירוד: כל דבר הוא מציאות נפרדת. גם מה שאנחנו קוראים "אחד" – ספר אחד, בית אחד – מורכב בעצם מהרבה חלקים: אלף דפים, אלפי לבנים. זה אחד מדומה.</p>
+<p>הקדוש ברוך הוא הוא אחד באמת – לא מורכב, לא מתחלק ולא נפרד. כמו שאומרים ב"יגדל": "אחד ואין יחיד כיחודו". המילה "אחד" שלנו היא רק משל, פתח קטן להבין, אבל היא אינה מבטאת את אחדותו.</p>
+<blockquote>"שְׁמַע יִשְׂרָאֵל ה' אֱלֹקֵינוּ ה' אֶחָד" (דברים ו, ד)</blockquote>
+<p class="bold-para">כל ה"אחד" שבעולם שלנו הוא הרכבה. ה"אחד" של ה' הוא אחד שאי אפשר לפרק.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: סופר, מלך ושם ה&#x27; ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">סופר, מלך ושם ה&#x27;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סופר יושב וכותב ספר תורה, ובאמצע נכנס אדם חשוב. מותר לו להפסיק באמצע מילה ולהשיב לו שלום. אבל אם הוא באמצע כתיבת השם המפורש – ההלכה היא שגם אם המלך עצמו שואל בשלומו, לא יפסיק עד שיסיים את השם.</p>
+<p>למה? רובנו נאמר: עניין של כבוד – כבוד ה' גדול מכבוד המלך. אבל אם כך, מי שהפסיק לא נהג כראוי – ולמה זה פוגע בספר התורה עצמו?</p>
+<p>העומק: כשאני כותב "משה" ומפסיק בין המ"ם לשי"ן – לא קרה כלום, כי האותיות הן יחידות נפרדות. אבל שם ה' הוא אחד ש"אין יחיד כיחודו". מי שהפסיק באמצעו – חילק אותו, ומה שנכתב כבר אינו אותו אחד.</p>
+<div class="honey-box">🍯 מאחורי הלכה של סופרים עומד אחד היסודות העמוקים של תורת הסוד.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: כתיבה בשבת: חצי מילה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כתיבה בשבת: חצי מילה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחת מל"ט מלאכות שבת היא כתיבה, והחיוב הוא בכתיבת שתי אותיות. (וחלילה לחשוב שאות אחת מותרת – אסור גם בה, רק שאין עליה את החיוב המלא.)</p>
+<p>מי שרצה לכתוב "ראובן", כתב שתי אותיות והתחרט – יש דעות שהוא חייב, כי כתב חצי "ראובן": כשיוסיפו את השאר, יהיה ראובן שלם.</p>
+<p>אבל מי שהתחיל לכתוב את השם המפורש וכתב רק את שתי אותיותיו הראשונות – לפי מה שמבואר כאן, הוא לא עשה כלום. כי אם יוסיפו אחר כך את השאר, זה כבר לא יהיה שם ה' האחד – יש בו הפסק.</p>
+<p class="bold-para">הקבלה איננה "מקצוע" נוסף ליד ההלכה, כמו כימיה ליד ביולוגיה. אם ה' אחד – התורה כולה אחת.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: מן המתכת אל האטום ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🗝️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">&quot;הביאני המלך חדריו&quot;: הסוד בדור הגאולה</h2></div></div>
+<p class="chapter-intro">דברים שעד לפני כמה דורות הוסתרו בקפידה מתחילים היום להתפרסם. למה דווקא עכשיו?</p>
+<article class="story-card" id="story-14" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מן המתכת אל האטום</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם הבנת העולם הייתה חיצונית: רואים מתכת – יודעים שזו מתכת, וזהו. בדורות האחרונים התחיל המדע לגלות את ההרכב הפנימי של כל חומר – אטומים, תאים, מבנים זעירים שאיש לא דמיין. גם את גוף האדם מכירים היום מבפנים.</p>
+<p>זה לא מקרה. יחד עם גילוי הפנימיות הגשמית מתגלה גם הפנימיות הרוחנית. ומה שפעם ידעו רק יחידי סגולה, נעשה היום נפוץ כמעט כמו תורת הנגלה.</p>
+<p>זה התנאי לביאת המשיח, שעיקרה להכיר את פנימיות הבריאה. כך אומר שלמה המלך:</p>
+<blockquote>"הֱבִיאַנִי הַמֶּלֶךְ חֲדָרָיו" (שיר השירים א, ד)</blockquote>
+<p class="bold-para">להיכנס לחדרים הפנימיים – להבין את פנימיות התורה ואת פנימיות העולם.</p>
+<div class="honey-box">🍯 לעתיד לבוא, כך מובא בספרי הקבלה, נחזור ללוחות הראשונים: כל הסודות יהיו גלויים, והסוד שוב יהיה הפשט.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: אבן המפתח: רצון ויכולת ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אבן המפתח: רצון ויכולת</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היסוד הראשון של הקבלה – אבן המפתח להבנתה – הוא שני מושגים: <strong>רצון ויכולת</strong>. יש רצון ויכולת אנושיים, ויש רצון ויכולת אלוקיים. נתחיל באדם, כי הוא המשל.</p>
+<p>אדם בנה בניין. אנחנו רואים את הבניין הגמור. אבל למה הוא בנה אותו? כי רצה. ולפני שרצה לבנות דווקא בניין, התעורר בו רצון כללי לעשות משהו. אדם קם בבוקר, ועוד לפני שהחליט מה, הוא רוצה לפעול.</p>
+<p>הרצון הכללי הזה כולל הרבה אפשרויות: לבנות בית, לעבוד בשדה, לייצר מכוניות, לתקן נעליים. רק אחר כך הוא מתמקד ומחליט: "אני בונה בית". ואז נכנסת היכולת – הכוחות, הכלים והחומרים שמביאים את הרצון לידי מעשה.</p>
+<p>מן הרצון הכללי, דרך ההחלטה הפרטית ועד המעשה – כך מתחיל להתבאר איך מן הרצון האלוקי הפשוט, שאין לו גבול, משתלשל עולם מוגבל ומוגדר. <strong>ומכאן הדרך ליסודות הגדולים של תורת הנסתר: אין סוף, וצמצום.</strong></p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
