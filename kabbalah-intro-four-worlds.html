@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌌 מבוא לתורת הנסתר: ארבעת העולמות</title>
+<meta name="description" content="אצילות, בריאה, יצירה ועשייה – ארבע דרגות של הסתר אלוקי, איך הן רמוזות במעשה בראשית, ולמה תכלית הבריאה היא לגלות ש&quot;אין עוד מלבדו&quot; גם בעולם שלנו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🌌 מבוא לתורת הנסתר: ארבעת העולמות</h1>
+  <p class="hero-subtitle">אצילות, בריאה, יצירה ועשייה – ארבע דרגות של הסתר אלוקי, איך הן רמוזות במעשה בראשית, ולמה תכלית הבריאה היא לגלות ש&quot;אין עוד מלבדו&quot; גם בעולם שלנו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-15 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/HFO6IIU7ang" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🌌 ארבעה עולמות בפסוק אחד</a><ul class="toc-stories"><li><a href="#story-1">שמי, בראתיו, יצרתיו, עשיתיו</a></li><li><a href="#story-2">עולם – מלשון העלם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">👁️ אין עוד מלבדו</a><ul class="toc-stories"><li><a href="#story-3">האמת שהעיניים לא רואות</a></li><li><a href="#story-4">גילוי הרצון ולא ישות נפרדת</a></li><li><a href="#story-5">לדעת – ולהשיב אל הלב</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">✨ עולם האצילות: צל של אור</a><ul class="toc-stories"><li><a href="#story-6">אצילות – מלשון צל</a></li><li><a href="#story-7">שם שהוא המהות</a></li><li><a href="#story-8">כבוד ה&#x27; – והדירה בתחתונים</a></li><li><a href="#story-9">סוף מעשה במחשבה תחילה</a></li><li><a href="#story-10">האלף השביעי: כשהמציאות הנפרדת כלה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🪜 בריאה, יצירה ועשייה</a><ul class="toc-stories"><li><a href="#story-11">עולם הבריאה: חושך, ויציאה ראשונה החוצה</a></li><li><a href="#story-12">חכמה ובינה, ושירת השרפים</a></li><li><a href="#story-13">עולם היצירה: מציאות שרצה ושבה</a></li><li><a href="#story-14">&quot;ברוך כבוד ה&#x27; ממקומו&quot;</a></li><li><a href="#story-15">עולם העשייה: ההעלם הגדול</a></li><li><a href="#story-16">שלום – שכלול מלכות</a></li><li><a href="#story-17">אהיה אשר אהיה – שם הגאולה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">📜 מעשה בראשית לאור ארבעת העולמות</a><ul class="toc-stories"><li><a href="#story-18">&quot;בראשית ברא&quot; – מתחילים מעולם הבריאה</a></li><li><a href="#story-19">&quot;יהי אור&quot; – האור הגנוז</a></li><li><a href="#story-20">&quot;יום אחד&quot; ו&quot;ויעש&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🔢 מספרים ששומרים זה על זה</a><ul class="toc-stories"><li><a href="#story-21">האלף והשבע מאות</a></li><li><a href="#story-22">955 רקיעים ותשע מאות ואחד פסוקים</a></li><li><a href="#story-23">משמר לעומת משמר</a></li><li><a href="#story-24">ארבעה שומרים, ארבעה עולמות</a></li><li><a href="#story-25">&quot;אשת חן תתמך כבוד&quot;</a></li><li><a href="#story-26">מאה ברכות ועשרים ושמונה אותיות</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌌</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">ארבעה עולמות בפסוק אחד</h2></div></div>
+<p class="chapter-intro">פסוק אחד בישעיהו פותח את כל המפה: ארבע מילים, ארבעה עולמות.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שמי, בראתיו, יצרתיו, עשיתיו</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אומר הנביא:</p>
+<blockquote>"כל הנקרא בשמי ולכבודי בראתיו יצרתיו אף עשיתיו" (ישעיהו מג, ז)</blockquote>
+<p>ועל כך אמרו חז"ל: "כל מה שברא הקדוש ברוך הוא בעולמו, לא בראו אלא לכבודו" (אבות ו, יא).</p>
+<p>לפי תורת הקבלה רמוזים בפסוק ארבעה שמות, והם ארבעת העולמות שהקדוש ברוך הוא ברא:</p>
+<ul class="story-list"><li><strong>"בשמי"</strong> – עולם האצילות. השם הוא דבר הנאצל מן האדם עצמו.</li><li><strong>"בראתיו"</strong> – עולם הבריאה.</li><li><strong>"יצרתיו"</strong> – עולם היצירה.</li><li><strong>"עשיתיו"</strong> – עולם העשייה.</li></ul>
+<p>בשלב הזה הדברים נשמעים מופשטים מאוד. האם באמת יש ארבעה עולמות נפרדים, או שזה רק משחק מילים? כדי להבין, צריך קודם להבין מה פירוש המילה "עולם".</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: עולם – מלשון העלם ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">עולם – מלשון העלם</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה העולם נקרא "עולם"? מלשון <strong>העלם</strong>. הקדוש ברוך הוא נעלם מן העולם. ליתר דיוק: הוא אינו נעלם, אלא העולם האמיתי נעלם מאיתנו – אנחנו לא רואים אותו כמו שהוא באמת.</p>
+<p>בהעלם הזה יש דרגות. בקצה אחד עומד עצמותו של הקדוש ברוך הוא – גילוי שאין כמותו. בקצה השני – העולם שלנו, שבו ההסתר גדול מאוד. ובין שני הקצוות יש עוד דרגות.</p>
+<p class="bold-para">עולמות פירושם העלמות. ארבעת העולמות הם ארבע דרגות של העלם אלוקי.</p>
+<div class="honey-box">🍯 כשאומרים "עולם", כדאי לשמוע גם "העלם": כל עולם הוא מידה מסוימת של הסתר, וכל עבודה בעולם היא גילוי של מה שהוסתר.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: האמת שהעיניים לא רואות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👁️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">אין עוד מלבדו</h2></div></div>
+<p class="chapter-intro">כדי להבין מה מוסתר, צריך לדעת מה האמת. והאמת היא שאין שום מציאות מלבד הקדוש ברוך הוא.</p>
+<article class="story-card" id="story-3" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האמת שהעיניים לא רואות</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אומרת התורה:</p>
+<blockquote>"וידעת היום והשבת אל לבבך כי ה' הוא האלוקים בשמים ממעל ועל הארץ מתחת אין עוד" (דברים ד, לט)</blockquote>
+<p>אין שום מציאות מלבד הקדוש ברוך הוא. כל מה שנראה לנו כמציאות נפרדת – אנשים, בעלי חיים, צמחים ואבנים – הוא בעצם מעין טעות אופטית.</p>
+<p>עכשיו מובן מה זה העלם: כשנדמה לנו שיש מציאות מלבדו, זה ההעלם הגדול ביותר שיכול להיות. הגילוי האמיתי הוא גילוי שמבטל כל מציאות אחרת – גילוי של "אין עוד מלבדו".</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: גילוי הרצון ולא ישות נפרדת ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">גילוי הרצון ולא ישות נפרדת</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אז מה אנחנו רואים כשאנחנו מסתכלים על העולם? כל קיום הבריאה הוא גילוי הרצון האלוקי. העולם נברא בעשרה מאמרות, וכל מאמר הוא גילוי רצון. הגילוי הזה איננו חד פעמי, מששת ימי בראשית; הוא נמשך בכל רגע, ומכוחו הבריאה מתקיימת.</p>
+<p>כשאני רואה אבן, עץ או אדם, אני לא רואה ישות נפרדת מהקדוש ברוך הוא. אני רואה גילוי של רצונו. ואם הגילוי היה מסתלק – המציאות הזו לא הייתה קיימת עוד; היש היה חוזר לאין.</p>
+<p>למה בכל זאת הבריאה נראית לנו כישות בפני עצמה? כי הרצון שמקיים אותה נעלם מעינינו. אילו ראינו אותו, היינו רואים מיד ש"אין עוד מלבדו".</p>
+<p class="bold-para">יש אחד – הקדוש ברוך הוא. כל השאר הוא גילוי רצונו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: לדעת – ולהשיב אל הלב ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לדעת – ולהשיב אל הלב</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את כל זה אפשר להבין בשכל. אפשר ללמוד קבלה ופילוסופיה ולדעת. אבל אני לא מרגיש את זה: אני מרגיש שיש כאן אדם, שם סוס, ופה אבן.</p>
+<p>לכן התורה אינה מסתפקת ב"וידעת היום". היא מוסיפה: <strong>"והשבת אל לבבך"</strong>. לא די לדעת; צריך שהידיעה תיכנס לתחושה, ושכאשר אני רואה כל דבר בעולם, ארגיש שאני רואה גילוי רצון אלוקי ולא מציאות נפרדת.</p>
+<p>לתרגם את השכל לעיניים ולכל החושים זו עבודה קשה מאוד. ההעלם האמיתי הוא שהחושים מלמדים אותנו אחרת.</p>
+<div class="honey-box">🍯 הדרך הארוכה ביותר בעולם היא מהראש אל הלב. ארבעת העולמות הם המפה של הדרך הזו.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: אצילות – מלשון צל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">✨</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">עולם האצילות: צל של אור</h2></div></div>
+<p class="chapter-intro">העולם העליון הוא עולם שאין בו העלם כלל, והתכלית של כל הבריאה היא שהגילוי שלו יתפשט עד אלינו.</p>
+<article class="story-card" id="story-6" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">אצילות – מלשון צל</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השורש של המילה "אצילות" הוא <strong>צל</strong>. הגוף עומד, והצל הוא רק תוצאה שלו. אם הגוף זז – הצל זז. אם הגוף מסתלק – הצל נעלם. לצל אין קיום משלו, וכולם מבינים זאת.</p>
+<p>עולם האצילות הוא עולם שאין בו שום ישות מלבד האלוקות. עולם שכולו "אין עוד מלבדו", שבו הכול רואים שהכול הוא צל אלוקי. הקשר בין הנבראים שם לבין מקורם גלוי, כמו הקשר בין הצל לגוף.</p>
+<p>על עולם האצילות נאמר בתיקוני הזוהר: "איהו וחיוהי חד, איהו וגרמוהי חד" – הוא וחיותו אחד, הוא וכליו אחד. האורות, הכוחות והכלים – הכול אחד, כי אין דבר מלבדו.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: שם שהוא המהות ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שם שהוא המהות</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בעולם שלנו שם הוא רק כינוי. כשאני קורא למישהו "יוסף", השם איננו הוא עצמו; זו רק דרך לפנות אליו.</p>
+<p>בעולם האצילות השם איננו כינוי. <strong>הוא ושמו אחד.</strong> אין שם הבדל בין פנימיות לחיצוניות, כי הכול הוא המהות האלוקית עצמה. לכן עולם האצילות נקרא בספרי הקבלה "רזא דשמא" – סוד שמו של הקדוש ברוך הוא.</p>
+<p>אותיות השם הקדוש רומזות לשלבים של ההשגה: האות הראשונה, י', כנגד <strong>חכמה</strong> – הנתון היסודי שיש לי. הה' הראשונה כנגד <strong>בינה</strong> – מה שאני מתבונן ומבין מתוך מה שאני יודע. הו' כנגד <strong>המידות</strong> – התכונות שהאדם רוכש לעצמו מתוך השכל. והה' האחרונה כנגד <strong>המלכות</strong>.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: כבוד ה&#x27; – והדירה בתחתונים ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כבוד ה&#x27; – והדירה בתחתונים</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה זה "כבוד" בפסוק "ולכבודי בראתיו"? הכבוד הוא התפשטות הגילוי של עולם האצילות אל העולמות התחתונים – שגם בהם תתבטל כל מציאות לפני המציאות האלוקית.</p>
+<p>על העתיד נאמר: "ונגלה כבוד ה' וראו כל בשר יחדו" (ישעיהו מ, ה). וה' אומר: "ואולם חי אני וימלא כבוד ה' את כל הארץ" (במדבר יד, כא). אמרו חז"ל שהקדוש ברוך הוא נתאווה להיות לו דירה בתחתונים (תנחומא, נשא).</p>
+<p>זו תכלית הבריאה: שמה שקיים בעולם האצילות – ששם שמו ומהותו אחד – יתפשט לכל העולמות שמתחתיו.</p>
+<p>אבל יש הבדל: בעולם האצילות זה נברא כך. בעולם העשייה זה תלוי בבחירה שלנו. כשאדם מגיע באמת ל"וידעת היום והשבת אל לבבך", הוא מאחד את העולמות והופך את העולם התחתון לדומה לעולם האצילות. זה פירוש "<strong>אף</strong> עשיתיו": אף בעולם העשייה, הנמוך מכולם, יתפשט הכבוד.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: סוף מעשה במחשבה תחילה ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">סוף מעשה במחשבה תחילה</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אנחנו אומרים בכל שבת: "סוף מעשה במחשבה תחילה". מה הייתה המחשבה התחילה, לפני הבריאה? "אין עוד מלבדו" – לא הייתה שום מציאות אחרת.</p>
+<p>וסוף המעשה, תכלית הבריאה, הוא שהעולם יחזור למצב של המחשבה התחילה: שגם בתוך העולם המלא והמגוון יתגלה שאין מציאות מלבדו.</p>
+<p class="bold-para">התכלית של הבריאה היא לחזור, מתוך העולם עצמו, אל האמת שהייתה לפני הבריאה.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: האלף השביעי: כשהמציאות הנפרדת כלה ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">האלף השביעי: כשהמציאות הנפרדת כלה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אמרו חז"ל: "שית אלפי שני הוי עלמא וחד חרוב" – שישת אלפים שנה העולם קיים, ואלף אחד חרב (סנהדרין צז, א). כל יום מששת ימי בראשית כנגד אלף שנים, והאלף השביעי כנגד השבת.</p>
+<p>ועל השבת כתוב: "ויכל אלוקים ביום השביעי מלאכתו אשר עשה" (בראשית ב, ב). והרי המלאכה נגמרה ביום השישי! ולמה דווקא "ויכל", כשיש מילים כמו גמר, השלים או סיים? כי "ויכל" רומז ל<strong>כיליון</strong>.</p>
+<p>אבל אין הכוונה בהכרח שתבוא סופה ותהרוס הכול. הכוונה שהתפיסה שלנו את המציאות כמציאות נפרדת תכלה. השמים, הים, היבשה והצמח יקבלו משמעות אחרת. היבשה שראינו כמציאות נפרדת תיעלם, ובמקומה נראה צל אלוקי.</p>
+<p>כך אומר הנביא על יום התגלות ה':</p>
+<blockquote>"בוא בצור והטמן בעפר מפני פחד ה' ומהדר גאונו... ונשגב ה' לבדו ביום ההוא" (ישעיהו ב, י–יא)</blockquote>
+<p>להיטמן פירושו לבטל את העצמיות. כשה' מתגלה, כל מציאות אחרת מתבטלת מעצמה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: עולם הבריאה: חושך, ויציאה ראשונה החוצה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🪜</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">בריאה, יצירה ועשייה</h2></div></div>
+<p class="chapter-intro">מתחת לאצילות יורדים שלושה עולמות, וכל אחד מהם הוא דרגה נוספת של העלם. את ההבדל ביניהם שומעים בשירת המלאכים.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">עולם הבריאה: חושך, ויציאה ראשונה החוצה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכל בוקר אנחנו מברכים: "יוצר אור ובורא חושך, עושה שלום ובורא את הכל". אם ה' יוצר אור, משמע שקודם היה חושך. ואכן בתחילת הבריאה כתוב "וחשך על פני תהום", ורק אחר כך "יהי אור".</p>
+<p>עולם הבריאה הוא החושך. בעולם האצילות לא ייתכנו כלל מציאות נפרדת. בעולם הבריאה כבר ייתכן נפרד – אבל רק <strong>בכוח ולא בפועל</strong>: במחשבה יש אפשרות כזו, במציאות עדיין אין.</p>
+<p>המילה "ברא" באה מ"בר" – חוץ: צמחי בר, חיות בר, מה שאינו בבית. בריאה היא יציאה ראשונה החוצה מן המציאות האחת.</p>
+<p>זה גם סוד <strong>החומר ההיולי</strong>. בעולם שלנו אין חומר בלי צורה ואין צורה בלי חומר: שולחן וכיסא עשויים מאותו עץ, ומה שמייחד אותם הוא הצורה. בעולם הבריאה יש חומר בלי צורה – ולכן רק בכוח, כי הצורה היא שנותנת לדבר את ייחודו בפועל.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: חכמה ובינה, ושירת השרפים ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">חכמה ובינה, ושירת השרפים</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היחס בין עולם האצילות לעולם הבריאה הוא כיחס בין חכמה לבינה. החכמה היא הנתון היסודי, ואין מלבדו דבר. הבינה היא התבוננות בחכמה, וכבר יש בה "אני" שמתבונן. לכן עולם הבריאה הוא יש מאין: לראשונה יש משהו נפרד, לפחות בכוח.</p>
+<p>בעולם הבריאה יש מלאכים, והם נקראים <strong>שרפים</strong> – מלשון שריפה וכיליון. מציאותם היא מציאות בכוח, שמבטלת את עצמה בכל רגע.</p>
+<p>ומה הם שרים?</p>
+<blockquote>"קדוש קדוש קדוש ה' צבאות מלא כל הארץ כבודו" (ישעיהו ו, ג)</blockquote>
+<p>מלא כל הארץ כבודו – כי בפועל אין שם שום מציאות נבדלת ממנו.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: עולם היצירה: מציאות שרצה ושבה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">עולם היצירה: מציאות שרצה ושבה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם עולם הבריאה הוא החושך, עולם היצירה הוא <strong>האור</strong>. כאן יש כבר מציאות נפרדת גם בפועל. אבל זו מציאות שמבטלת את עצמה: היא קיימת, ובכל רגע היא מכירה שהיא צל אלוקי וחוזרת ומתבטלת.</p>
+<p>עולם האצילות הוא כמו אב – רק נותן. בעולם הבריאה יש כבר מקבל, בכוח. עולם היצירה הוא כמו לידה: המידות שנולדות בלב מתוך החכמה והבינה, כבר בפועל.</p>
+<p>המלאכים בעולם היצירה נקראים <strong>חיות הקודש</strong>, ועליהם אומר יחזקאל:</p>
+<blockquote>"והחיות רצוא ושוב" (יחזקאל א, יד)</blockquote>
+<p>"רצוא" – התבטלות לאלוקות. "שוב" – חזרה אל המציאות. מתבטלת ומתקיימת, מתבטלת ומתקיימת. זה שלב ביניים: יש מציאות, אבל היא עוד לא עומדת בפני עצמה.</p>
+<p>בעולם היצירה הישות היא ישות כוללת, לא פרטית. מי שרואה בכל פרט גילוי של רצון ה', רואה את כל הפרטים שווים.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: &quot;ברוך כבוד ה&#x27; ממקומו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;ברוך כבוד ה&#x27; ממקומו&quot;</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שימו לב להבדל בשירה. השרפים בעולם הבריאה אומרים "מלא כל הארץ כבודו". החיות והאופנים אומרים:</p>
+<blockquote>"ברוך כבוד ה' ממקומו" (יחזקאל ג, יב)</blockquote>
+<p>יש "מקומו", ויש מקום אחר – מציאות נפרדת. לכן הם כבר לא מתארים מלוּאוּת, אלא מבקשים ומתפללים שהשפע יתפשט ממקומו אל כל המציאות.</p>
+<p>והם שרים "בקול רעש גדול" – הרעש הגדול הוא הכיסופים הפנימיים להגיע לביטול, שהוא התכלית והשלמות שלהם.</p>
+<div class="honey-box">🍯 מי שמרגיש רחוק, אומר "ברוך כבוד ה' ממקומו" – ומתפלל שהכבוד יגיע גם לכאן. גם הגעגוע הוא שירה.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: עולם העשייה: ההעלם הגדול ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">עולם העשייה: ההעלם הגדול</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו רואים את הסולם כולו. בעולם האצילות אין העלם. בעולם הבריאה יש מציאות נפרדת בכוח – העלם מסוים. בעולם היצירה יש מציאות כוללת בפועל – העלם גדול יותר. ובעולם העשייה יש גם <strong>מציאות פרטית בפועל</strong> – ההעלם הגדול ביותר. אני רואה יצירות נפרדות, ולא רואה את הרצון האלוקי שבהן.</p>
+<p>המלאכים בעולם העשייה נקראים <strong>אופנים</strong> – מלשון שני אופנים, שני פנים: עולם העשייה הוא סוף העולם הרוחני ותחילת ההתלבשות בעולם הגשמי. גשמיות אפשרית רק כשמוסתר ה"אין עוד מלבדו".</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: שלום – שכלול מלכות ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שלום – שכלול מלכות</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המילה "עשייה" פירושה גם תיקון ושכלול, כמו "אשר ברא אלוקים לעשות" – לתקן ולשכלל.</p>
+<p>ובברכה "עושה שלום": המילה "שלום" נדרשת כראשי תיבות של <strong>שכלול מלכות</strong>. הה' האחרונה שבשם, כנגד עולם העשייה, היא מידת המלכות. בעולם הזה המלכות אינה ניכרת, ושכלול המלכות פירושו שהיא תתפשט גם לעולם שבו ההעלם גדול – שעולם האצילות יתפשט עד הנה.</p>
+<p>והגימטריה מאירה: "שכלול מלכות" בגימטריה 882 – פעמיים "אמת" (441). אמת אחת על הכלל: שהמציאות הכוללת בטלה לאלוקות. ואמת שנייה על הפרט: שגם המציאות הפרטית היא אין לעומת המציאות האלוקית.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: אהיה אשר אהיה – שם הגאולה ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">אהיה אשר אהיה – שם הגאולה</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשה' נגלה למשה בסנה, שאל משה מה שמו. והתשובה:</p>
+<blockquote>"אהיה אשר אהיה" (שמות ג, יד)</blockquote>
+<p>פעמיים "אהיה": אהיה בכלל ואהיה בפרט. גם הכלל וגם הפרט בטלים לאלוקות. זה השם שבו באה הגאולה.</p>
+<p>כי מהי הגאולה? גילוי האלוקות. "ועלו מושיעים בהר ציון לשפוט את הר עשו והיתה לה' המלוכה" (עובדיה א, כא). ואז: "ביום ההוא יהיה ה' אחד ושמו אחד" (זכריה יד, ט) – השם לא יהיה עוד רק כינוי, כי גם בעולם העשייה נראה את הביטול המוחלט למציאות האלוקית.</p>
+<p>כאן גם טעם המצוות: כל מצווה מקרבת את השכלול והתיקון – את התפשטות העולמות העליונים אל תוך עולם העשייה.</p>
+<p class="bold-para">כל מצווה היא צעד שמביא את האצילות עד אל העולם שלנו.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: &quot;בראשית ברא&quot; – מתחילים מעולם הבריאה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">מעשה בראשית לאור ארבעת העולמות</h2></div></div>
+<p class="chapter-intro">כשקוראים מחדש את הפסוקים הראשונים של התורה, ארבעת העולמות מופיעים בהם אחד אחרי השני.</p>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;בראשית ברא&quot; – מתחילים מעולם הבריאה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>התורה פותחת: "בראשית ברא אלוקים את השמים ואת הארץ". כתוב "ברא" – כלומר, מדובר בעולם הבריאה. על עולם האצילות אין מה לספר, כי שם עדיין אין עוד מלבדו. גם שלוש האותיות הראשונות של "בראשית" הן ב-ר-א.</p>
+<p>אבל קשה: השמים נבראו ביום השני, והארץ נראתה ביום השלישי. מה אם כן פירוש "ברא את השמים ואת הארץ" כבר בפסוק הראשון?</p>
+<p>התשובה: "ברא" הוא לשון יש מאין, ועולם הבריאה הוא החומר בלי הצורה. "את השמים ואת הארץ" שבפסוק הראשון הם החומר ההיולי – חומר רוחני, השורש שממנו נוצרו אחר כך השמים והארץ. נתינת הצורה – השמים כמו שאנחנו מכירים אותם, הארץ כמו שהיא – באה בימים השני והשלישי.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: &quot;יהי אור&quot; – האור הגנוז ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;יהי אור&quot; – האור הגנוז</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"והארץ היתה תהו ובהו וחשך על פני תהום" – זה עולם הבריאה, החושך. "ויאמר אלוקים יהי אור" – כאן מתחיל עולם היצירה, האור.</p>
+<p>אבל המאורות נבראו רק ביום הרביעי! מה היה האור של היום הראשון? רש"י מביא את דברי חז"ל: ה' ראה שאין העולם כדאי להשתמש בו, וגנזו לצדיקים לעתיד לבוא.</p>
+<p>מה פירוש? וכי זו נורה יפה מדי שנשמרת לאירוע מיוחד, ובינתיים נסתפק בנורות רגילות? עומק הדברים: האור של היום הראשון הוא אורו של עולם היצירה – הגילוי שכל המציאות היא צל אלוקי וגילוי רצון ה'. בעולם העשייה, שבו ההעלם גדול, אין אור כזה. הוא גנוז, ולעתיד לבוא יתפשט גם לעולם שלנו.</p>
+<div class="honey-box">🍯 האור הגנוז איננו אור אחר; זו היכולת לראות שהכול גילוי של רצון ה'. צדיקים טועמים ממנו כבר עכשיו.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: &quot;יום אחד&quot; ו&quot;ויעש&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;יום אחד&quot; ו&quot;ויעש&quot;</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"ויהי ערב ויהי בקר יום אחד". למה לא "יום ראשון", כמו "יום שני" ו"יום שלישי"? רש"י מסביר: על שם שהיה הקדוש ברוך הוא יחיד בעולמו. בעולם היצירה, למרות שיש מציאות נפרדת, היא בטלה כל רגע לאחד.</p>
+<p>אחר כך: "ויעש אלוקים את הרקיע". כאן מתחיל עולם העשייה – שכלול ותיקון, נתינת הצורה בחומר ההיולי. ומכאן חוזר הלשון "ויעש" בשאר הימים.</p>
+<p>ולבסוף: "ויכל אלוקים ביום השביעי מלאכתו אשר עשה" – את עולם העשייה. הכיליון של עולם העשייה הוא שהאצילות תתפשט לתוכו, וגם בו נרגיש ש"אין עוד מלבדו".</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: האלף והשבע מאות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🔢</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">מספרים ששומרים זה על זה</h2></div></div>
+<p class="chapter-intro">הגימטריות של שמות העולמות מגלות סדר מופלא: אלף ושבע מאות, שומרים מעל שומרים, ואישה שמושכת את הכבוד למטה.</p>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האלף והשבע מאות</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשלושת השלבים העליונים – אדם קדמון, אצילות ובריאה – אין עדיין מציאות נפרדת בפועל. נחשב:</p>
+<ul class="story-list"><li>אדם = 45, קדמון = 200, אצילות = 537, בריאה = 218. יחד: <strong>1000</strong>.</li></ul>
+<p>בשני העולמות התחתונים יש כבר מציאות בפועל:</p>
+<ul class="story-list"><li>יצירה = 315, עשיה = 385. יחד: <strong>700</strong>.</li></ul>
+<p>בספרי הקבלה זה נקרא סוד האלף. כך כתוב בשיר השירים: "האלף לך שלמה" (ח, יב). מי הוא "שלמה"? המלך שהשלום שלו – הקדוש ברוך הוא. האלף כולו שלו, כי שם אין שום מציאות נבדלת ממנו.</p>
+<p>ואדם קדמון? הוא "קוצו של י'" – הרצון האלוקי ליצור את ארבעת העולמות. הוא כבר צמצום מסוים של הרצון האינסופי, כי ארבעת העולמות אינם אינסוף.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: 955 רקיעים ותשע מאות ואחד פסוקים ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">955 רקיעים ותשע מאות ואחד פסוקים</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם מורידים מן האלף את "אדם" (45), נשארים 955. בספרי הקבלה מובא שיש 955 רקיעים, זה מעל זה. כך אומר קהלת: "כי גבה מעל גבה שמר וגבהים עליהם" (קהלת ה, ז). ומובא שבתשע מאות הראשונים יש רשות למלאכים להיכנס, ובחמישים וחמישה העליונים – אין. רמז לכך: "הן לה' אלוקיך השמים ושמי השמים" (דברים י, יד) – "הן" בגימטריה 55.</p>
+<p>בספר דברים יש 955 פסוקים. מובא שמשה רבנו, שאמר את ספר דברים בימיו האחרונים, עלה בכל פסוק רקיע אחד. בשירת האזינו, בתוך פסוקים על נקמה בגויים, מופיע פתאום פסוק שנראה כאילו אין זה מקומו:</p>
+<blockquote>"ראו עתה כי אני אני הוא ואין אלוקים עמדי" (דברים לב, לט)</blockquote>
+<p>זה הפסוק התשע מאות ואחד בספר. משה עבר את תשע מאות הרקיעים שבהם יש מלאכים, ונכנס לרקיעים שאין בהם איש – "אני אני הוא", רק ה' לבדו.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: משמר לעומת משמר ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">משמר לעומת משמר</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספר נחמיה מתוארות המשמרות: "משמר לעמת משמר" (נחמיה יב, כד). הגימטריה: 1700 – בדיוק אלף ושבע מאות, כל העולמות יחד.</p>
+<p>כל עולם תלוי בעולם שמעליו, ולכן כל עולם הוא שומר לעולם שמתחתיו. "גבה מעל גבה שמר" – כל גבוה שומר על מה שתחתיו, ומעליו יש עוד שומר.</p>
+<p>יש היום מי שחושבים שהתורה באה רק לעשות סדר בין בני אדם: לא לגנוב, לא לרצוח, מי משלם על מה. ובאמת, כשהתורה מתארת את מלכי אדום או את הצאן העקודים, הנקודים והברודים של יעקב – הדברים היו כפשוטם, אבל יש בהם גם רבדים עמוקים בהרבה. התורה מדברת בכל העולמות בבת אחת.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: ארבעה שומרים, ארבעה עולמות ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ארבעה שומרים, ארבעה עולמות</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת משפטים מופיעים ארבעה שומרים, בסדר הזה: שומר חינם, שומר שכר, שואל ושוכר. הם כנגד ארבעת העולמות.</p>
+<ul class="story-list"><li><strong>שומר חינם – עולם האצילות.</strong> אין לו שום תועלת; הוא בטל לגמרי לטובת המפקיד. כך בעולם שאין בו דבר מלבדו.</li><li><strong>שומר שכר – עולם הבריאה.</strong> גם הוא שומר לטובת המפקיד, אבל מקבל שכר. בעולם שבו יש מציאות בכוח, עצם הסיפוק מפרסום כבוד ה' הוא השכר.</li><li><strong>שואל – עולם היצירה.</strong> הוא לוקח את החפץ לעצמו, אבל בחינם, ומרגיש שכל מה שבידו תלוי בנותן. מציאות שמתבטלת לנותן.</li><li><strong>שוכר – עולם העשייה.</strong> הוא שילם, ולכן מרגיש: "זה שלי". כוחי ועוצם ידי. מציאות שנראית עומדת בפני עצמה.</li></ul>
+<p>לפי דרגת החיוב היה צריך לכתוב קודם שוכר ואחר כך שואל. התורה כתבה שואל ואחר כך שוכר – כי זה סדר העולמות. ואדם קדמון הוא המפקיד העליון, שממנו נמשכת כל ההפקדה.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: &quot;אשת חן תתמך כבוד&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;אשת חן תתמך כבוד&quot;</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אומר שלמה המלך: "אשת חן תתמך כבוד" (משלי יא, טז). "אשת": אל"ף (כשהיא נמנית כאלף) ועוד ש"ת (700) – 1700. ארבעת העולמות.</p>
+<p>בהשתלשלות הנותן נקרא זכר והמקבל נקבה. עולם האצילות נותן לעולם הבריאה ומקבל מאדם קדמון; עולם הבריאה נותן ליצירה ומקבל מהאצילות; וכן הלאה. וכל העולמות יחד, ביחס לאור האינסופי, הם "אשת" – המקבלת. תפקידה "לתמוך כבוד": למשוך את הכבוד מלמעלה עד למטה.</p>
+<p>אפשר לראות זאת גם כסדר של לידה: האצילות היא האב; הבריאה היא האם שמרגישה את העובר כשאיש עוד אינו מרגיש – בכוח; היצירה היא ההיריון הניכר לכול; והעשייה היא הלידה – המציאות הנפרדת בפועל.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: מאה ברכות ועשרים ושמונה אותיות ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מאה ברכות ועשרים ושמונה אותיות</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>1700 הם גם מאה פעמים 17 – ו-17 הוא "טוב". "טוב עין הוא יבורך" (משלי כב, ט). חז"ל אמרו שחייב אדם לברך מאה ברכות בכל יום (מנחות מג, ב). מאה ברכות של טוב – כדי להשלים את כל העולמות ולהמשיך בהם את הברכה.</p>
+<p>ועוד רמז: באותיות של "אדם קדמון אצילות בריאה יצירה עשיה" יש 28 אותיות. וגם בפסוק הראשון בתורה, "בראשית ברא אלוקים את השמים ואת הארץ", יש 28 אותיות. כל העולמות כלולים כבר במשפט הפותח של התורה.</p>
+<div class="honey-box">🍯 כל ברכה שאדם מברך בכוונה היא חוליה בשלשלת שמחברת את העולם שלנו עם העולמות העליונים. מאה פעמים ביום אפשר להמשיך טוב למטה.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
