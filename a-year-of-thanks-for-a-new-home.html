@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏠 שנה של תודה על בית חדש</title>
+<meta name="description" content="למה התורה פוטרת מי שבנה בית מכל שירות במשך שנה שלמה, ומה הוא אמור לעשות בה: ללמוד לראות בכל מתנה בעולם הקדשה אישית מהקדוש ברוך הוא, ולשמוח ולהודות עליה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏠 שנה של תודה על בית חדש</h1>
+  <p class="hero-subtitle">למה התורה פוטרת מי שבנה בית מכל שירות במשך שנה שלמה, ומה הוא אמור לעשות בה: ללמוד לראות בכל מתנה בעולם הקדשה אישית מהקדוש ברוך הוא, ולשמוח ולהודות עליה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-10 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/bvOfbGFNNRg" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🔑 השאלה שאף אחד לא ידע לענות</a><ul class="toc-stories"><li><a href="#story-1">יהודי שחיפש תשובה בכל בני ברק</a></li><li><a href="#story-2">פטור אמיתי, גם היום</a></li><li><a href="#story-3">שתי דרכים: פשטות או הנאה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🍇 בית, כרם ואישה</a><ul class="toc-stories"><li><a href="#story-4">הפסוקים</a></li><li><a href="#story-5">יצא מן הכלל ללמד על הכלל כולו</a></li><li><a href="#story-6">ארבעים יום לפני יצירת הוולד</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🗝️ בית שנגזר משמיים</a><ul class="toc-stories"><li><a href="#story-7">לא רק עסקה</a></li><li><a href="#story-8">לכל מקום השפעה משלו</a></li><li><a href="#story-9">מתפללים על בית כמו על זיווג</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🍞 שולחן ערוך בידי הקדוש ברוך הוא</a><ul class="toc-stories"><li><a href="#story-10">שתי דרכים להסתכל על שולחן</a></li><li><a href="#story-11">לחם שגדל על העץ</a></li><li><a href="#story-12">ספר עם הקדשה</a></li><li><a href="#story-13">הכול נברא לכבודו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🎶 חילול הכרם: שמחה ושירה</a><ul class="toc-stories"><li><a href="#story-14">השנה הרביעית</a></li><li><a href="#story-15">כשהכרם היה כל החיים</a></li><li><a href="#story-16">&quot;ולא חיללו&quot; - לא רקד</a></li><li><a href="#story-17">למה דווקא בירושלים?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🙏 שנה שלמה של הודיה</a><ul class="toc-stories"><li><a href="#story-18">חנוכת הבית - מקור הברכה</a></li><li><a href="#story-19">התשובה לשאלה מבני ברק</a></li><li><a href="#story-20">מצוות עשה לשמוח</a></li><li><a href="#story-21">מתנות שדורות קודמים לא הכירו</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🔑</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">השאלה שאף אחד לא ידע לענות</h2></div></div>
+<p class="chapter-intro">חתן מקבל שנה חופשית כדי לבנות את ביתו. זה מובן. אבל למה גם מי שבנה בית?</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">יהודי שחיפש תשובה בכל בני ברק</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יהודי אחד מבני ברק התקשר בדחיפות. הוא עמד לחנוך בית חדש, ושאלה אחת לא נתנה לו מנוחה. הוא עבר מאברך לאברך, ממקום למקום, ואף אחד לא ידע לענות לו.</p>
+<p>השאלה: התורה פוטרת אדם שבנה בית חדש משנה שלמה של שירות. חתן - מובן. זוג צעיר צריך להכיר זה את זה ולבנות בית לכל החיים. אחר כך יבואו ילדים, עבודה ועול, ויהיה הרבה פחות זמן. השנה הראשונה היא הזדמנות שלא חוזרת.</p>
+<p class="bold-para">אבל מה אמור לעשות שנה שלמה מי שבנה בית? לחפש סדקים בקירות?</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: פטור אמיתי, גם היום ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">פטור אמיתי, גם היום</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הפטור הזה אינו רק דבר תיאורטי. ביישובים שבהם כל תושב צריך לצאת לשמירה פעם בכמה זמן, חתן פטור בשנתו הראשונה. ויש מי שדנו בפוסקים גם במי שבנה בית חדש, ואפילו בשאלה אם הוא חייב בתשלומים לטובת הציבור.</p>
+<p>כדי להבין את הטעם, צריך לראות קודם מה בדיוק כתוב בתורה, ואחר כך לשאול שאלה גדולה יותר: <strong>איך התורה רוצה שנסתכל על הטוב שבעולם הזה?</strong></p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שתי דרכים: פשטות או הנאה ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי דרכים: פשטות או הנאה</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשאלה הזאת יש דרכים שונות. יש גדולי ישראל שלא הסכימו בשום אופן להכניס לביתם ארון חדש או שולחן חדש. הדוגמה המפורסמת היא הרב שטיינמן: בית פשוט מאוד, מיטה פשוטה, מקרר ישן. הציעו לו פעם אחר פעם לשפץ, להחליף ולקנות הכול - והוא סירב.</p>
+<p>זו מדרגה גדולה, אבל היא לא הדרך לכל אדם. כפי שיתברר, התורה מלמדת את האדם הרגיל דרך אחרת: לא לברוח מן הטוב, אלא לקבל אותו נכון ולהודות עליו.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: הפסוקים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🍇</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">בית, כרם ואישה</h2></div></div>
+<p class="chapter-intro">שלושה דברים מופיעים יחד בתורה, ושלושתם מקבלים שנה שלמה.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הפסוקים</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת שופטים, לפני היציאה למלחמה, מכריזים השוטרים:</p>
+<blockquote>"מי האיש אשר בנה בית חדש ולא חנכו ילך וישב לביתו פן ימות במלחמה ואיש אחר יחנכנו" (דברים כ, ה)</blockquote>
+<p>ואחר כך גם מי שנטע כרם ולא חיללו, ומי שארש אישה ולא לקחה. מקריאה פשוטה נראה שמי שכבר חנך את ביתו - סיים, ויוצא למלחמה.</p>
+<p>אבל בפרשת כי תצא כתוב:</p>
+<blockquote>"כי יקח איש אשה חדשה לא יצא בצבא ולא יעבר עליו לכל דבר נקי יהיה לביתו שנה אחת ושמח את אשתו אשר לקח" (דברים כד, ה)</blockquote>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: יצא מן הכלל ללמד על הכלל כולו ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">יצא מן הכלל ללמד על הכלל כולו</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה הפסוק הזה בכי תצא ולא בשופטים? כי פרשת שופטים עוסקת בדיני השופט, המלך והסנהדרין, ואילו המצווה הזאת שייכת לכל אדם, ליד דיני הנישואין.</p>
+<p>ומהפסוק דרשו חז"ל: "לביתו" - זה ביתו, "יהיה" - זה כרמו, "ושמח את אשתו" - זו אשתו (סוטה מד ע"א). זו דוגמה קלאסית למידה שהתורה נדרשת בה: <strong>דבר שהיה בכלל ויצא מן הכלל, לא ללמד על עצמו יצא, אלא ללמד על הכלל כולו יצא.</strong> האישה יצאה מכלל השלושה, והיא מלמדת על כולם: גם בית וגם כרם מקבלים שנה שלמה.</p>
+<p>וכך שנינו במשנה (סוטה ח, ד): מי שבנה בית וחנכו, נטע כרם וחיללו, והנושא את ארוסתו - אינם זזים ממקומם כל השנה. אינם מספקים מים ומזון ואינם מתקנים דרכים.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: ארבעים יום לפני יצירת הוולד ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ארבעים יום לפני יצירת הוולד</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יהודי סיפר שבא לבקש ברכה מאדמו"ר לפני חתונת בנו הבכור. האדמו"ר אמר לו: עוד בתוך שבעת ימי המשתה תקנה דירה לזוג. וכשהתפלא, הביא האדמו"ר גמרא:</p>
+<blockquote>"ארבעים יום קודם יצירת הולד בת קול יוצאת ואומרת: בת פלוני לפלוני, בית פלוני לפלוני, שדה פלוני לפלוני" (סוטה ב ע"א)</blockquote>
+<p>כולם מכירים את "בת פלוני לפלוני". אבל הגמרא ממשיכה: גם הבית נגזר, וגם השדה. אותם שלושה דברים בדיוק: אישה, בית וכרם. האב שמע, חיפש, מצא בית מתאים וקנה אותו בהלוואות. ובסייעתא דשמיא סיים לשלם בחצי מהזמן שתכנן.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: לא רק עסקה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🗝️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">בית שנגזר משמיים</h2></div></div>
+<p class="chapter-intro">אם הבית נגזר כמו הזיווג, גם החיפוש שלו צריך להיראות אחרת.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לא רק עסקה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמה מוזר זה נשמע. אישה - זה כל החיים: הילדים, האווירה, צורת החיים. אבל בית? רוב האנשים מחפשים דירה כמו עסקה: כמה עולה, כמה תעלה, כמה שכירות אפשר לקבל. המתווך מחשב תשואות, הקונה מחשב משכנתא.</p>
+<p>והגמרא אומרת: הבית שלך נגזר ארבעים יום לפני שנוצרת. בדיוק כמו הזיווג.</p>
+<p class="bold-para">הבית שלך אינו רק נכס. הוא חלק מהשליחות שלך בעולם.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: לכל מקום השפעה משלו ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לכל מקום השפעה משלו</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתלמוד הירושלמי מבואר שהפטור של מי שבנה בית נאמר על בית בארץ ישראל. ואם כן, גם "בית פלוני לפלוני" שייך לכך: בארץ ישראל לכל מקום יש השפעה רוחנית משלו. הארץ חולקה לשבטים בגורל, וכל נחלה נשאה תכונה אחרת.</p>
+<p>לכן כשמחליטים בשמיים מה יהיה תפקידו של אדם, מחליטים גם איפה יגור - כי המקום משפיע על מי שהוא.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: מתפללים על בית כמו על זיווג ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מתפללים על בית כמו על זיווג</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן שתי מסקנות מעשיות.</p>
+<ul class="story-list"><li><strong>זריזות</strong> - כשהגיע הזמן, לא לדחות. כמו שאמר האדמו"ר.</li><li><strong>תפילה</strong> - כמו שאדם מתפלל שימצא את זיווגו, כך צריך להתפלל לפני שהולכים לחפש דירה: ריבונו של עולם, עזור לי למצוא את המקום שמתאים לי, בגשמיות וברוחניות.</li></ul>
+<div class="honey-box">🍯 לפני שפותחים את לוח הדירות, פותחים את הסידור.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: שתי דרכים להסתכל על שולחן ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🍞</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">שולחן ערוך בידי הקדוש ברוך הוא</h2></div></div>
+<p class="chapter-intro">כדי להבין את שנת הבית, צריך קודם להבין איך התורה רוצה שנראה כל מתנה.</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שתי דרכים להסתכל על שולחן</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את הרעיון הזה אמר הרב ביפוס, בעל "לקח טוב" - הספר שהיה בזמנו כמעט בכל בית - והוא מופיע כתוב במאמר: יש שתי צורות להסתכל על העולם. קחו אדם שניגש לשולחן ערוך.</p>
+<p>יש מי שרואה בשולחן רק דרך למלא את רצונותיו ותאוותיו. הוא רואה אוכל, וזה כל מה שמעניין אותו. מספרים בדרך הלצה על אורח שבא לעיירה, ובכל פעם ששאל על מכר משם - ענו לו "נפטר". כששאל מה קורה שם, ענה המארח: אתה לא מבין? כשאני אוכל, אני לא מסוגל לחשוב על שום דבר אחר.</p>
+<p>אבל המבט האמיתי הוא אחר: השולחן ערוך <strong>בטובו הגדול של הקדוש ברוך הוא</strong>. כשמברכים "המוציא לחם מן הארץ", מבינים שבורא העולם דאג שבקצה העולם יעמלו אנשים ויקצרו חיטים, כדי שלך תהיה פרוסת לחם בבוקר.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: לחם שגדל על העץ ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לחם שגדל על העץ</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אישה אחת סיפרה שהיא מרגישה בגן עדן. למה? היא קראה מדרש שמתאר את גן עדן: הלחם גדל על העצים, מוכן לאכילה. והיא חשבה: לפני מאה שנה, כדי שיהיה לחם, האישה קמה באשמורת הבוקר, טחנה, לשה, הדליקה תנור, ורק בשמונה בבוקר, כשהאב חזר מהתפילה, היה לחם.</p>
+<p>והיום? בדרך חזרה מבית הכנסת, בכל פינה יש מכולת. לוקחים לחם עטוף, משלמים סכום שכמעט לא מרגישים, ויש לחם בבית. "מה יותר קל - לקטוף לחם מעץ, או לקחת אותו מהמדף?"</p>
+<p class="bold-para">הרבה ממה שאנחנו מקבלים כמובן מאליו, דורות קודמים היו קוראים לו גן עדן.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: ספר עם הקדשה ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ספר עם הקדשה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דמיינו אדם שיש בביתו ספר "אבן האזל" עם הקדשה בכתב ידו של רבי איסר זלמן מלצר, או ספרי "חזון איש" שקיבל במתנה מהחזון איש בעצמו, עם הקדשה אישית. מאז עברו עשרות שנים. יצאו מהדורות חדשות, יפות וברורות יותר. האם יחליף? לעולם לא. גם אם יקנה מהדורה חדשה ללימוד, את הישנה ישמור מכל משמר. למה? כי יש עליה הקדשה אישית.</p>
+<p>עכשיו תארו לעצמכם: <strong>כל חפץ שיש לך הוא כזה.</strong> על כל אחד כתובה הקדשה: "לבני היקר, באהבה - מהקדוש ברוך הוא".</p>
+<p>אם אדם היה מסתכל כך על כל חפציו, כל צורת חייו הייתה נראית אחרת. בכל טובה היה עוצר ומתבונן, ורואה בה את אהבת הבורא אליו. וממילא היה מודה בשמחה ובשירה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: הכול נברא לכבודו ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הכול נברא לכבודו</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>זו צורת חיים שבה האדם לא בורח מהנאות העולם הזה. כשיש לו הנאה, הוא מרגיש: בורא העולם רוצה לפנק אותי, רוצה שיהיה לי טוב. גם המזגן ביום חם הוא חלק מזה - הקדוש ברוך הוא רוצה להנעים לנו את הישיבה בארץ ישראל.</p>
+<p>וכך אומר הנביא:</p>
+<blockquote>"כל הנקרא בשמי ולכבודי בראתיו יצרתיו אף עשיתיו" (ישעיהו מג, ז)</blockquote>
+<div class="honey-box">🍯 לכל דבר טוב בעולם יש מטרה: להרבות כבוד שמיים, על ידי שאנחנו רואים בו את אהבת ה' ומודים עליו.</div>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: השנה הרביעית ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🎶</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">חילול הכרם: שמחה ושירה</h2></div></div>
+<p class="chapter-intro">מה עושה בשנה שלו מי שנטע כרם? מכאן נבין גם מה עושה מי שבנה בית.</p>
+<article class="story-card" id="story-14" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">השנה הרביעית</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את שנת הבית אפשר להבין מתוך שנת הכרם. שלוש שנים ראשונות פירות העץ הם ערלה, ובשנה הרביעית:</p>
+<blockquote>"ובשנה הרביעת יהיה כל פריו קדש הלולים לה'" (ויקרא יט, כד)</blockquote>
+<p>בזמן שבית המקדש קיים, מעלים את פירות השנה הרביעית לירושלים ואוכלים אותם שם בקדושה ובטהרה, או פודים אותם ומעלים את הכסף. מי שנטע כרם אינו פטור בשלוש השנים הראשונות; הוא חוזר מעורכי המלחמה ועוזר בהספקה ובתחזוקה. רק בשנה הרביעית, כשמגיע זמן "הלולים", הוא פטור לגמרי ונשאר בביתו.</p>
+<p>ערלה נוהגת גם בחוץ לארץ, מהלכה למשה מסיני, אלא שספק ערלה שם מותר. ובירושלמי משמע שהמצווה לחלל את הכרם בשנה הרביעית שייכת דווקא לארץ ישראל.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: כשהכרם היה כל החיים ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כשהכרם היה כל החיים</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כדי להבין את זה צריך לזכור: פעם הכרם היה הפרנסה של האדם. מי שקורא את סיפורי העלייה לארץ לפני כמאה וחמישים שנה רואה שכמעט כולם התפרנסו מחקלאות. אם העצים הצליחו - יש חיים. אם לא - אין כלום.</p>
+<p>בראשית המושבות היו שנים שבהן החקלאות כמעט נכשלה, וכשסוף סוף הצליחה, השמחה הייתה אדירה. על הרגע הזה אומרת התורה: <strong>עשה שנת שמחה.</strong></p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: &quot;ולא חיללו&quot; - לא רקד ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;ולא חיללו&quot; - לא רקד</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רש"י מפרש "ולא חיללו" - לא פדה את פירות השנה הרביעית והוציא אותם לחולין. אבל הרמב"ן מוסיף פירוש מרתק: המנהג היה שכשהכרם נתן את פירותיו הראשונים, היו מתאספים בו, רוקדים במחולות ומנגנים בחלילים. ולכן נקרא הדבר "חילול הכרם".</p>
+<p>כך מתבארת גם המשנה המוכרת על ט"ו באב, ש"בנות ירושלים יוצאות וחולות בכרמים" (תענית ד, ח) - מחול, ריקוד במעגל, בכרם.</p>
+<p>הרמב"ן כותב עוד שראוי להביא לה' את ראשית כל פרי, וכיוון שרוב העצים אינם נותנים פרי טוב לפני השנה הרביעית, ממתינים עד אז. זה דומה לביכורים: את הפרי הראשון "נותנים" לה' - לא ממש, אלא אוכלים אותו בירושלים בשמחה ומודים עליו.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: למה דווקא בירושלים? ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה דווקא בירושלים?</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם רוצים להודות לה' על כרם שהצליח, למה צריך לעלות לירושלים? כי שם, ליד בית המקדש, הלב נפתח ומרגיש את ה' יותר מבכל מקום אחר.</p>
+<p>ולכן אנחנו אומרים בברכה מעין שלוש: "והעלנו לתוכה ושמחנו בבנינה ונאכל מפריה ונשבע מטובה ונברכך עליה בקדושה ובטהרה". והפוסקים שאלו: וכי בשביל לאכול פירות אנחנו מבקשים את בניין ירושלים?</p>
+<p>התשובה נמצאת בסוף המשפט: <strong>"ונברכך עליה"</strong>. אנחנו רוצים לאכול מפירות ירושלים ולשבוע מטובה, כדי שהלב יתעורר ויודה לה' בצורה שאי אפשר להגיע אליה במקום אחר.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: חנוכת הבית - מקור הברכה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🙏</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">שנה שלמה של הודיה</h2></div></div>
+<p class="chapter-intro">עכשיו אפשר לחזור לבית החדש ולהבין מה עושים בשנה הראשונה.</p>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חנוכת הבית - מקור הברכה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ספר החינוך כותב בשורש מצוות נטע רבעי: ה' רוצה שהאדם יעלה לשמו את ראשית מבחר פירותיו, כדי שינוח עליו נועם ה' ויתברכו פירותיו. כשאתה מודה על הפרי הראשון - הכרם כולו מתברך.</p>
+<p>ומכאן לבית. מי שחונך את ביתו ומודה לה' על הבית שנתן לו, זוכה שתשרה בו ברכה והצלחה.</p>
+<p>התורה מעדיפה שהאיש הזה יישב בארצו וימלא את תפקידו - להודות - על פני יציאתו לקרב.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: התשובה לשאלה מבני ברק ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">התשובה לשאלה מבני ברק</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועכשיו אפשר לענות ליהודי מבני ברק. מה עושה שנה שלמה מי שבנה בית?</p>
+<p><strong>הוא שמח ומודה.</strong> סוף סוף, אחרי הוצאה עצומה, אחרי חיפושים ותפילות, זכית לבית בארץ ישראל. התורה נותנת לך שנה שלמה, בלי שמירות ובלי מלחמות, כדי שתתבונן במתנה, תרגיש את ההקדשה האישית שעליה, ותודה עליה מכל הלב. כך תשרה ברכה בבית לשנים רבות.</p>
+<div class="honey-box">🍯 השנה הראשונה בבית החדש היא כמו חילול הכרם: שנה של שירה.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: מצוות עשה לשמוח ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מצוות עשה לשמוח</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי יהודה הלוי כותב בספר הכוזרי שיש מצווה מן התורה לשים לב לכל המתנות שה' נותן לנו ולשמוח בהן:</p>
+<blockquote>"ושמחת בכל הטוב אשר נתן לך ה' אלוקיך ולביתך" (דברים כו, יא)</blockquote>
+<p>לא לומר "מה זה חשוב, זה רק עולם הזה". מזגן, רכב, ספר יפה, בית חדש - לראות מה ה' נתן, ולהודות.</p>
+<p>והכוזרי מוסיף שחוסר קיום המצווה הזו הוא שורש הקללות שבפרשת כי תבוא:</p>
+<blockquote>"תחת אשר לא עבדת את ה' אלוקיך בשמחה ובטוב לבב מרב כל" (דברים כח, מז)</blockquote>
+<p>ה' נתן שפע, והאדם התנהג כאילו לא קיבל כלום. כי רק מי שמרגיש את הטוב יגיע להכרת טובה שלמה ולקבלת מלכות ה' באהבה.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: מתנות שדורות קודמים לא הכירו ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מתנות שדורות קודמים לא הכירו</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוגמה מחיינו: כשנקבע לראשונה חוק הפנסיה, רק חלק קטן מהאוכלוסייה הגיע בכלל לגיל הזה. במשך אלפי שנים אנשים עבדו בחנות כל עוד הגוף יכול היה לשאת, כי אם לא יעבדו - לא יהיה ממה לחיות.</p>
+<p>והיום רבים זוכים, אחרי היציאה לפנסיה, לעשר וחמש עשרה שנים שבהן אפשר לשבת וללמוד בבית המדרש, בלי דאגת פרנסה. כמעט גן עדן. מי שמתבונן בזה מתמלא אהבת ה'.</p>
+<p><strong>זו המטרה: לשים לב מה קיבלת, ולשיר תודה.</strong> מי שיודע להכיר בטוב, יזכה ל"ושמחת בכל הטוב" - טוב בלי סוף.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
