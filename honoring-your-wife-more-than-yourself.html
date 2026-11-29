@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 יותר מגופו: החיוב לכבד את האישה</title>
+<meta name="description" content="מאהרן הכהן ועד הכתובה: מניין החיוב לכבד את האישה, למה הרמב״ם הקדים כבוד לאהבה, ואיך נראה כבוד במעשים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">👑 יותר מגופו: החיוב לכבד את האישה</h1>
+  <p class="hero-subtitle">מאהרן הכהן ועד הכתובה: מניין החיוב לכבד את האישה, למה הרמב״ם הקדים כבוד לאהבה, ואיך נראה כבוד במעשים</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-11 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/CXs3Tbf38Ao" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🕯️ התאריך היחיד בתורה</a><ul class="toc-stories"><li><a href="#story-1">ראש חודש אב</a></li><li><a href="#story-2">מה אהרן מלמד בימי בין המצרים</a></li><li><a href="#story-3">שלום מתחיל מקרוב</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">📜 מסיפור – להלכה</a><ul class="toc-stories"><li><a href="#story-4">ההגדרה בשורה אחת</a></li><li><a href="#story-5">&quot;וכן צוו חכמים&quot;</a></li><li><a href="#story-6">רישיון לפני נישואין</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🔄 קודם כבוד, אחר כך אהבה</a><ul class="toc-stories"><li><a href="#story-7">מצאו את ההבדל</a></li><li><a href="#story-8">יראה ואהבה</a></li><li><a href="#story-9">האהבה של הרחוב</a></li><li><a href="#story-10">תביא קודם לרבנית</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">❤️ בכל לבבך, בכל נפשך ובכל מאדך</a><ul class="toc-stories"><li><a href="#story-11">ההקבלה לקריאת שמע</a></li><li><a href="#story-12">הנפש נקראת &quot;כבוד&quot;</a></li><li><a href="#story-13">יותר מגופו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🏠 הברכה באה בזכותה</a><ul class="toc-stories"><li><a href="#story-14">&quot;שאין ברכה מצויה&quot;</a></li><li><a href="#story-15">כוס של ברכה לאשתו</a></li><li><a href="#story-16">מה כתוב בכתובה</a></li><li><a href="#story-17">&quot;אפלח&quot; – לעבוד בשבילה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">👗 כבוד במעשים</a><ul class="toc-stories"><li><a href="#story-18">כמו כיבוד הורים?</a></li><li><a href="#story-19">תן לה את המנה הגדולה</a></li><li><a href="#story-20">הבד היפה – והחלום</a></li><li><a href="#story-21">&quot;יגל אש&quot;</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🕯️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">התאריך היחיד בתורה</h2></div></div>
+<p class="chapter-intro">התורה אינה מציינת את יום פטירתו של אף אדם – חוץ מאחד. והבחירה הזו מלמדת מאיפה מתחיל שלום.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ראש חודש אב</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נסו להיזכר: מתי נפטר אברהם אבינו? שרה אמנו? משה רבנו? לגבי חלקם יש מסורות, אבל בתורה עצמה <strong>לא כתוב תאריך הפטירה של אף אדם</strong> – חוץ מאדם אחד: <strong>אהרן הכהן</strong>.</p>
+<p>ומעניין עוד יותר: פטירתו מסופרת בפרשת חוקת, אבל התאריך מופיע רק אחר כך, בפרשת מסעי (במדבר לג, לח):</p>
+<blockquote>בשנת הארבעים לצאת בני ישראל מארץ מצרים, בחדש החמישי באחד לחדש</blockquote>
+<p>למה דווקא שם? השפת אמת עונה תשובה נפלאה: פרשת מסעי נקראת כמעט תמיד סמוך לראש חודש אב – לפעמים ממש בשבת שלפניו. התורה רצתה שבכל שנה, כשנגיע אל ראש חודש אב, <strong>נקרא את תאריך פטירתו של אהרן ונזכור אותו</strong>.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מה אהרן מלמד בימי בין המצרים ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה אהרן מלמד בימי בין המצרים</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ראש חודש אב הוא היום שבו מתחילים את דיני האבלות על החורבן, כל אחד כמנהגו. והמידה שבה הכי צריך להתחזק כדי לבנות את בית המקדש היא בדיוק המידה של אהרן:</p>
+<blockquote>הוי מתלמידיו של אהרן, אוהב שלום ורודף שלום, אוהב את הבריות ומקרבן לתורה</blockquote>
+<p>(אבות א, יב)</p>
+<p>הבית נחרב בגלל שנאת חינם, והוא ייבנה באהבת חינם. ולכן בכל שנה, בכניסה לימי האבלות, התורה מזכירה לנו את אהרן – הכהן הגדול הראשון, איש השלום. <strong>מי שיתחזק במידה של אהרן – יזכה לראות את המקדש חוזר.</strong></p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: שלום מתחיל מקרוב ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שלום מתחיל מקרוב</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמדברים על שלום, הכוונה איננה קודם כל לשלום בין עמים. התורה אומרת "ואהבת <strong>לרעך</strong> כמוך" (ויקרא יט, יח) – לא "לכל העולם", אלא לרעך, למי שהכי קרוב אליך. <strong>מתחילים מהמעגל הקרוב, ומשם מתרחבים</strong>, עד שזוכים לאהוב את כל הבריות.</p>
+<p>והמעגל הקרוב ביותר – הוא הבית.</p>
+<p>ואם יאמר אדם: מה כבר יעזור שאני אוהב? אני אחד בלבד! – הגמרא (גיטין נה ע״ב) מספרת שירושלים חרבה בגלל קמצא ובר קמצא. כמה אנשים החריבו אותה? שניים שרבו. ואם שני אנשים יכולים להחריב – שני אנשים שאוהבים זה את זה יכולים לבנות.</p>
+<p>ולכן אחד הנושאים החשובים ביותר בבניין השלום הוא <strong>כבוד האישה</strong>. זה נושא פופולרי מאוד בימינו – ובדיוק משום כך כדאי ללמוד מה התורה עצמה אומרת עליו.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: ההגדרה בשורה אחת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מסיפור – להלכה</h2></div></div>
+<p class="chapter-intro">הגמרא מתארת אדם טוב. הרמב״ם קורא את אותה גמרא – ומוציא ממנה ציווי.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ההגדרה בשורה אחת</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לסכם את כל הנושא במשפט אחד: <strong>כבוד האישה ביהדות הוא חובת הבעל לשמור על כבוד אשתו ברגש ובמעשה, ולהקדים את כבודה לכבודו.</strong></p>
+<p>ומניין זה? הגמרא (יבמות סב ע״ב) אומרת:</p>
+<blockquote>האוהב את אשתו כגופו, והמכבדה יותר מגופו, והמדריך בניו ובנותיו בדרך ישרה, והמשיאן סמוך לפירקן – עליו הכתוב אומר: וידעת כי שלום אהלך</blockquote>
+<p>מי שקורא את הגמרא בפשטות, רואה בה <strong>תיאור של אדם טוב</strong>. הגמרא מספרת לנו מי ראוי לברכת "וידעת כי שלום אהלך". אין כאן לשון של חובה.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: &quot;וכן צוו חכמים&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;וכן צוו חכמים&quot;</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל הרמב״ם (הלכות אישות טו, יט) כותב:</p>
+<blockquote>וכן צוו חכמים שיהיה אדם מכבד את אשתו יותר מגופו ואוהבה כגופו</blockquote>
+<p>"צוו חכמים"! איפה הציווי? הגמרא רק סיפרה על אדם טוב!</p>
+<p>התירוץ: דרכו של הרמב״ם היא שכאשר חז״ל משבחים אדם על הנהגה מסוימת – <strong>זה סימן שכל אדם מצווה להשתדל להגיע אליה</strong>. השבח הוא הציווי. אם חז״ל אומרים שזה האדם הראוי – כל אחד צריך לשאוף להיות כזה.</p>
+<p>והרמב״ם ממשיך ומונה פרטים: אם יש לו ממון – מרבה בטובתה כפי הממון; לא יטיל עליה אימה יתירה; יהיה דיבורו עמה בנחת; ולא יהיה עצב ולא רגזן.</p>
+<div class="honey-box">🍯 מה שחז״ל משבחים – הוא מה שהם מבקשים מכל אחד.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: רישיון לפני נישואין ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">רישיון לפני נישואין</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגאון רבי אברהם גנחובסקי, מגדולי תלמידי החכמים בירושלים, היה מוסר שיעורים לבחורים לפני חתונתם. הוא היה אומר להם:</p>
+<p>"לפני שעולים על רכב, לומדים תיאוריה, עושים טסט, ורק אחר כך מקבלים רישיון. למה? כי אם כל אחד יעלה לנהוג בלי ללמוד – אוי ואבוי מה יהיה. יבוא יום, ובשביל להתחתן יצטרכו ללמוד 'תיאוריה' ולקבל 'רישיון'."</p>
+<p>ועל מה תהיה בנויה התיאוריה הזו? <strong>על הלכה אחת ברמב״ם</strong>, שבה שבעה פרטים. רבי אברהם, שהיה למדן חריף, עסק בהלכה הזו כמו בסוגיה הלכתית, ופלפל בה שנים. מכל פרט הוציא הלכות, הביא דוגמאות מהדרכות שלום בית רבות שנתן, ובנה ממנה תורה שלמה.</p>
+<p>אחרי פטירתו ערכו תלמידיו את שיעוריו והוציאו אותם בספר <strong>"עמודי השבעה"</strong> – שבעת העמודים של הבית.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: מצאו את ההבדל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🔄</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">קודם כבוד, אחר כך אהבה</h2></div></div>
+<p class="chapter-intro">הבדל קטן בסדר המילים בין הגמרא לרמב״ם מגלה יסוד גדול בבניין הבית.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מצאו את ההבדל</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השוו בין הגמרא לרמב״ם. בגמרא: <strong>"האוהב</strong> את אשתו כגופו, <strong>והמכבדה</strong> יותר מגופו". אהבה קודם, כבוד אחר כך.</p>
+<p>ברמב״ם: <strong>"מכבד</strong> את אשתו יותר מגופו, <strong>ואוהבה</strong> כגופו". כבוד קודם, אהבה אחר כך. הרמב״ם הפך את הסדר!</p>
+<p>התשובה: יש הבדל בין ספר שמתאר את <strong>האדם השלם</strong>, לבין ספר הלכה שמלמד <strong>איך מתנהגים</strong>.</p>
+<p>הגמרא מתארת את הפסגה: מי הוא האדם השלם? זה שאוהב את אשתו ומכבד אותה. הרמב״ם, לעומת זאת, כותב ספר הלכה – ספר של דרך. והדרך מתחילה בכבוד. <strong>הכבוד שאדם נותן הוא שמביא אותו לאהבה.</strong></p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: יראה ואהבה ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">יראה ואהבה</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כך בדיוק גם בעבודת ה'. מי שמתאר את האדם השלם יאמר: הוא <strong>אוהב</strong> את ה' וירא ממנו – כי האהבה היא הפסגה. אבל מי שמלמד את הדרך יאמר: קודם <strong>יראה</strong>, להבין שיש בורא עולם ולעמוד לפניו, ורק אחר כך אפשר לבוא לאהבה.</p>
+<p>ויש לכך רמז יפה באותיות עצמן: המילה <strong>יראה</strong> מסתיימת באותיות <strong>א-ה</strong>, והמילה <strong>אהבה</strong> מתחילה באותן אותיות בדיוק: <strong>א-ה</strong>. סוף היראה הוא תחילת האהבה.</p>
+<div class="honey-box">🍯 מי שמתחיל בכבוד – מגיע לאהבה. מי שמתחיל רק ברגש – עלול להישאר בלי כלום.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: האהבה של הרחוב ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">האהבה של הרחוב</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה דווקא כבוד הוא הבסיס? כי מה שהעולם קורא "אהבה" – אותה התרגשות שבהתחלה – איננו יציב. זה דבר נחמד, והקדוש ברוך הוא ברא אותו כדי שהעולם יתקיים. אבל זה לא נשאר. <strong>אם זה יהיה הבסיס – אין סיכוי שהבית יחזיק מעמד.</strong></p>
+<p>ורואים זאת במציאות: במקומות שבהם הנישואין נבנים בעיקר על רגש ותאווה, אחוזי הגירושים גבוהים מאוד. מה שעומד על רגש חולף – חולף יחד איתו.</p>
+<p>מה כן נשאר לאורך זמן? <strong>כבוד.</strong> הערכה, יחס, התחשבות – אלה לא מתפוגגים עם השנים. להפך, הם מעמיקים. ועל גבי הכבוד הזה צומחת האהבה האמיתית, זו שמחזיקה בית לכל החיים.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: תביא קודם לרבנית ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">תביא קודם לרבנית</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מסופר על זוג ישישים מגדולי ירושלים, שחיו יחד עשרות רבות של שנים, שהיו מכבדים זה את זה בצורה יוצאת דופן. תלמיד שעזר להם בביתם, כשכבר היו מבוגרים מאוד ובקושי זזו, סיפר:</p>
+<p>פעם ביקשה ממנו הרבנית כוס מים. הרב, שלא שמע היטב, ביקש באותו רגע גם הוא מים. כשהבין שהרבנית ביקשה קודם, אמר לתלמיד: "תביא קודם לרבנית, אחר כך לי." והרבנית, ששמעה שגם הרב ביקש, אמרה: "לא, תביא קודם לרב."</p>
+<p>הגמרא (קידושין לא ע״א) דנה במי שאביו ואמו מבקשים ממנו מים בבת אחת – למי יביא קודם. אבל מקרה שבו האבא אומר "תביא לה קודם" והאמא אומרת "תביא לו קודם" – את זה אפילו הגמרא לא הביאה.</p>
+<p class="bold-para">כשכל אחד מקדים את השני – אין בכלל שאלה. פשוט מביאים לשניהם.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: ההקבלה לקריאת שמע ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">❤️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">בכל לבבך, בכל נפשך ובכל מאדך</h2></div></div>
+<p class="chapter-intro">שלושת הדברים הראשונים שמונה הרמב״ם מקבילים, אולי לא במקרה, לפסוק שאנחנו אומרים פעמיים בכל יום.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ההקבלה לקריאת שמע</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרמב״ם פותח בשלושה דברים: לכבד אותה יותר מגופו, לאהוב אותה כגופו, ואם יש לו ממון – להרבות בטובתה כפי הממון.</p>
+<p>ונראה שהרמב״ם בחר בכוונה סדר שמקביל לפסוק "ואהבת את ה' אלוקיך <strong>בכל לבבך ובכל נפשך ובכל מאדך</strong>":</p>
+<ul class="story-list"><li><strong>בכל לבבך</strong> – האהבה, שמקומה בלב.</li><li><strong>בכל נפשך</strong> – הכבוד, שמקומו בנפש.</li><li><strong>בכל מאדך</strong> – כלומר בכל ממונך, כדברי חז״ל: "מרבה בטובתה כפי הממון".</li></ul>
+<p>כמובן, להבדיל אלף אלפי הבדלות. אבל הרמב״ם כאילו אומר: כמו שאדם נותן לבורא עולם את לבו, נפשו וממונו – כך בבית, ברמה של אדם, צריך לתת לאשתו את שלושתם.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: הנפש נקראת &quot;כבוד&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הנפש נקראת &quot;כבוד&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה הכבוד שייך דווקא לנפש? כי בתנ״ך הנפש נקראת <strong>"כבוד"</strong>. אנחנו אומרים בכל יום: "למען יזמרך <strong>כבוד</strong> ולא ידם" (תהלים ל, יג). ובמקום אחר: "עורה <strong>כבודי</strong>, עורה הנבל וכנור" (תהלים נז, ט). ויעקב אבינו אומר: "בקהלם אל תחד <strong>כבדי</strong>" (בראשית מט, ו). והמפרשים מסבירים: "כבודי" – זו הנפש.</p>
+<p>ולמה הנפש נקראת כבוד? כי <strong>שם האדם מרגיש את הכבוד ואת הבושה</strong>. לא בגוף. אדם יכול לא לחוש שום כאב גופני, ובכל זאת להרגיש שהוא מת מבושה. יש אנשים שמוכנים לוותר על הכול בשביל כבוד, ויש שבושה שברה אותם לגמרי.</p>
+<p class="bold-para">כשאתה מכבד את אשתך – אתה נוגע בנפש שלה. וכשאתה מבייש אותה – אתה פוגע בנפשה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: יותר מגופו ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יותר מגופו</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שימו לב גם לניסוח: את האהבה – <strong>"כגופו"</strong>, אבל את הכבוד – <strong>"יותר מגופו"</strong>.</p>
+<p>כלומר, אדם צריך להקדים את כבוד אשתו לכבוד עצמו. אם יש בבית דבר מכובד אחד – הוא שלה. אם יש מקום טוב יותר – לה. אם יש מילה טובה לומר בחוץ – עליה.</p>
+<p>זה אולי נשמע מוגזם. אבל זו בדיוק ההגדרה: <strong>כבוד שמקדים את כבודה לכבודו.</strong> לא שוויון חשבוני, אלא נתינה שמבקשת לתת לה יותר.</p>
+<div class="honey-box">🍯 "כגופו" – זו אהבה. "יותר מגופו" – זה כבוד.</div>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: &quot;שאין ברכה מצויה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🏠</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הברכה באה בזכותה</h2></div></div>
+<p class="chapter-intro">החיוב לכבד את האישה אינו רק מידה טובה. הוא קשור לברכה שבבית, והוא כתוב בשטר שכל חתן חותם עליו.</p>
+<article class="story-card" id="story-14" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;שאין ברכה מצויה&quot;</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא (בבא מציעא נט ע״א) אומרת:</p>
+<blockquote>לעולם יהא אדם זהיר בכבוד אשתו, שאין ברכה מצויה בתוך ביתו של אדם אלא בשביל אשתו</blockquote>
+<p>למה דווקא בזכותה? כי היא העקרת הבית – היא שבונה את הבית ומקיימת אותו. והברכה שורה במקום שבו בונים.</p>
+<p>רואים זאת גם במציאות: לעיתים, כשהבעל כבר מבוגר ואינו יכול לעשות הרבה, הסבתא ממשיכה לבשל, לארח ולהחזיק את הבית. <strong>הבית ממשיך להיות בית בזכותה.</strong></p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: כוס של ברכה לאשתו ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כוס של ברכה לאשתו</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומכאן הלכה יפה. בגמרא (ברכות נא ע״א) נמנו עשרה דברים בכוס של ברכה – הכוס שמברכים עליה ברכת המזון בזימון. אחד מהם: <strong>משגרו לאנשי ביתו במתנה, כדי שתתברך אשתו</strong>.</p>
+<p>למה? כי זו כוס של ברכה, והברכה בבית מגיעה דרך האישה. לכן אחרי הזימון שולחים לה את הכוס.</p>
+<p>זה איננו רק כבוד או נימוס. זו הכרה בכך <strong>שדרכה עוברת הברכה לכל הבית.</strong> מי שמכבד את אשתו – פותח את הצינור שדרכו הברכה זורמת.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: מה כתוב בכתובה ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מה כתוב בכתובה</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המקור הרביעי והאחרון – <strong>הכתובה</strong>. בחתונה, החתן חותם על שטר שרבים אינם מבינים עד הסוף, כי הוא בארמית. ומה כתוב בו? החתן אומר לכלה:</p>
+<blockquote>ואנא אפלח ואוקיר ואיזון ואפרנס יתיכי, כהלכות גוברין יהודאין דפלחין ומוקרין וזנין ומפרנסין לנשיהון בקושטא</blockquote>
+<p>"ואנא אפלח" – אני אעבוד. "ואוקיר" – <strong>ואכבד</strong>. "ואיזון ואפרנס" – ואזון ואפרנס אותך. כדרך בעלים יהודים שעובדים, מכבדים, זנים ומפרנסים את נשותיהם באמת.</p>
+<p>כלומר: <strong>כבוד האישה הוא התחייבות חוזית.</strong> החתן חותם עליה בפני עדים, והרב קורא אותה בקול לפני כולם.</p>
+<div class="honey-box">🍯 שווה לקרוא את הכתובה לפני החתונה – ולהבין על מה חותמים.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: &quot;אפלח&quot; – לעבוד בשבילה ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;אפלח&quot; – לעבוד בשבילה</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההתחייבות הזו איננה מליצה. בהלכה נקבע שאדם צריך לזון את אשתו <strong>לפי כבודה</strong> – לפי המעמד שהיא רגילה בו, לפי המשפחה שממנה באה.</p>
+<p>ויש מן הפוסקים (החלקת מחוקק) שכתבו דבר מפליג: אדם שיש לו כסף רק לפרנסה פשוטה, ולא לפרנס את אשתו כפי כבודה – חייב לשכור את עצמו לעבודה כדי שיוכל לפרנס אותה כראוי. למה? כי התחייב בכתובה: "ואנא <strong>אפלח</strong>" – אני אעבוד בשבילך.</p>
+<p>כמובן, בדברים שבממון אפשר לוותר. כבר בפרשת מטות למדנו שבדבר שבממון תנאי מועיל (קידושין יט ע״ב), ואם האישה מוותרת – רשאית. אבל יש חובות שבין איש לאשתו שאין מועיל בהן שום ויתור. <strong>הכבוד שבנפש איננו דבר שמוותרים עליו.</strong></p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: כמו כיבוד הורים? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">👗</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">כבוד במעשים</h2></div></div>
+<p class="chapter-intro">כבוד הוא רגש בנפש – אבל איך מתרגמים אותו לחיים? והאם הוא כמו כיבוד הורים?</p>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">כמו כיבוד הורים?</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכיבוד הורים, הגמרא (קידושין לא ע״ב) מגדירה כבוד כמעשים: <strong>מאכיל ומשקה, מלביש ומכסה, מכניס ומוציא</strong>. אם חסר מלח בבית ואבא מבקש – הבן צריך ללכת ולקנות. זה כיבוד אב. (אלא אם אינו יכול, או שהוא עסוק בעבודתו – אדם אינו צריך לוותר על פרנסתו בשביל כך.)</p>
+<p>אז האם גם כבוד האישה הוא כזה? האם הבעל חייב לרוץ למכולת בכל פעם שחסר משהו? לכאורה זה הפוך – הרי בדרך כלל אין כאן יחסים של משרת ומי שמשרתים אותו.</p>
+<p>ולכן הפוסקים מבחינים: כבוד האישה איננו פעולות של שירות, כמו אצל הורים. הוא <strong>בחירה להעדיף אותה</strong> במה שמשותף לשניהם.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: תן לה את המנה הגדולה ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תן לה את המנה הגדולה</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה פירוש "להעדיף אותה"? פשוט מאוד. יש שתי כוסות, אחת מלאה יותר – <strong>תן לה את המלאה</strong>. יש שתי מנות, אחת גדולה ויפה יותר – <strong>תן לה את הגדולה</strong>. יש מקום אחד נוח יותר – <strong>שלה</strong>.</p>
+<p>אלה לא פעולות של שירות. אלה רגעים שבהם צריך להביא גם לי וגם לה – ובהם אני בוחר שהטוב יותר יהיה שלה.</p>
+<p>זה בדיוק "מכבדה יותר מגופו": לא רק לא לפגוע, אלא בכל פעם שיש בחירה – להקדים אותה.</p>
+<div class="honey-box">🍯 כבוד נמדד ברגעים הקטנים: מי מקבל את הכוס המלאה.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: הבד היפה – והחלום ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הבד היפה – והחלום</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הבן איש חי מספר מעשה. אדם אחד החליט לקנות לכבוד החג בגד לו ובגד לאשתו. באותם ימים היו קונים בד ומביאים לחייט. בחנות היו שני סוגי בד – אחד יקר ומשובח, ואחד פשוט. הוא קנה משניהם, ובבית החליט: <strong>את הבד הפשוט הוא נותן לאשתו, ואת הבד הטוב לוקח לעצמו.</strong></p>
+<p>בתחילה האישה לא שמה לב, כי לא תמיד מבחינים מיד באיכות של בד. אבל כשהגיע החג והבגדים היו מוכנים – ראתה. "למה לקחת לעצמך את הבד היפה?" – "מה, לא די לך במה שקניתי לך?"</p>
+<p>באותו לילה חלם האיש חלום מוזר: ראה את האותיות <strong>"יגל אש"</strong>. בבוקר הלך לרב ושאל מה פשר החלום.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: &quot;יגל אש&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;יגל אש&quot;</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאל אותו הרב: "מה היה אצלכם אתמול?" וכשסיפר על הבגדים, אמר לו הרב: כתוב בתורה (דברים כב, ה):</p>
+<blockquote>לא יהיה כלי גבר על אשה, ולא ילבש גבר שמלת אשה, כי תועבת ה' אלוקיך כל עשה אלה</blockquote>
+<p>קח את ראשי התיבות של <strong>"לא ילבש גבר שמלת אשה"</strong>: ל-י-ג-ש-א. סדר אותן מחדש – ותקבל <strong>"יגל אש"</strong>.</p>
+<p>כלומר: הבגד היפה, המכובד, נועד לאשתך – ואתה לקחת אותו לעצמך. <strong>הפכת את היוצרות.</strong> לבשת את "שמלת האשה" – את הכבוד שהיה צריך להיות שלה.</p>
+<p class="bold-para">כבוד האישה איננו רעיון מופשט. הוא נמדד בבד של בגד החג, בכוס המים, במנה שבצלחת. מי שמקדים אותה בכל אלה – מקיים "מכבדה יותר מגופו", וזוכה ל"וידעת כי שלום אהלך".</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
