@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🕎 חן כ״ה: סוד חנוכה בתורת הקבלה</title>
+<meta name="description" content="איך חנוכה רמוז בתורה עוד לפני שנתגלה, למה דווקא פך השמן הוא לב הנס, ומה מלמד השם &quot;חנוכה&quot; על גילוי כבוד ה&#x27; בעולם שלנו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🕎 חן כ״ה: סוד חנוכה בתורת הקבלה</h1>
+  <p class="hero-subtitle">איך חנוכה רמוז בתורה עוד לפני שנתגלה, למה דווקא פך השמן הוא לב הנס, ומה מלמד השם &quot;חנוכה&quot; על גילוי כבוד ה&#x27; בעולם שלנו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-15 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/qKV4j8x44YY" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">👑 כתר של שש מאות ועשרים</a><ul class="toc-stories"><li><a href="#story-1">ארבעה עולמות שמבקשים &quot;להביע&quot;</a></li><li><a href="#story-2">המצוות מורידות את הכבוד למטה</a></li><li><a href="#story-3">תרי&quot;ג ועוד שבע</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🔭 לכל תגלית יש זמן</a><ul class="toc-stories"><li><a href="#story-4">המצאות שנולדו יחד</a></li><li><a href="#story-5">התפוח של ניוטון</a></li><li><a href="#story-6">מה שגנוז עד שיגיע זמנו</a></li><li><a href="#story-7">מתתיהו בסוף התורה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🫒 רמזי חנוכה בתורה</a><ul class="toc-stories"><li><a href="#story-8">מה בא אחרי סוכות?</a></li><li><a href="#story-9">&quot;להעלות&quot; – מוסיף והולך</a></li><li><a href="#story-10">נחושת, ומיד אחריה שמן</a></li><li><a href="#story-11">המילה העשרים וחמש</a></li><li><a href="#story-12">חשמונה – המסע העשרים וחמישה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">⚔️ המאבק עם שרו של עשו</a><ul class="toc-stories"><li><a href="#story-13">שני סוגי מאבק</a></li><li><a href="#story-14">עד עלות השחר</a></li><li><a href="#story-15">יוון – המלחמה הרוחנית הראשונה</a></li><li><a href="#story-16">פכים קטנים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🕯️ למה דווקא פך השמן</a><ul class="toc-stories"><li><a href="#story-17">נס מיותר?</a></li><li><a href="#story-18">גם המציאה היא נס</a></li><li><a href="#story-19">&quot;וטמאים ביד טהורים&quot;</a></li><li><a href="#story-20">&quot;אני&quot; מול &quot;אין עוד מלבדו&quot;</a></li><li><a href="#story-21">חוקי רצונך</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">✨ חן כ״ה: גילוי כבוד ה&#x27;</a><ul class="toc-stories"><li><a href="#story-22">חן הוא כבוד ה&#x27;</a></li><li><a href="#story-23">&quot;כה&quot; – גילוי המלכות</a></li><li><a href="#story-24">מלכות של ביטול</a></li><li><a href="#story-25">אור גדול ונר</a></li><li><a href="#story-26">&quot;בהיטיבו את הנרות&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🌟 האור הגנוז</a><ul class="toc-stories"><li><a href="#story-27">חנוכה – התחלה</a></li><li><a href="#story-28">כהניך ילבשו צדק</a></li><li><a href="#story-29">נס: נ&#x27; וס&#x27;</a></li><li><a href="#story-30">נר ה&#x27; נשמת אדם</a></li><li><a href="#story-31">למה דווקא על זה קבעו חג</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">👑</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">כתר של שש מאות ועשרים</h2></div></div>
+<p class="chapter-intro">כדי להבין את חנוכה לפי הקבלה, מתחילים ביסוד: בשביל מה נבראו העולמות, ומה תפקידן של המצוות.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ארבעה עולמות שמבקשים &quot;להביע&quot;</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בספרי הקבלה מדברים על ארבעה עולמות: אצילות, בריאה, יצירה ועשייה.</p>
+<ul class="story-list"><li><strong>אצילות</strong> – כולו גילוי אלוקי. "ה' הוא האלקים אין עוד מלבדו", אין שום מציאות אחרת.</li><li><strong>בריאה</strong> – יש כבר אפשרות של מציאות נפרדת, אבל רק בכוח, לא בפועל.</li><li><strong>יצירה</strong> – יש מציאות נפרדת, אבל היא מתבטלת בכל רגע, כי רואים בגלוי שהיא קיימת רק מכוחו של הקב"ה.</li><li><strong>עשייה</strong> – העולם שלנו, שבו יש מציאות נפרדת בפועל, וכבוד ה' אינו נראה לעין.</li></ul>
+<p>ראשי התיבות של ארבעת העולמות הם אבי"ע, ומהם המילה "יביע", כמו "יום ליום יביע אמר" (תהלים יט, ג). להביע פירושו לספר, להוציא החוצה. זו מטרת כל העולמות: להביע את הגילוי האלוקי של עולם האצילות עד העולם התחתון ביותר, עד העולם שלנו.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: המצוות מורידות את הכבוד למטה ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">המצוות מורידות את הכבוד למטה</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אם זו מטרת הבריאה, מובן מה הן המצוות. עולם העשייה הוא עולם של מעשה, ולכן כבוד ה' מתגלה בו דרך מעשים – דרך המצוות המעשיות.</p>
+<p>כל מצווה ממשיכה משהו מהאור של עולם האצילות לתוך עולם העשייה. אבל לא מלמעלה למטה, אלא מלמטה למעלה: האדם עושה מעשה גשמי, ובזה הוא פותח פתח לגילוי האלוקי בעולם הגשמי.</p>
+<div class="honey-box">🍯 כל מצווה קטנה היא חלון שדרכו נכנס אור מהעולם העליון ביותר אל המטבח, אל הרחוב, אל היום יום.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: תרי&quot;ג ועוד שבע ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תרי&quot;ג ועוד שבע</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתורה יש תרי"ג מצוות, ועליהן הוסיפו חכמים שבע מצוות דרבנן: נטילת ידיים, עירובין, הלל, נר שבת, מקרא מגילה, נר חנוכה וברכות. יחד – שש מאות ועשרים.</p>
+<p>בימים הנוראים אומרים: "ויתנו לך כתר מלוכה". ממה עשוי הכתר שמלבישים לקב"ה? לא מזהב ויהלומים. כל מצווה שאדם מקיים, כל פעם שהוא נשמע לה', הוא ממליך אותו. והמילה "כתר" בגימטריה היא שש מאות ועשרים, כמניין כל המצוות. ויש אומרים שבעשרת הדיברות יש שש מאות ועשרים אותיות, כנגד כל המצוות.</p>
+<p>אם כך, שבע מצוות חכמים אינן תוספת חדשה. וכי הכתר היה חסר עד שבאו חכמים? הן היו רמוזות בתורה מתחילה, רק עוד לא הגיע זמנן להתגלות.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: המצאות שנולדו יחד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🔭</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">לכל תגלית יש זמן</h2></div></div>
+<p class="chapter-intro">למה חנוכה נתגלה דווקא בימי החשמונאים? משל מעולם המדע פותח את הדרך.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">המצאות שנולדו יחד</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סופר אמריקאי ידוע, מובא שהיה זה מרק טוויין, אסף רשימה מוזרה: המצאות ותגליות שהתגלו באותה שנה בכמה מקומות, בלי שהממציאים ידעו זה על זה. את הטלגרף המציאו כמה אנשים בבת אחת. רעיון התעופה התגבש בכמה מקומות במקביל. החשבון הדיפרנציאלי התגלה כמעט באותו זמן בשניים־שלושה מקומות. הרשימה הגיעה לכעשרים או שלושים תגליות יסוד.</p>
+<p>אלפי שנים חקרו ולא מצאו, ופתאום בשנה אחת שלושה או ארבעה אנשים מגלים את אותו הדבר. הוא הציג את התופעה ולא נתן לה תשובה.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: התפוח של ניוטון ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">התפוח של ניוטון</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מספרים שניוטון ישב תחת עץ, ראה תפוח נופל ושאל: למה הוא נופל למטה ולא עף למעלה? וכך גילה את כוח המשיכה.</p>
+<p>אבל אלפי אנשים, ואולי ניוטון עצמו, ראו תפוחים נופלים מעצים פעמים אין ספור, ואיש לא חשב על כך. ובאותה תקופה שבה ניוטון הגיע לרעיון, הגיעו אליו גם מדענים אחרים.</p>
+<p>בספרי הקבלה מובא הסבר: כל ידיעה וכל תגלית קיימת כבר מששת ימי בראשית. אבל נקבע מראש הזמן, המקום והדרך שבהם תתגלה. עד שמגיע הזמן אפשר להשקיע מיליארדים ולעבוד במעבדות רבות ולא למצוא כלום. כשהזמן מגיע – היא מתגלה כמעט מעצמה, באקראי, לכמה אנשים יחד. גם החיידקים התגלו כך, אצל מי שעסק בכלל בליטוש עדשות.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: מה שגנוז עד שיגיע זמנו ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה שגנוז עד שיגיע זמנו</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמו בעולם החומר, כך ברוחניות. התורה קדמה לעולם, וכל מה שיתגלה בה כבר נמצא בתוכה. יש דברים שהתורה אינה כותבת במפורש, כי עוד לא הגיע זמנם להתגלות. היא רק רומזת אליהם, והם מתגלים בזמן מסוים ועל ידי אדם מסוים.</p>
+<p>כך מצוות חנוכה. היא רמוזה בתורה במקומות רבים, והתגלתה רק בימי היוונים, על ידי מתתיהו בן יוחנן הכהן הגדול ובניו.</p>
+<p class="bold-para">אין מצוות חדשות. יש מצוות שהגיע זמנן להתגלות.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: מתתיהו בסוף התורה ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מתתיהו בסוף התורה</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לא רק המצווה רמוזה, אלא גם מי שיתקן אותה. וחנוכה היא מצווה שנוספה אחרי משה, לכן מקומה הוא בפסוקים שאחרי מות משה, בסוף ספר דברים.</p>
+<p>מתחילים במ' של המילה "שם" בפסוק "וימת שם משה עבד ה'" (דברים לד, ה). מדלגים בכל פעם ארבעים ותשע אותיות: מגיעים לת' של "בית פעור", משם לת' של "במתו", משם לי' של "שלשים יום", משם לה' של "משה" בפסוק "כי סמך משה את ידיו עליו", ומשם לו' של "ולא קם נביא עוד בישראל כמשה".</p>
+<p>מ־ת־ת־י־ה־ו. מתתיהו, שהוסיף את מצוות חנוכה אחרי מות משה, רמוז בפסוקים שאחרי מות משה.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: מה בא אחרי סוכות? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🫒</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">רמזי חנוכה בתורה</h2></div></div>
+<p class="chapter-intro">פרשת המועדים, המשכן, ופסוקי הבריאה – בכולם מסתתר חנוכה.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מה בא אחרי סוכות?</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פרשת המועדים בספר ויקרא, פרק כ"ג, הולכת לפי סדר: שבת, ואחריה החגים לפי סדר השנה – פסח, ספירת העומר, שבועות, ראש השנה, יום כיפור, סוכות ושמיני עצרת. בזה נגמרת הפרשה.</p>
+<p>נניח שהקב"ה היה מתייעץ איתנו: אחרי פרשת המועדים, איזו מצווה כדאי לכתוב? והנה מה שכתוב מיד אחרי "בסכת תשבו שבעת ימים" ו"וידבר משה את מעדי ה' אל בני ישראל":</p>
+<blockquote>"צו את בני ישראל ויקחו אליך שמן זית זך כתית למאור להעלת נר תמיד" (ויקרא כד, ב).</blockquote>
+<p>הפסוק מדבר על המנורה שבמקדש. אבל מקומו – מיד אחרי סוכות. החג שבא אחרי סוכות בלוח השנה הוא חג שכולו שמן זית ונרות.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: &quot;להעלות&quot; – מוסיף והולך ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">&quot;להעלות&quot; – מוסיף והולך</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בית שמאי ובית הלל נחלקו איך מדליקים: האם מתחילים בשמונה נרות ופוחתים בכל יום, או מתחילים בנר אחד ומוסיפים עד שמונה. והלכה כבית הלל – מוסיף והולך.</p>
+<p>והפסוק שבא אחרי פרשת המועדים אומר "<strong>להעלת</strong> נר תמיד". להעלות – לעלות כל הזמן, להוסיף. גם זה רמז.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: נחושת, ומיד אחריה שמן ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">נחושת, ומיד אחריה שמן</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נבוכדנצר ראה בחלומו צלם עשוי ארבע מתכות, ודניאל פתר: הזהב הוא בבל, הכסף הוא מדי ופרס, הנחושת היא יוון, והברזל הוא המלכות הרביעית. נחושת רומזת ליוון.</p>
+<p>פרשת תרומה, שבה מתואר המשכן, מסתיימת במילים:</p>
+<blockquote>"לכל כלי המשכן בכל עבדתו וכל יתדתיו וכל יתדת החצר נחשת" (שמות כז, יט).</blockquote>
+<p>ומה כתוב מיד אחרי זה?</p>
+<blockquote>"ואתה תצוה את בני ישראל ויקחו אליך שמן זית זך כתית למאור להעלת נר תמיד" (שמות כז, כ).</blockquote>
+<p>אחרי ה"נחושת" – יוון – מגיעה מצוות השמן הזך והנר. מתי תתגלה מצוות ההדלקה? בימי יוון.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: המילה העשרים וחמש ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">המילה העשרים וחמש</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז"ל במדרש (בראשית רבה ב, ד) דורשים את הפסוק השני בתורה על ארבע המלכויות: "תהו" – בבל, "בהו" – מדי, "וחשך" – זו יוון, "שהחשיכה עיניהם של ישראל בגזירותיה", "תהום" – המלכות הרביעית.</p>
+<p>ויוון נקראת חושך כי ביקשה "להשכיחם תורתך", והתורה נקראת אור: "כי נר מצוה ותורה אור" (משלי ו, כג). ומעניין: המילה "שכח" עשויה מאותן אותיות כמו "חשך".</p>
+<p>תספרו את המילים מתחילת התורה: "בראשית ברא אלקים את השמים..." – המילה העשרים וחמש היא "אור" שבפסוק "ויאמר אלקים יהי אור". ובספרי הקבלה מובא ששנים עשר הפסוקים הראשונים בתורה הם כנגד שנים עשר חודשי השנה. הפסוק השלישי, שבו נאמר "יהי אור", הוא כנגד החודש השלישי מתשרי – כסלו. אור, בעשרים וחמישה, בכסלו.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: חשמונה – המסע העשרים וחמישה ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">חשמונה – המסע העשרים וחמישה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת מסעי מנויים מסעות בני ישראל במדבר, אחד אחרי השני: מרעמסס לסכת, מסכת לאתם, וכן הלאה. ובין השאר:</p>
+<blockquote>"ויסעו מתרח ויחנו במתקה. ויסעו ממתקה ויחנו בחשמנה" (במדבר לג, כח–כט).</blockquote>
+<p>תספרו: חשמונה היא התחנה העשרים וחמש במסעות. חשמונה מזכירה מיד את החשמונאים.</p>
+<p>ובמילה "חשמונאי" עצמה גנוזה המילה "שמן" – כי הנס נעשה בשמן. האות הראשונה היא ח', שמונה – מספר ימי הנס. ואם מוציאים מהמילה את אותיות "שמן", נשארות ח־ו־א־י: שמונה ועוד שש ועוד אחת ועוד עשר – עשרים וחמש.</p>
+<div class="honey-box">🍯 הכל כבר כתוב. רק חיכה לזמנו.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: שני סוגי מאבק ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">⚔️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">המאבק עם שרו של עשו</h2></div></div>
+<p class="chapter-intro">"מעשה אבות סימן לבנים". המאבק של יעקב בלילה מלמד מה היה מיוחד במלחמת יוון.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שני סוגי מאבק</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ליעקב היו שני מאבקים. האחד עם עשו עצמו, שבא לקראתו עם ארבע מאות איש. השני בלילה, לפני הפגישה:</p>
+<blockquote>"ויותר יעקב לבדו ויאבק איש עמו עד עלות השחר" (בראשית לב, כה).</blockquote>
+<p>חז"ל אומרים שהאיש הזה היה שרו של עשו.</p>
+<p>המאבק עם עשו הוא מאבק גשמי: עשו רוצה להשמיד את יעקב. המאבק עם שרו של עשו הוא מאבק רוחני: לא להרוג את יעקב, אלא לבטל את ייחודו, לבולל אותו. ובהיסטוריה של עם ישראל היו שני הסוגים. האינקוויזיציה ושמדות ימי הביניים לא באו להרוג – הן באו להמיר.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: עד עלות השחר ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">עד עלות השחר</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המאבק הרוחני היה "עד עלות השחר" – כלומר בלילה. הגלות נמשלה ללילה, ועלות השחר היא הגאולה. עד הגאולה יימשך גם המאבק הרוחני.</p>
+<blockquote>"וירא כי לא יכל לו ויגע בכף ירכו" (בראשית לב, כו).</blockquote>
+<p>הם לא מצליחים לגבור על יעקב. לא מצליחים לבולל את עם ישראל, והוא ממשיך להתקיים. אבל הם נוגעים, פוגעים. ובסוף: "לא אשלחך כי אם ברכתני".</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: יוון – המלחמה הרוחנית הראשונה ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">יוון – המלחמה הרוחנית הראשונה</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל האויבים שקמו על ישראל לפני יוון נלחמו על הקיום הגשמי: מצרים שעבדה, אשור הגלתה את עשרת השבטים, בבל החריבה את המקדש. מלחמות השופטים היו על שטח ושלטון. גם המן רצה "להשמיד להרג ולאבד" – לא להמיר.</p>
+<p>יוון היא הפעם הראשונה שבה עם ישראל עמד מול מאבק רוחני. היוונים לא ניסו להשמיד את העם ולא החריבו את המקדש. וכך אומרים ב"על הניסים": "כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך ולהעבירם מחקי רצונך". זו הייתה כל מטרתם.</p>
+<p>ואפילו השמן: הם לא שפכו אותו. הם טימאו אותו. לא הפריע להם שמדליקים, הפריעה להם הטהרה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: פכים קטנים ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">פכים קטנים</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה "ויותר יעקב לבדו"? רש"י מביא מחז"ל: יעקב חזר בגלל פכים קטנים ששכח. כבר כאן, במאבק הרוחני הראשון של האבות, מופיע "פך".</p>
+<p>ובמה נגע המלאך? "ויגע ב<strong>כף</strong> ירכו". כף – אותיות פך. המאבק עם שרו של עשו, סמל המאבק הרוחני, נוגע בפך. כמו היוונים, שנגעו בפכי השמן וטימאו אותם.</p>
+<p>ויש מוסיפים: בפסוק "ויאמר שלחני כי עלה השחר ויאמר לא אשלחך כי אם ברכתני" מצרפים את ש' של "שלחני", מ' של "ויאמר" ונ' של "ברכתני" – שמן, במרחקים שווים. יעקב ביקש ברכה, והברכה היא שמן.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: נס מיותר? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🕯️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">למה דווקא פך השמן</h2></div></div>
+<p class="chapter-intro">הניצחון במלחמה הציל את העם. אז למה כל מצוות חנוכה בנויה על נס השמן?</p>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">נס מיותר?</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בחנוכה היו שני ניסים. הראשון: החשמונאים יצאו למלחמה נגד היוונים, מעטים נגד רבים וחלשים נגד גיבורים, וניצחו. השני: כשנכנסו למקדש לא מצאו שמן טהור, עד שמצאו פך אחד חתום בחותמו של הכהן הגדול, שהיה בו להדליק יום אחד – והוא דלק שמונה ימים.</p>
+<p>וכאן שאלה יסודית. נס המלחמה היה הכרחי: בלעדיו עם ישראל היה נעלם מבחינה רוחנית. אבל נס השמן? שנים לא הדליקו כשהיוונים שלטו במקדש. מה היה קורה אילו לא הדליקו עוד שמונה ימים, עד שיכינו שמן חדש? והרי הקב"ה אינו עושה ניסים בחינם.</p>
+<p>ובכל זאת, עיקר מצוות חנוכה היא הדלקת הנרות – זכר לנס השמן, ולא לניצחון.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: גם המציאה היא נס ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">גם המציאה היא נס</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ועוד: אם השמן היה מספיק ליום אחד, הנס היה רק שבעה ימים. למה חוגגים שמונה?</p>
+<p>כי עצם מציאת הפך היא נס. למה בכלל הכהן הגדול חותם פכי שמן? והיוונים שלטו במקדש שנים, חיפשו כל שמן כדי לטמא אותו – ולא מצאו את הפך הזה. והחשמונאים, ביום שנכנסו, מצאו אותו מיד.</p>
+<p>אז גם היום הראשון הוא נס. וכשם שיש נס בניצחון במלחמה, נס פך השמן אינו פחות ממנו.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: &quot;וטמאים ביד טהורים&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;וטמאים ביד טהורים&quot;</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ב"על הניסים" אומרים: "מסרת גבורים ביד חלשים, ורבים ביד מעטים, וטמאים ביד טהורים, ורשעים ביד צדיקים, וזדים ביד עוסקי תורתך".</p>
+<p>גיבורים ביד חלשים – נס, כי הגיבורים אמורים לנצח. רבים ביד מעטים – נס. אבל טמאים ביד טהורים? וכי מישהו חושב שהטמאים אמורים לנצח? למה להזכיר את זה בכלל?</p>
+<p>כי זה מהות המלחמה. היא לא הייתה על חיים, לא על שטח ולא על עצמאות. היא הייתה על טומאה וטהרה. ולכן פך השמן הטהור הוא תמצית כל המלחמה. הניצחון על היוונים היה על זה בדיוק: על היכולת להחזיק בטהרה.</p>
+<p class="bold-para">הנרות זוכרים לא רק שניצחנו, אלא על מה נלחמנו.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: &quot;אני&quot; מול &quot;אין עוד מלבדו&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;אני&quot; מול &quot;אין עוד מלבדו&quot;</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לכאורה אין סיבה שחכמה חיצונית תסתור את התורה. אפשר ללמוד מדעים ולהישאר נאמן. אבל חכמת יוון היא חכמה הפוכה, והסיבה עמוקה.</p>
+<p>תרבות יוון שמה את האדם במרכז. אני, השכל שלי, ההיגיון שלי. אני עשיתי, אני ניצחתי. זה ההפך הגמור מכבוד ה'.</p>
+<p>כי כבוד ה' האמיתי איננו שאנחנו מכבדים אותו כמו שמכבדים אדם. כבוד ה' הוא ההכרה המלאה ש"ה' הוא האלקים אין עוד מלבדו". אנחנו רואים שולחן, ספר, אנשים – ולכאורה כל אחד מהם מציאות בפני עצמה. אבל כל המציאות הזו היא רק ביטוי של רצון ה'. וזה גם הפירוש העמוק של "חושך": כל מציאות שנדמית כנפרדת ממנו, כל "אני" שדוחק את האור – היא החושך.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: חוקי רצונך ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">חוקי רצונך</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתורה יש משפטים ויש חוקים. משפטים הם מצוות שהשכל מבין. חוקים הם גזירות שאין להן הסבר: "כך רצה ה'". אני לא מבין, ובכל זאת אני עושה.</p>
+<p>היוונים לא נלחמו במשפטים. אלה דברים שכליים, וגם להם היה משפט. מה שהפריע להם היה "חקי רצונך" – מעשה שכל טעמו הוא רצון ה'. זה סותר את כל השיטה שלהם, כי זה ביטול השכל של האדם לפני רצון עליון.</p>
+<p>ולכן נאמר "להעבירם מ<strong>חקי</strong> רצונך" – לא ממשפטי רצונך.</p>
+<div class="honey-box">🍯 כשאדם מקיים מצווה שאינו מבין, רק כי ה' ציווה, הוא מדליק בדיוק את האור שיוון רצתה לכבות.</div>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: חן הוא כבוד ה&#x27; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">✨</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">חן כ״ה: גילוי כבוד ה&#x27;</h2></div></div>
+<p class="chapter-intro">המילה "חנוכה" נחלקת לשתיים: חן, כ"ה. ובכל אחת מהן סוד.</p>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חן הוא כבוד ה&#x27;</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"אשת חן תתמך כבוד" (משלי יא, טז). במילה "אשת" רמוזים ארבעת העולמות: א' – כנגד אצילות ובריאה, ו"שת", שבגימטריה שבע מאות, כנגד יצירה ועשייה.</p>
+<p>ומה זה חן? "ונח מצא חן בעיני ה'". "ומצא חן ושכל טוב בעיני אלקים ואדם". "חן" בגימטריה חמישים ושמונה. "כבוד" – שלושים ושתיים. שם ה' בן ארבע האותיות – עשרים ושש. שלושים ושתיים ועוד עשרים ושש – חמישים ושמונה. חן הוא כבוד ה'.</p>
+<p>וזה "אשת חן תתמך כבוד": מטרת כל ארבעת העולמות היא שכבוד ה', שמאיר בעולם האצילות, יתפשט ויגיע גם לעולם העשייה.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: &quot;כה&quot; – גילוי המלכות ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;כה&quot; – גילוי המלכות</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הספירה האחרונה מעשר הספירות היא מלכות. היא התחתונה ביותר, כי תכלית הבריאה היא שמלכות ה' תגיע עד העולם התחתון.</p>
+<p>איך מתגלה מלכות ה'? כל הנבואות פותחות במילים "כה אמר ה'". ואברהם, בדרכו לעקדה, אומר לנעריו: "ואני והנער נלכה עד כה" (בראשית כב, ה). "כה" הוא מקום גילוי המלכות.</p>
+<p>"כה" בגימטריה עשרים וחמש. "נר" – מאתיים וחמישים, עשר פעמים כ"ה: המלכות שמתפשטת בכל עשר הספירות.</p>
+<p>חנוכה – חן כ"ה: בעשרים וחמישה בכסלו התגלה כבוד ה' דרך המלכות. וכך גם בזכריה: "תשאות חן חן לה" (זכריה ד, ז).</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: מלכות של ביטול ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מלכות של ביטול</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בדרך כלל חושבים שמלכות היא התנשאות: אני מעל כולם. זו המלכות התחתונה, של בני אדם – ה"אני" המתנשא, ההפך הגמור ממלכות ה'.</p>
+<p>בתורה מלכות היא דווקא ביטול. אברהם, שהעמים המליכו אותו עליהם ב"עמק המלך", אומר על עצמו "ואנכי עפר ואפר". דוד המלך אומר "ונקלתי עוד מזאת והייתי שפל בעיני".</p>
+<p>שלמה המלך אומר: "ירא את ה' בני ומלך" (משלי כד, כא). והמהר"ל מפראג מפרש: אם תהיה ירא את ה' – תהיה מלך. כי יראה היא התבטלות. מי שמבטל את עצמו לפני ה' ומפרסם את מלכותו, זוכה למלכות. כמו עבד המלך, שגם לפניו משתחווים בגלל המלך.</p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: אור גדול ונר ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אור גדול ונר</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מלכות יכולה להתגלות בחסד – "והוכן בחסד כסא" (ישעיהו טז, ה) – או בדין: "אם לא ביד חזקה ובזרוע נטויה ובחמה שפוכה אמלוך עליכם" (יחזקאל כ, לג). אברהם הוא עמוד החסד. דוד הוא המלכות. ומלכות דוד יונקת מחסדו של אברהם.</p>
+<p>רמז: "ונגד זקניו כבוד" (ישעיהו כד, כג). האותיות האחרונות של שלוש המילים – ד, ו, ד – הן "דוד". ושאר האותיות, נג, זקני, כבו, עולות מאתיים ארבעים ושמונה – כמניין "אברהם". ועל שניהם לבד נאמר "זקן בא בימים".</p>
+<p>אברהם נקרא "האדם הגדול בענקים", ו"אור גדול" עולה מאתיים וחמישים – כמו "נר". ודוד נקרא נר: "ולא תכבה את נר ישראל", "ערכתי נר למשיחי". הנר של דוד שואב מהאור הגדול של אברהם.</p>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: &quot;בהיטיבו את הנרות&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;בהיטיבו את הנרות&quot;</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את הדלקת המנורה במקדש התורה מכנה בלשון מיוחדת: "בהיטיבו את הנרות" (שמות ל, ז). לא "בהדליקו", אלא מלשון טוב. מלכות תהיה בכל מקרה – השאלה היא אם תבוא מצד החסד או מצד הדין. השמן הוא החכמה העליונה, המנורה היא המלכות, וההדלקה היא המתקת הדין, שהמלכות תשאב מן החסד.</p>
+<p>והאור נקרא טוב. בכל ימי הבריאה נאמר "וירא אלקים כי טוב", אבל רק על האור נאמר במפורש "וירא אלקים את האור כי טוב". וגם על משה, כשנולד: "ותרא אתו כי טוב הוא", ואמרו חז"ל שנתמלא הבית כולו אורה.</p>
+<p>"העם ההלכים בחשך ראו אור גדול, ישבי בארץ צלמות אור נגה עליהם" (ישעיהו ט, א). החושך הוא יוון, והאור הגדול – אורו של אברהם, אור החסד.</p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: חנוכה – התחלה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🌟</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">האור הגנוז</h2></div></div>
+<p class="chapter-intro">חנוכה הוא התחלה. והאור שהתחיל להתגלות אז ממשיך להאיר בכל נשמה.</p>
+<article class="story-card" id="story-27" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">חנוכה – התחלה</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"חנוכה" היא גם לשון חינוך – התחלה, כמו "חנוכת הבית": תחילת השימוש.</p>
+<p>ביום הראשון לבריאה נברא אור, וחז"ל אומרים (חגיגה י"ב ע"א) שהקב"ה ראה שאין העולם כדאי להשתמש בו, וגנזו לצדיקים לעתיד לבוא. בחנוכה התחיל האור הגנוז הזה להתגלות. זה האור שעוד לא הגיע זמנו להתגלות אפילו במתן תורה.</p>
+<p>ואורו של משיח הוא גילוי האור הגנוז כולו. אם כך, חנוכה הוא תחילת גילוי אורו של משיח. ולכן אומרים "בימים ההם <strong>בזמן הזה</strong>" – האור הזה מאיר גם עכשיו, בכל שנה מחדש.</p>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: כהניך ילבשו צדק ←</a></div>
+</article>
+<article class="story-card" id="story-28" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כהניך ילבשו צדק</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתהילים (קלב, ט) נאמר: "כהניך ילבשו צדק וחסידיך ירננו", ובהמשך (קלב, יז): "שם אצמיח קרן לדוד ערכתי נר למשיחי".</p>
+<p>"כהניך" – אלה החשמונאים, הכהנים שמלכו. "ילבשו צדק" – מלכות זמנית. הכהנים אינם המלכים הנצחיים, המלכות שייכת לבית דוד. אבל באופן זמני מלכו הכהנים, והביאו אור. "וחסידיך ירננו" – חנוכה הוא ימי הלל והודיה.</p>
+<p>ומשם – "אצמיח קרן לדוד, ערכתי נר למשיחי". חנוכה הוא תחילת צמיחת הקרן לדוד, הנר שמכין את אורו של משיח.</p>
+</div><div class="story-next"><a href="#story-29">הקטע הבא: נס: נ&#x27; וס&#x27; ←</a></div>
+</article>
+<article class="story-card" id="story-29" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">נס: נ&#x27; וס&#x27;</h3><button class="copy-link" type="button" data-id="story-29">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המזמור "תהלה לדוד" (תהלים קמה) בנוי לפי סדר האלף־בית, וחסרה בו אות אחת: נ'. אומרת הגמרא (ברכות ד' ע"ב): מפני שיש בה מפלתם של שונאי ישראל, שנאמר "נפלה לא תוסיף קום בתולת ישראל" (עמוס ה, ב). נפילה שאי אפשר לקום ממנה בדרך הטבע.</p>
+<p>ומה בא במקומה? הפסוק של ס': "סומך ה' לכל הנפלים". את מי שנפל ואינו יכול לקום בכוחות עצמו – ה' מקים.</p>
+<p>נ' – הנפילה שאין ממנה קימה. ס' – "סומך ה'". יחד: נס.</p>
+<p class="bold-para">נס הוא הרגע שבו רואים שאין לשום דבר קיום משלו, ורק ה' סומך את הנופלים.</p>
+</div><div class="story-next"><a href="#story-30">הקטע הבא: נר ה&#x27; נשמת אדם ←</a></div>
+</article>
+<article class="story-card" id="story-30" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">נר ה&#x27; נשמת אדם</h3><button class="copy-link" type="button" data-id="story-30">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"נר ה' נשמת אדם חפש כל חדרי בטן" (משלי כ, כז). בכל אדם יש נר אלוקי, ובכל נשמה יש ניצוץ של משיח. כי מהו משיח? גילוי כבוד ה' והתפשטותו בעולם כולו. ואם בכל אדם יש נשמה אלוקית, יש בכל אחד משהו מן הגילוי הזה.</p>
+<p>חיבור כל הניצוצות הפרטיים יחד יוצר את המשיח הכללי. ולכן אמרו שמשיח שקול כנגד כל ישראל. יש "משיח פרטי" – מידת הגילוי שכל אדם מביא – ויש "נר למשיחי": הנר הכללי, שמאיר לכולם.</p>
+<div class="honey-box">🍯 כשמדליקים נר חנוכה, מדליקים גם את הנר שבפנים. כל נר שלנו הוא חלק מאורו של משיח.</div>
+</div><div class="story-next"><a href="#story-31">הקטע הבא: למה דווקא על זה קבעו חג ←</a></div>
+</article>
+<article class="story-card" id="story-31" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה דווקא על זה קבעו חג</h3><button class="copy-link" type="button" data-id="story-31">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ניסים רבים נעשו לעם ישראל. בספר שופטים יש מלחמות רבות שבהן ישראל היו מעטים נגד רבים וחלשים נגד גיבורים, וניצחו. דוד מול גלית. ועל אף אחד מהם לא נקבע חג.</p>
+<p>על חנוכה קבעו. כי בחנוכה התגלה אור – האור הגנוז, שמתגלה שוב בכל פעם, בזמן הזה. זה לא ניצחון חד־פעמי ולא נס חד־פעמי, אלא מציאות שמלווה את עם ישראל תמיד, ורק התחילה להתגלות בימי החשמונאים.</p>
+<p>ולמה דווקא על ידי מתתיהו בן יוחנן? "מתתיהו" – מתת יה, כל מה שיש לי הוא מתנה מה'. "יוחנן" – ה' חנן. מי שאינו לוקח שום דבר לעצמו, ההפך הגמור מה"אני" של יוון, זכה שעל ידו יתגלה האור הזה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
