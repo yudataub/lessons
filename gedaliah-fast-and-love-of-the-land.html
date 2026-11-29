@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🏔️ צום גדליה ואהבת הארץ: מתשובה של עם ועד הלכות דיבת הארץ</title>
+<meta name="description" content="למה צום גדליה נמצא דווקא בעשרת ימי תשובה, מה הקשר בין תשובת העם לשיבה לארץ, ועשר הלכות מעשיות באיסור לדבר בגנות ארץ ישראל ובמצווה לספר בשבחה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🏔️ צום גדליה ואהבת הארץ: מתשובה של עם ועד הלכות דיבת הארץ</h1>
+  <p class="hero-subtitle">למה צום גדליה נמצא דווקא בעשרת ימי תשובה, מה הקשר בין תשובת העם לשיבה לארץ, ועשר הלכות מעשיות באיסור לדבר בגנות ארץ ישראל ובמצווה לספר בשבחה</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-13 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/wb0s1Z8JwbA" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🗓️ שום דבר בלוח אינו מקרי</a><ul class="toc-stories"><li><a href="#story-1">השאלה: מה עושה צום של חורבן בימי תשובה?</a></li><li><a href="#story-2">ארבעה צומות - ארבעה שורשים</a></li><li><a href="#story-3">האנטישמיות שאין לה היגיון</a></li><li><a href="#story-4">צום גדליה: סוף היישוב בארץ</a></li><li><a href="#story-5">למה לבכות היום יותר מפעם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🔄 תשובה של עם שלם</a><ul class="toc-stories"><li><a href="#story-6">קודם השיבה, אחר כך התשובה</a></li><li><a href="#story-7">צמח שזקוק לאדמה שלו</a></li><li><a href="#story-8">מה זה נוגע למי שכבר כאן?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">⚖️ הלכות דיבת הארץ: היסודות</a><ul class="toc-stories"><li><a href="#story-9">גם כשזה אמת</a></li><li><a href="#story-10">גם בלי כוונה לגנות</a></li><li><a href="#story-11">איך זה נשמע מרחוק</a></li><li><a href="#story-12">חמור מלשון הרע על אדם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🏞️ השוואות, טיולים, ותושבי הארץ</a><ul class="toc-stories"><li><a href="#story-13">&quot;כזה אין בארץ&quot;</a></li><li><a href="#story-14">טיול לחוץ לארץ</a></li><li><a href="#story-15">מזג האוויר: &quot;חם לי&quot; ולא &quot;חם בארץ&quot;</a></li><li><a href="#story-16">על תושבי הארץ: משל אשת החיל</a></li><li><a href="#story-17">החוזרים מחוץ לארץ, והילדים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">❄️ לא רק לא להתלונן - גם למנוע</a><ul class="toc-stories"><li><a href="#story-18">גם לא לגרום לאחרים</a></li><li><a href="#story-19">מצווה לקנות מזגן</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">💛 לספר בשבחה של הארץ</a><ul class="toc-stories"><li><a href="#story-20">גם צדיקים יכולים להיות מרגלים</a></li><li><a href="#story-21">מצווה לספר בשבחה</a></li><li><a href="#story-22">מי יעורר את אהבת הארץ?</a></li><li><a href="#story-23">שמחה לארצך</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🗓️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שום דבר בלוח אינו מקרי</h2></div></div>
+<p class="chapter-intro">צום גדליה נופל דווקא בעשרת ימי תשובה. האם זה צירוף מקרים, או שיש קשר עמוק בין השניים?</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השאלה: מה עושה צום של חורבן בימי תשובה?</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בלוח היהודי יש כלל: שום דבר אינו קורה במקרה. פסח אינו סתם חל באביב - יש קשר בין האביב לבין היציאה לחירות. שמחת תורה אינה סתם צמודה לסוכות - יש קשר בין חג האסיף לבין שמחת התורה.</p>
+<p>אם כך, גם צום גדליה אינו נמצא במקרה בעשרת ימי תשובה. ובכל זאת, במבט ראשון, אלה שני עולמות נפרדים. עשרת ימי תשובה הם ימים של חשבון נפש אישי וקרבה לבורא. צום גדליה הוא אחד מצומות החורבן, כמו תשעה באב.</p>
+<p class="bold-para">מה הקשר בין אבל על חורבן לבין חזרה בתשובה?</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: ארבעה צומות - ארבעה שורשים ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ארבעה צומות - ארבעה שורשים</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כדי לענות, צריך להבין קודם מה מסמלים ארבעת הצומות. רעיון יפה מביא הרב גרוסמן בספרו על המועדים: אילו צמנו על כל צרה שעברה על עם ישראל, לא היה סוף לרשימה. אלא ארבעת הצומות כוללים בתוכם את כל הצרות של כל הדורות, כי כל הצרות נובעות מארבעה שורשים:</p>
+<ul class="story-list"><li><strong>עשרה בטבת</strong> - שנאת הגויים. נבוכדנצר בא לצור על ירושלים בלי שום סיבה. "הלכה היא, בידוע שעשו שונא ליעקב".</li><li><strong>שבעה עשר בתמוז</strong> - אובדן השלטון. החומה נפרצה, ועם ישראל איבד את עצמאותו.</li><li><strong>תשעה באב</strong> - אובדן המקום הרוחני. בית המקדש חרב, והשכינה כביכול הסתלקה.</li><li><strong>צום גדליה</strong> - הגלות. עם ישראל נעקר מארצו.</li></ul>
+<p>כל צרה שתמצא בהיסטוריה תיכנס לאחד מהארבעה.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: האנטישמיות שאין לה היגיון ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">האנטישמיות שאין לה היגיון</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השורש הראשון, שנאת הגויים, מפתיע בעקביות שלו. אם היהודי מצליח - "למה הוא לוקח לנו הכול?". אם הוא מסכן - "בגללו כל המחלות והצרות". מה שלא יהיה, תמיד תימצא סיבה.</p>
+<p>לפי זה מובנת גם דעת החזון איש, שהתנגד לקבוע יום מיוחד לזכר השואה. השואה, נורא ככל שהיא, נכללת בעשרה בטבת - בשורש של שנאת הגויים. אם נקבע יום לכל צרה, נצטרך יום למסעי הצלב, יום לגירוש ספרד, יום לכל פוגרום - ואין לדבר סוף.</p>
+<div class="honey-box">🍯 ארבעת הצומות אינם רשימה של אסונות, אלא מפה של ארבעה שורשים. כל צרה בהיסטוריה מוצאת בה את מקומה.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: צום גדליה: סוף היישוב בארץ ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">צום גדליה: סוף היישוב בארץ</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה קרה בצום גדליה? אחרי חורבן הבית הראשון השאיר מלך בבל בארץ ישראל קהילה קטנה של יהודים, ומינה עליהם את גדליה בן אחיקם. היה עוד יישוב יהודי, הייתה עוד תקווה.</p>
+<p>אז בא ישמעאל בן נתניה, מזרע המלוכה, שכנראה רצה את השלטון לעצמו, ורצח את גדליה. היהודים שנשארו, מבוהלים ובלי מנהיג, ירדו כולם למצרים - ושם נספו.</p>
+<p>בזה תם היישוב היהודי בארץ ישראל. הארץ נשארה שוממה.</p>
+<p class="bold-para">לכן צום גדליה מסמל את הגלות עצמה - את הרגע שבו לא נשארו יהודים בארץ ישראל.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: למה לבכות היום יותר מפעם ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">למה לבכות היום יותר מפעם</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש ששואלים: למה לצום היום, כשיש מדינה ויישוב גדול בארץ?</p>
+<p>התשובה כואבת: גם היום יותר יהודים חיים מחוץ לארץ ישראל מאשר בתוכה. ובעבר המצב היה שונה לגמרי. פעם רצינו לבוא, והשערים היו נעולים. בכינו על כך שבעוונותינו ה' אינו נותן לנו לשוב.</p>
+<p>היום השערים פתוחים לרווחה. גם ממסך הברזל של רוסיה כבר אפשר לצאת. אף אחד אינו יכול לומר "לא נותנים לי". <strong>אנחנו אלה שלא באים.</strong></p>
+<p>לכן היום יש לבכות בצום גדליה פי שניים: על גלות שכבר אינה בכפייה, אלא גלות מרצון.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: קודם השיבה, אחר כך התשובה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🔄</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">תשובה של עם שלם</h2></div></div>
+<p class="chapter-intro">התורה עצמה מגלה מתי תבוא התשובה של כלל ישראל - ובזה נפתח הקשר בין צום גדליה לעשרת ימי תשובה.</p>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">קודם השיבה, אחר כך התשובה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת נצבים, בפרשת התשובה, כתוב כך:</p>
+<blockquote>"וְשָׁב ה' אֱלֹקֶיךָ אֶת שְׁבוּתְךָ וְרִחֲמֶךָ וְשָׁב וְקִבֶּצְךָ מִכָּל הָעַמִּים אֲשֶׁר הֱפִיצְךָ ה' אֱלֹקֶיךָ שָׁמָּה... וֶהֱבִיאֲךָ ה' אֱלֹקֶיךָ אֶל הָאָרֶץ אֲשֶׁר יָרְשׁוּ אֲבֹתֶיךָ... וּמָל ה' אֱלֹקֶיךָ אֶת לְבָבְךָ וְאֶת לְבַב זַרְעֶךָ לְאַהֲבָה אֶת ה' אֱלֹקֶיךָ" (דברים ל, ג-ו)</blockquote>
+<p>שימו לב לסדר: קודם קיבוץ גלויות, אחר כך הבאה לארץ, ורק אז "ומל ה' אלוקיך את לבבך" - התשובה השלמה.</p>
+<p>יחיד יכול לחזור בתשובה בכל מקום בעולם. אבל עם ישראל כולו, ככלל, יחזור בתשובה שלמה רק כשישוב לארצו.</p>
+<p class="bold-para">זה הקשר: בלי שיבה לארץ ישראל, לא תהיה תשובה של העם.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: צמח שזקוק לאדמה שלו ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">צמח שזקוק לאדמה שלו</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ספר הכוזרי ממשיל זאת לצמח. צמח יכול לגדול גם באדמה שאינה מתאימה לו, אבל הוא יגדל בקושי. רק באדמה שלו הוא פורח באמת.</p>
+<p>כך עם ישראל. הוא יכול להתקיים בכל מקום, אבל לצמוח, לפרוח ולהגיע לשלמותו - רק בארץ ישראל.</p>
+<p>לכן בעשרת ימי תשובה, כשאנחנו מבקשים לשוב אל ה', צום גדליה בא להזכיר: התשובה הגדולה מתחילה בשיבה לארץ. ובתפילה מבקשים שנזכה לשוב אליה, כי רק כאן תהיה התשובה האמיתית.</p>
+<div class="honey-box">🍯 התשובה של היחיד היא חזרה ללב. התשובה של העם היא חזרה הביתה.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: מה זה נוגע למי שכבר כאן? ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה זה נוגע למי שכבר כאן?</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפשר לשאול: את הדברים האלה צריך לומר ליהודים בחוץ לארץ. מה זה נוגע למי שכבר גר בארץ?</p>
+<p>התשובה: יש השפעה הדדית. אם אנחנו כאן נהיה חזקים, נאהב את ארץ ישראל, נחבב אותה ונרגיש כמה חשוב שאחינו יבואו - זה ישפיע עליהם. כמעט כולם מגיעים לכאן לביקור, ורואים איך אנחנו מדברים על הארץ.</p>
+<p>ואפשר גם להזכיר להם: בכל יום אומרים בקריאת שמע -</p>
+<blockquote>"לְמַעַן יִרְבּוּ יְמֵיכֶם וִימֵי בְנֵיכֶם עַל הָאֲדָמָה אֲשֶׁר נִשְׁבַּע ה' לַאֲבֹתֵיכֶם לָתֵת לָהֶם" (דברים יא, כא)</blockquote>
+<p>בכל יום אומרים "אני מאמין בביאת המשיח" - והרי המשיח יבוא אחרי קיבוץ גלויות. מי שמחכה למשיח, שיבוא קודם הוא.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: גם כשזה אמת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הלכות דיבת הארץ: היסודות</h2></div></div>
+<p class="chapter-intro">האיסור לדבר בגנות ארץ ישראל הוא הלכה מחייבת, ובכמה מובנים הוא חמור אפילו מלשון הרע על אדם.</p>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">גם כשזה אמת</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגדרת האיסור: כל דיבור - אפילו של אמת - שגורם לבני אדם פחות אהבה וחיבה לאדמת ארץ ישראל. ובוודאי דיבור של שקר. האיסור כולל גנות על כל דבר בארץ: האוויר, החום, הפירות, הבניינים - ואפילו על מקום חרב שנמצא בידי גויים.</p>
+<p>המקור הוא חטא המרגלים:</p>
+<blockquote>"וַיָּמֻתוּ הָאֲנָשִׁים מוֹצִאֵי דִבַּת הָאָרֶץ רָעָה בַּמַּגֵּפָה לִפְנֵי ה'" (במדבר יד, לז)</blockquote>
+<p>יש הטוענים: "אבל כל מה שאמרתי הוא אמת!". זה אינו תירוץ. אדם שאוהב את אשתו לא יספר עליה דברים רעים, גם אם הם נכונים - בדיוק משום שהוא אוהב אותה. אם הוא מספר, סימן שמשהו באהבה פגום.</p>
+<p class="bold-para">התורה מצווה לאהוב את ארץ ישראל - ומי שאוהב אינו מספר בגנות.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: גם בלי כוונה לגנות ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">גם בלי כוונה לגנות</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אפילו אם אדם אינו מתכוון כלל לגנות את הארץ, אלא סתם מדבר על יוקר המחיה בארץ או על תושביה - גם זה בכלל דיבת הארץ. הקובע הוא מה שיוצא מהדיבור, לא הכוונה.</p>
+<p>דוגמה מעשית: אין לספר סתם על פיגוע שקרה, כשאין בזה תועלת. כל סיפור כזה מקטין במעט את חיבת הארץ אצל השומע - אף אחד לא אוהב לגור במקום שיש בו פיגועים.</p>
+<p>כשיש תועלת - מותר ואף ראוי. מי שמתייעץ היכן לגור, או מי שעובר דרך קבע במקום מסוים וצריך להיזהר - יש לומר לו. אבל סתם לספר "שמעת מה קרה היום?" - זה אינו מוסיף דבר מלבד ריחוק מן הארץ.</p>
+<p>וראוי שגם כשיש תועלת, יכוון אדם לתועלת, כמו שכתב החפץ חיים בהלכות לשון הרע.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: איך זה נשמע מרחוק ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">איך זה נשמע מרחוק</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>צריך לזכור איך הדברים נשמעים בחוץ לארץ. מי שגר באמריקה אינו מבין את המרחקים כאן. אצלו, נסיעה של שעתיים היא כלום - קופצים. לכן כשהוא שומע שמשהו קרה באזור אחד בארץ, נדמה לו שהכול בסכנה, כאילו כל הארץ היא עיר אחת.</p>
+<p>כשאומרים תהלים על אירוע בעיר אחת, נדמה לו שגם העיר השכנה מוצפת טילים. כך סיפור קטן שנאמר כאן כבדרך אגב הופך שם לתמונה של ארץ מסוכנת.</p>
+<div class="honey-box">🍯 לפני שמספרים על הארץ, כדאי לחשוב איך זה יישמע באוזני מי שרואה אותה רק מרחוק.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: חמור מלשון הרע על אדם ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">חמור מלשון הרע על אדם</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהלכות לשון הרע על אדם: מי שמספר דבר שידוע לכולם, ואינו מתכוון לגנות - אין בזה איסור. מי שמספר חדשות על איש ציבור שכולם כבר שמעו, בלי כוונה לבזות, אינו עובר.</p>
+<p>אמנם גם שם יש בזה מידה לא טובה. בעל התניא כתב שיש לאדם לראות תמיד את הטוב, וחובת הלבבות מספר על חסיד שעבר עם תלמידיו ליד נבלה מסריחה. התלמידים העירו על הריח הרע, והחסיד אמר: "ראו כמה לבנות שיניה". ללמד שבכל דבר מחפשים את הטוב.</p>
+<p>אבל לגבי ארץ ישראל - <strong>אפילו דבר שידוע לכל, ואפילו בלי שום כוונה לגנות, אסור לגמרי</strong>, כי זה גורם לשומעים חיסרון בחיבת הארץ.</p>
+<p>המקור בגמרא (כתובות קיב, א): רבי אמי ורבי אסי, כשהיה להם חם בשמש, עברו לשבת בצל, וכשהיה קר בצל - עברו לשמש, כדי שלא יבואו להתרעם על ארץ ישראל. וכי מישהו אינו יודע שבארץ חם בקיץ? ובכל זאת נזהרו.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: &quot;כזה אין בארץ&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🏞️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">השוואות, טיולים, ותושבי הארץ</h2></div></div>
+<p class="chapter-intro">כמה הלכות מעשיות מאוד, שנוגעות לכל מי שחוזר מחוץ לארץ, מדבר על מזג האוויר או על עיר מסוימת.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;כזה אין בארץ&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לא רק לומר שמקום אחר יפה מארץ ישראל אסור - אפילו להשוות מקום אחר לארץ ישראל ולומר שהוא "טוב כמו ארץ ישראל" אסור. וכן לומר "נוף כזה אין בארץ".</p>
+<p>למה זה כל כך חמור? כי לשומע אין תמיד מבט כולל. הוא שומע "מפל כזה אין בארץ", ומסיק שעדיף לגור שם.</p>
+<p>מי שיספר את התמונה המלאה - "הייתי שם; אין שם כשרות, אין מניין, פחדתי כל לילה שיפרצו אליי, ואה, היה גם מפל גדול" - לא יגרום לאיש לרצות לנסוע. אבל מי שמתמקד רק במפל, במגדל, בנהר - גורם לשומעים להתלהב מדבר קטן. ומי שמתפעל ממגדל גבוה בחוץ לארץ, האם עלה אי פעם למגדל הגבוה בעיר שלו כאן?</p>
+<p class="bold-para">הבעיה איננה המפל - אלא ההתמקדות בו בלי התמונה השלמה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: טיול לחוץ לארץ ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">טיול לחוץ לארץ</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש מי שכתב שביציאה זמנית לחוץ לארץ אין ביטול של מצוות ישיבת הארץ - כמו שמי שיוצא מן הסוכה לשעה קלה אינו מבטל את מצוות סוכה.</p>
+<p>ובכל זאת, הפוסקים לא התירו לצאת לחוץ לארץ לשם טיול בלבד. לפי דעה אחת שהובאה בספרי הלכה, הטעם הוא שעצם הטיול לחוץ לארץ הוא כעין הוצאת דיבה על הארץ: הנוסע מגלה בדעתו שארץ ישראל אינה יפה דיה בעיניו, ומעדיף את נופי חוץ לארץ על נופי הארץ שה' בחר בה.</p>
+<p>כשם שאסור לומר "כמה נאה נוכרית זו", משום "לא תחנם" - כך אין לשבח ולהתפעל מיופיה של ארץ אחרת על חשבון ארץ ישראל.</p>
+<div class="honey-box">🍯 הנוף היפה ביותר הוא זה שה' בחר בו.</div>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: מזג האוויר: &quot;חם לי&quot; ולא &quot;חם בארץ&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">מזג האוויר: &quot;חם לי&quot; ולא &quot;חם בארץ&quot;</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מה מותר לומר על מזג האוויר?</p>
+<p>לומר "חם בארץ ישראל" - אסור לדברי הכול. זה בדיוק מה שנזהרו ממנו רבי אמי ורבי אסי.</p>
+<p>לומר "חם כאן" או "קר כאן" - יש שמתירים, כי זו תכונה שמצויה בכל מקום ואינה קשורה דווקא לארץ ישראל. ויש שאוסרים גם זאת.</p>
+<p>לומר "חם לי" או "קר לי" - מותר לדברי הכול, כי אדם מדבר על הרגשתו ולא על הארץ.</p>
+<p>לכן מידת חסידות היא להתרגל לומר "חם לי" ולא "חם כאן".</p>
+<p>ואילו נזהרנו כמו שצריך שלא להוציא דיבה על הארץ, נראה שהמוני יהודים היו באים. אחת הסיבות שרבים אינם באים היא שהם שומעים כל כך הרבה תלונות.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: על תושבי הארץ: משל אשת החיל ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">על תושבי הארץ: משל אשת החיל</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האם מותר לדבר בגנות תושבי הארץ, למשל "בעיר פלונית כולם כך וכך"? כמה פוסקים אסרו זאת, משום שכבוד הארץ הוא כבוד יושביה. המקום משפיע על יושביו, וכשאומרים שתושבי מקום אינם טובים - מוציאים גנאי על המקום עצמו.</p>
+<p>משל לזה: אדם משבח אשה ושר לה "אשת חיל", מאריך בתיאור מעלותיה - ובסוף מוסיף: "רק מה לעשות, בנייך הם הפושעים שבדור". כל השבח נהרס.</p>
+<p>כך עשו המרגלים עצמם:</p>
+<blockquote>"בָּאנוּ אֶל הָאָרֶץ אֲשֶׁר שְׁלַחְתָּנוּ וְגַם זָבַת חָלָב וּדְבַשׁ הִוא וְזֶה פִּרְיָהּ. אֶפֶס כִּי עַז הָעָם הַיֹּשֵׁב בָּאָרֶץ" (במדבר יג, כז-כח)</blockquote>
+<p>אבל אם מדברים על קבוצה מסוימת של אנשים, ולא על כלל תושבי המקום - אין בזה דיבת הארץ. וכשמישהו מתייעץ היכן לגור, מותר לתת לו את הנתונים כפי שהם.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: החוזרים מחוץ לארץ, והילדים ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">החוזרים מחוץ לארץ, והילדים</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מצוי מאוד שמי שחוזר מביקור במקומות נוחים בחוץ לארץ מתחיל להתלונן על הארץ: "שם עומדים בתור יפה, שם הכול מסודר". גם זה בכלל האיסור. וכן מי שבא מחוץ לארץ לביקור כאן וחוזר - צריך להיזהר מאוד שלא יאמר דבר רע על הארץ ועל תושביה.</p>
+<p>וראוי מאוד שהחוזר מטיול לא יראה תמונות נוף יפות ולא יתפעל מאתרים יפים בחוץ לארץ - וודאי שלא ישווה אותם לאתרים בארץ ישראל - כי הדבר מעורר אצל אחרים רצון לצאת.</p>
+<p>במיוחד צריך לחשוב על הילדים. אדם יכול לומר בלבו: "מה בית מלון יפה לעומת הכוללים ולומדי התורה שבארץ ישראל". אבל הילדים רואים רק את התמונות, את הבניינים הענקיים ואת הנופים - ולא תמיד את הפרספקטיבה. ובתת המודע זה נשאר, ויום אחד הם עלולים לקום ולנסוע.</p>
+<div class="honey-box">🍯 גם תמונה שמראים לילדים היא דיבור על הארץ.</div>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: גם לא לגרום לאחרים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">❄️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">לא רק לא להתלונן - גם למנוע</h2></div></div>
+<p class="chapter-intro">ההלכה אינה מסתפקת בשתיקה. יש מצווה לדאוג לכך שאיש לא יבוא לידי תלונה על הארץ.</p>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">גם לא לגרום לאחרים</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ראוי לאדם להימנע מלגנות כל דבר בארץ ישראל: לא לומר "הכביש הזה עקום", "הבניין מכוער", "ההרים יבשים" - אלא אם כן מטרתו להזהיר מפני נזק או סכנה. אמנם על בניין מסוים אין בזה איסור ממש, כי אינו אומר דבר על הארץ, אבל יש מעלה גדולה למי שאינו מוציא מפיו שום גנאי על דבר בארץ ישראל.</p>
+<p>ויותר מזה: אין זה רק איסור להתלונן על תנאי הישיבה בארץ. יש מצווה לכלכל את הצעדים כדי שלא ייווצר מצב שבו מישהו יבוא להתרעם. זה בדיוק מה שעשו רבי אמי ורבי אסי - הם לא רק שתקו, אלא עברו מן השמש לצל ומן הצל לשמש, כדי שלא יגיעו לידי תרעומת כלל.</p>
+<p class="bold-para">לא מספיק שאני לא אתלונן - צריך לדאוג שגם אחרים לא יבואו לכך בגללי.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: מצווה לקנות מזגן ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מצווה לקנות מזגן</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכאן חידוש יפה: יש מצווה לקנות מזגן ולהפעיל אותו בקיץ.</p>
+<p>למה? כדי שאיש בבית לא יאמר "אי אפשר לסבול את החום כאן". ומאחר שלמדנו שיש מצווה למנוע תרעומת על הארץ, הרי שמי שיכול - מצווה עליו לדאוג לקירור, כדי שלא יבואו לידי תלונה.</p>
+<p>לפני שלושים וארבעים שנה, כשמזגן היה מותרות, רבים לא יכלו בכך. היום, כשזה בהישג יד, זו מצווה לכל מי שיכול.</p>
+<p>ולכן, כשמדליקים מזגן בקיץ או תנור בחורף, כדאי לכוון: "אני עושה זאת כדי שיהיה לי טוב ונעים בישיבת ארץ ישראל". וכך מעשה של נוחות פשוטה הופך למצווה.</p>
+<div class="honey-box">🍯 לחיצה על שלט המזגן יכולה להיות מצווה - אם מכוונים בה לאהבת הארץ.</div>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: גם צדיקים יכולים להיות מרגלים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">💛</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">לספר בשבחה של הארץ</h2></div></div>
+<p class="chapter-intro">הצד השני של האיסור הוא מצווה: לספר בשבח ארץ ישראל, ולעורר את אהבתה בכל הזדמנות.</p>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גם צדיקים יכולים להיות מרגלים</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגאון רבי יוסף חיים זוננפלד היה רואה רק את הטוב שבארץ ישראל. מי שהוציא שם רע, ולו כל שהוא, על יושבי ירושלים העיר הקדושה - היה מוכיח אותו מיד.</p>
+<p>בשולחן ערוך נזכר ששבעה עשר באלול הוא יום שבו מתו מוציאי דיבת הארץ, ויש שנהגו להתענות בו. ושאלו: הרי "אבוד רשעים רינה" - על מה מתענים? ותירץ רבי יוסף חיים: המרגלים היו צדיקים, ראשי שבטים. מכאן שגם צדיקים יכולים להיות מרגלים.</p>
+<p class="bold-para">לכן כל יהודי, גם הצדיק ביותר, צריך לחפש תמיד את הטוב של ארץ ישראל.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: מצווה לספר בשבחה ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מצווה לספר בשבחה</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חטא המרגלים חמור מאוד - חז"ל אמרו שגם על חטא העגל לא נגזרה גזירה כמו על חטא המרגלים. ומידה טובה מרובה ממידת פורענות: אם הדיבור בגנות הארץ חמור כל כך, הדיבור בשבחה גדול עוד יותר.</p>
+<p>מכאן שמצווה גדולה לספר בשבחה ובטובה של ארץ ישראל, כדי לעורר את אהבתה. בכל פעם שמזכירים את הארץ, ראוי להזכיר את שבחה. אבודרהם כתב בפירושו לברכת המזון שאנו מספרים בשבח הארץ כדי שתשתוקק אליה הנפש.</p>
+<p>והשורש של הכול הוא אהבה:</p>
+<blockquote>"כִּי רָצוּ עֲבָדֶיךָ אֶת אֲבָנֶיהָ וְאֶת עֲפָרָהּ יְחֹנֵנוּ" (תהלים קב, טו)</blockquote>
+<p>אסור לדבר רע על הארץ - משום שמצווה לאהוב אותה.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: מי יעורר את אהבת הארץ? ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מי יעורר את אהבת הארץ?</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש ארגונים רבים שעוסקים בהבאת יהודים לארץ ובשליחות לחוץ לארץ. אבל מעטים מאוד עוסקים בדבר הפשוט ביותר: לעורר את אהבת הארץ בלב היהודים שכבר גרים כאן.</p>
+<p>ורבים אומרים: "מי לא אוהב את הארץ? רוב הציבור מרוצה לחיות כאן". אבל כמה נזהרים באמת בהלכות דיבת הארץ? כמה פעמים ביום אנחנו שומעים "איזה חום בארץ", "אין כמו בחוץ לארץ"? גם אם הציבור מדבר כך - ההלכה לא זזה. לא הם יקלקלו אותנו, אנחנו נתקן אותם.</p>
+<div class="honey-box">🍯 כל אדם אוהב לגור במקום שכולם משבחים. אם נרבה לספר בשבח הארץ, רבים ירצו לבוא.</div>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: שמחה לארצך ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שמחה לארצך</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בצום גדליה אנחנו מתאבלים על הגלות. אבל הגלות של היום איננה בכפייה - אף אחד אינו כופה אותה עלינו. זו גלות מרצון. ולכן התיקון שלה תלוי בנו: לאהוב את הארץ, לשמור על הלשון, ולספר בשבחה, עד שאחינו ירצו לשוב.</p>
+<p>ובימים האלה אנחנו מתפללים:</p>
+<blockquote>"וּבְכֵן תֵּן כָּבוֹד ה' לְעַמֶּךָ תְּהִלָּה לִירֵאֶיךָ וְתִקְוָה טוֹבָה לְדוֹרְשֶׁיךָ וּפִתְחוֹן פֶּה לַמְיַחֲלִים לָךְ שִׂמְחָה לְאַרְצֶךָ וְשָׂשׂוֹן לְעִירֶךָ"</blockquote>
+<p class="bold-para">יהי רצון שנזכה כולנו לשמחה לארצך - ולגאולה שלמה במהרה בימינו.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
