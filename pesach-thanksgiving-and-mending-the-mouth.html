@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👄 פה סח: ליל הסדר כקורבן תודה ותיקון הפה</title>
+<meta name="description" content="למה לפני פסח קוראים את פרשת צו או את פרשת מצורע, מה מסתתר בשלוש המצות ובארבע הכוסות, ואיך ליל הסדר הופך את הפה שלנו לכלי של תודה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · הרב ברוך רוזנבלום · 29.11.2026 🍯</div>
+  <h1 class="hero-title">👄 פה סח: ליל הסדר כקורבן תודה ותיקון הפה</h1>
+  <p class="hero-subtitle">למה לפני פסח קוראים את פרשת צו או את פרשת מצורע, מה מסתתר בשלוש המצות ובארבע הכוסות, ואיך ליל הסדר הופך את הפה שלנו לכלי של תודה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-17 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/bjVv1zRqqwI" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🗓️ הסוד שבפרשה שלפני החג</a><ul class="toc-stories"><li><a href="#story-1">סימן קצר של הטור</a></li><li><a href="#story-2">שבת אחת, ושתי שיטות</a></li><li><a href="#story-3">החג טמון בפרשה שלפניו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🍞 קורבן תודה: ארבעים לחמים ויום אחד</a><ul class="toc-stories"><li><a href="#story-4">כמות שאי אפשר לגמור</a></li><li><a href="#story-5">למה הקב״ה מקצר את הזמן ומגדיל את האוכל?</a></li><li><a href="#story-6">ליל הסדר הוא סעודת תודה אחת גדולה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🔐 קוד הכניסה של ליל השימורים</a><ul class="toc-stories"><li><a href="#story-7">לילה שבו נפתחים האוצרות</a></li><li><a href="#story-8">כמו קוד של כספת</a></li><li><a href="#story-9">כרפס: לעורר את הילדים</a></li><li><a href="#story-10">יחץ: לחם עוני</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🫓 שלוש מצות, ולמה שוברים את האמצעית</a><ul class="toc-stories"><li><a href="#story-11">להגיד בפה: מצה זו כנגד אברהם</a></li><li><a href="#story-12">למה לא את המצה של אברהם?</a></li><li><a href="#story-13">הר המוריה שעבר לסיני</a></li><li><a href="#story-14">השי״ן שהפכה לצד״י</a></li><li><a href="#story-15">פלגא עלי ופלגא עלך</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🍷 שלוש, ארבע, ותודה</a><ul class="toc-stories"><li><a href="#story-16">כל מספר והקשר שלו</a></li><li><a href="#story-17">השי״ן של התפילין ושבט גד</a></li><li><a href="#story-18">ארבע כוסות כנגד ארבע אמהות</a></li><li><a href="#story-19">ארבעה צריכים להודות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🌾 איפה החמץ של קורבן התודה?</a><ul class="toc-stories"><li><a href="#story-20">מקור אחד בשתי דקות</a></li><li><a href="#story-21">באיזה לילה אוכלים חמץ ומצה?</a></li><li><a href="#story-22">החמץ מחכה לשבועות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">👄 פה סח: לנקות את הפה לפני פסח</a><ul class="toc-stories"><li><a href="#story-23">אנוס על פי הדיבור</a></li><li><a href="#story-24">אכן נודע הדבר</a></li><li><a href="#story-25">חד גדיא: הגדי ושתי הזוזים</a></li><li><a href="#story-26">השונרא והכלבא</a></li><li><a href="#story-27">הלילה שכולו פה</a></li><li><a href="#story-28">לדאוג שלכולם יהיה סדר</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🗓️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הסוד שבפרשה שלפני החג</h2></div></div>
+<p class="chapter-intro">הטור קובע אילו פרשות נקראות לפני כל מועד. מאחורי הסימן הקצר שלו מסתתר יסוד גדול: כל חג טמון בפרשה שלפניו.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">סימן קצר של הטור</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהלכות פסח (אורח חיים סימן תכח) מביא הטור סימן לזכור את סדר הפרשות לפני המועדים: "פקדו ופסחו, מנו ועצרו, צומו וצלו, קומו ותקעו".</p>
+<ul class="story-list"><li><strong>פקדו ופסחו</strong> – קודם קוראים את פרשת צו ("צו" לשון פקודה), ואחר כך חל פסח.</li><li><strong>מנו ועצרו</strong> – קודם פרשת במדבר, שבה מונים את בני ישראל, ואחר כך חג העצרת, שבועות.</li><li><strong>צומו וצלו</strong> – קודם צום תשעה באב, ואחר כך פרשת ואתחנן, פרשת התפילה.</li><li><strong>קומו ותקעו</strong> – קודם פרשת נצבים ("אתם נצבים"), ואחר כך תוקעים בשופר בראש השנה.</li></ul>
+<p>ובשנה מעוברת, הסימן לפסח הוא "סגרו ופסחו": קודם פרשת מצורע, שבה המצורע נסגר מחוץ למחנה, ואחר כך פסח.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: שבת אחת, ושתי שיטות ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שבת אחת, ושתי שיטות</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפי הבית יוסף זה סימן לכתחילה בלבד. אם בשנה מעוברת יוצא שבין מצורע לפסח נשארת עוד שבת, קוראים בה אחרי מות, ואין בכך בעיה.</p>
+<p>אבל לפי הטור זה <strong>לעיכובא</strong>: בשנה מעוברת חייבים לקרוא את פרשת מצורע בשבת שלפני פסח, ואת פרשת במדבר בשבת שלפני שבועות. מה עושים כשהלוח לא מסתדר?</p>
+<p>בספר החינוך (מהדורת מכון ירושלים) מובא שהקהילות שנהגו כטור חילקו את פרשת משפטים לשתיים. הן קראו את "אם כסף תלוה את עמי" כפרשה בפני עצמה, וכך זזו כל הפרשות בשבת אחת, עד שמצורע נקראה בדיוק לפני פסח ובמדבר בדיוק לפני שבועות. כך נהגו, למשל, בקהילת ברצלונה שבספרד.</p>
+<p class="bold-para">כל כך הקפידו על הסדר הזה, שהיו מוכנים לחלק פרשה בתורה – רק כדי שהפרשה הנכונה תיקרא לפני החג.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: החג טמון בפרשה שלפניו ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">החג טמון בפרשה שלפניו</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה כל כך חשוב איזו פרשה נקראת לפני החג? השל״ה הקדוש מסביר שהטור רצה לגלות לנו סוד: <strong>הסוד של כל חג נמצא בפרשה שנקראת לפניו.</strong></p>
+<p>אם תשאלו איפה פסח נמצא בתורה, התשובה היא: בשנה פשוטה – בפרשת צו, ובשנה מעוברת – בפרשת מצורע. שבועות נמצא בפרשת במדבר, וראש השנה בפרשת נצבים.</p>
+<p>מכאן יוצאים שני מפתחות להבנת ליל הסדר. המפתח של פרשת צו הוא <strong>קורבן התודה</strong>, והמפתח של פרשת מצורע הוא <strong>תיקון הפה</strong>. בשניהם נלך עכשיו, צעד אחר צעד.</p>
+<div class="honey-box">🍯 לפני כל חג כדאי להציץ בפרשה שנקראה בשבת שלפניו – שם מחכה הסוד שלו.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: כמות שאי אפשר לגמור ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🍞</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">קורבן תודה: ארבעים לחמים ויום אחד</h2></div></div>
+<p class="chapter-intro">פרשת צו עוסקת בקורבן התודה. מבנה מוזר של הקורבן הזה מגלה את מטרתו – ואת מטרת ליל הסדר.</p>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כמות שאי אפשר לגמור</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>קורבן תודה הוא אחד מקורבנות השלמים, אבל יש בו שני דברים מיוחדים.</p>
+<p>הראשון: שלמים רגילים נאכלים שני ימים ולילה אחד, ואילו התודה נאכלת יום אחד ולילה אחד בלבד, עד חצות. ומכיוון שבבוקר קודמים לה קורבנות אחרים, בפועל נשארות לאכילתה שעות ספורות.</p>
+<p>השני: עם הקורבן מביאים <strong>ארבעים לחמים</strong>. שלושים של מצה – עשר חלות, עשרה רקיקים ועשר רבוכה – ועוד עשר חלות של חמץ. הכהן לוקח אחד מכל סוג, וכל השאר חוזר לבעלים.</p>
+<p>תחשבו: עשרות חלות, יחד עם בשר של בהמה שלמה, שצריך לגמור עד חצות. אין אדם שמסוגל לזה לבד.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: למה הקב״ה מקצר את הזמן ומגדיל את האוכל? ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">למה הקב״ה מקצר את הזמן ומגדיל את האוכל?</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האברבנאל שואל: דווקא בקורבן שיש בו הכי הרבה אוכל, נותנים הכי מעט זמן לאכול אותו? ומסביר, וכך כותב גם הנצי״ב מוולוז׳ין: הקב״ה עשה זאת בכוונה. הוא רצה שמי שמביא תודה <strong>לא יאכל אותה לבד</strong>.</p>
+<p>אדם ניצל מסכנה, יצא בשלום מבית החולים, ועולה לירושלים להביא קורבן תודה. הוא לא יכול לגמור לבד, אז הוא מזמין את כל המשפחה, את השכנים ואת החברים – אוטובוס שלם. כולם יושבים לסעודה, והוא מספר להם מה קרה לו ואיך הקב״ה הציל אותו. זה בדיוק מה שאומר דוד המלך על מי שניצל מצרה:</p>
+<blockquote>"יודו לה' חסדו ונפלאותיו לבני אדם. וירוממוהו בקהל עם ובמושב זקנים יהללוהו" (תהלים קז, לא-לב)</blockquote>
+<p class="bold-para">מטרת קורבן התודה היא לספר. להרבות את כבוד שמים בעולם.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: ליל הסדר הוא סעודת תודה אחת גדולה ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ליל הסדר הוא סעודת תודה אחת גדולה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו מובן למה פרשת צו נקראת לפני פסח. ליל הסדר כולו הוא קורבן תודה.</p>
+<p>משפחה שלמה יושבת סביב השולחן, ואבא מספר: יצאנו ממצרים, עברנו את הים, הלכנו במדבר. כל הלילה עוסק בדבר אחד – לספר את חסדי ה' ולהודות לו. "והגדת לבנך", ובאותו פסוק ממש מסתתרת כל הכוונה של התודה: לספר לאחרים.</p>
+<p>לכן גם הבית בליל הסדר הופך כמו מקדש קטן. המהר״ל מסביר שמי שעורך את הסדר הוא ככוהן שמשרת בקודש, ולכן יש נוהגים ללבוש בגד לבן, כבגדי כהונה. כל בית יהודי שעורכים בו את הסדר מתקדש בקדושה של בית המקדש.</p>
+<div class="honey-box">🍯 ליל הסדר הוא לא רק לזכור – הוא להגיד תודה בקול, יחד, ולספר לכל מי שיושב ליד השולחן.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: לילה שבו נפתחים האוצרות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🔐</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">קוד הכניסה של ליל השימורים</h2></div></div>
+<p class="chapter-intro">למה הלילה הזה נקרא "ליל הסדר"? ולמה עושים בו דברים שנראים מוזרים, כמו לטבול כרפס ולשבור מצה?</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">לילה שבו נפתחים האוצרות</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הלילה הזה מיוחד עוד מששת ימי בראשית. הוא נקרא "ליל שימורים" – לילה שהקב״ה שמר לגאולה עוד מבריאת העולם.</p>
+<p>בפרקי דרבי אליעזר מובא שגם יצחק אבינו קרא ליעקב לברך אותו בליל פסח, כי בלילה הזה נפתחים אוצרות הטל. הרד״ל (רבי דוד לוריא) כותב בפירושו שם שלכן אנחנו אומרים את תפילת הטל ביום הראשון של פסח: באותו זמן נפתחים אוצרות השפע של העולם.</p>
+<p class="bold-para">זה לילה שבו השמים פתוחים, והשפע מוכן לרדת. השאלה היא רק אם נדע לפתוח.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: כמו קוד של כספת ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כמו קוד של כספת</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחת הסיבות שהלילה נקרא "ליל הסדר" היא שיש בו סדר מדויק: קדש, ורחץ, כרפס, יחץ, מגיד, רחצה, מוציא מצה... חמישה עשר שלבים.</p>
+<p>תחשבו על כספת. אתם לוחצים אחת, שלוש, שבע, ארבע, חמש – והיא נפתחת. טעיתם בספרה אחת? הכספת נשארת סגורה, וצריך להתחיל מההתחלה. כך גם סיסמה למחשב: נקודה אחת חסרה, והמחשב לא נפתח.</p>
+<p>כך ליל הסדר. חמשת עשר הסימנים הם <strong>קוד הכניסה</strong> לאוצרות השמים. מי שעובר אותם אחד אחד, בכוונה ובסדר, מגיע לסוף ופותח את הכספת. אבל מי שבולע את ארבע הכוסות בבת אחת ומדפדף בהגדה בלי לחשוב – לא פתח כלום.</p>
+<div class="honey-box">🍯 כדאי ללמוד לפני החג מה המשמעות של כל פעולה בסדר. ככה כל שלב הופך לספרה נכונה בקוד.</div>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: כרפס: לעורר את הילדים ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כרפס: לעורר את הילדים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי קידוש ורחיצת ידיים אוכלים כרפס: הספרדים נוהגים בסלרי, והאשכנזים, שבאירופה לא היה להם סלרי, בחתיכת תפוח אדמה. העיקר שברכתו "בורא פרי האדמה", אוכלים פחות מכזית, וטובלים במי מלח.</p>
+<p>למה? הגמרא אומרת: כדי שישאלו התינוקות. הילד אמור לשאול "שבכל הלילות אין אנו מטבילין אפילו פעם אחת, הלילה הזה שתי פעמים".</p>
+<p>אבל ילד שכבר היה בסדר בשנה שעברה יודע שיש טיבול. אם הכול צפוי, הוא לא ישאל. לכן כל שנה צריך לחשוב מחדש איך לעורר את הילדים – לעשות משהו שונה, להפתיע, לגרום להם להרגיש שהלילה הזה באמת אחר.</p>
+<p class="bold-para">כל המטרה היא שאלה. ילד ששואל – הלב שלו פתוח לתשובה.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: יחץ: לחם עוני ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">יחץ: לחם עוני</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחר כך לוקחים את המצה האמצעית ושוברים אותה לשתיים. למה? הרי הילד לא שואל על זה ב"מה נשתנה".</p>
+<p>הגמרא (פסחים קטו, ב) מסבירה: לחם עוני – "מה דרכו של עני בפרוסה". העני אוכל לחם שבור.</p>
+<p>אבל גם כאן יש מה לשאול: עני לא קונה כיכר שלמה כדי לשבור אותה. הוא קונה מראש את מה ששבור, כי זה זול יותר. לפני כארבעים וחמש שנה, בחורי ישיבה בירושלים היו הולכים בכל יום שישי למאפייה של עוגיות וקונים את העוגיות השבורות בחצי מחיר. פעם לא היו שבורות באותו יום, והמוכרת הציעה: "אם אתה רוצה שבורות, קנה שלמות ותשבור בעצמך". אבל בשביל זה הבחור לא בא – הוא חיפש את השבורות כדי לחסוך.</p>
+<p>אם כן, למה לקחת מצה שלמה ולשבור אותה? כדי להבין זאת, צריך לדעת כנגד מה עומדות שלוש המצות.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: להגיד בפה: מצה זו כנגד אברהם ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🫓</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">שלוש מצות, ולמה שוברים את האמצעית</h2></div></div>
+<p class="chapter-intro">שלוש המצות שעל השולחן עומדות כנגד שלושת האבות. ודווקא המצה של יצחק אבינו נשברת.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">להגיד בפה: מצה זו כנגד אברהם</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש כמה הסברים לשלוש המצות. המהר״ל מסביר שהן כנגד כהן, לוי וישראל, ויש מסבירים שהן כנגד אברהם, יצחק ויעקב.</p>
+<p>כדאי לעשות את זה בקול. כשמסדרים את המצות, אומרים לילדים: "מצה זו אני מכניס כנגד אברהם אבינו. מצה זו כנגד יצחק אבינו. מצה זו כנגד יעקב אבינו". כמו שאומרים "קדש" בפה לפני הקידוש, ולא רק "תביאו יין".</p>
+<p>"והגדת לבנך" – לא לקמץ במילים. בלילה הזה נפתחים הלבבות של כולם. אין יהודי, רחוק ככל שיהיה, שלא מקבל משהו מהלילה הזה. צריך לנצל אותו עד תום.</p>
+<div class="honey-box">🍯 לא לקמץ במילים בליל הסדר. מה שנאמר בקול נכנס ללב של הילדים.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: למה לא את המצה של אברהם? ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה לא את המצה של אברהם?</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לכאורה, היה צריך לשבור דווקא את המצה העליונה. יש כלל: "אין מעבירין על המצוות" – מה שבא ראשון ליד, עושים בו את המצווה.</p>
+<p>ויותר מזה: אצל אברהם אבינו יש קשר ישיר לשבירה לחצאים. בברית בין הבתרים הקב״ה אמר לו "ידוע תדע כי גר יהיה זרעך בארץ לא להם". ושם לקח אברהם "עגלה משולשת ועז משולשת ואיל משולש", חתך אותם באמצע, ונתן כל חצי מול רעהו. שלוש, ושבירה לשניים – בדיוק כמו המצות!</p>
+<p>ובכל זאת, מדלגים על אברהם ושוברים את המצה של יצחק. למה?</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: הר המוריה שעבר לסיני ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הר המוריה שעבר לסיני</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תשובה ראשונה: גם במתן תורה הייתה ברית של חצאים. בפרשת משפטים לקח משה רבנו את דם הקורבנות, חצי זרק על המזבח וחצי על העם. כך נכרתה הברית בהר סיני.</p>
+<p>והר סיני קשור ליצחק אבינו: יש מדרש שהקב״ה לקח את הר המוריה, ההר שעליו נעקד יצחק, והביא אותו להר סיני. למה? כדי שעם ישראל יאמר "נעשה ונשמע" בזכות העקדה – בזכות יצחק שהלך להיעקד בלי לשאול שאלות.</p>
+<p>ומטרת יציאת מצרים הייתה בדיוק זו: "תעבדון את האלקים על ההר הזה". לכן שוברים את המצה של יצחק – הברית של מתן תורה, תכלית היציאה, נכרתה בזכותו.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: השי״ן שהפכה לצד״י ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">השי״ן שהפכה לצד״י</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תשובה שנייה: בעל הטורים (שמות ו, ג) כותב על הפסוק "וארא אל אברהם אל יצחק ואל יעקב" שהמילה "וארא" בגימטריה מאתיים ושמונה, כמו "יצחק" – כי ישראל יצאו ממצרים בזכות יצחק.</p>
+<p>הרא״ש בפירושו על התורה מביא על כך מדרש. כשישראל צעקו במצרים, "ויצעקו אל ה' אלקי אבותינו", באו האבות לפני הקב״ה וביקשו להקל מהשעבוד. כי כשיהודי צועק למטה, לא רק הקב״ה שומע – גם האבות הקדושים שומעים את הצעקות שלנו ומבקשים עלינו בשמים.</p>
+<p>אברהם הציע לוותר על הה״א שנוספה לשמו, אבל השם נשאר. יעקב הציע לוותר על השם "ישראל", וגם זה לא התקבל. בא יצחק ואמר: "בתהלים נאמר 'ושבועתו לישחק' – בשי״ן. תחליף את השי״ן בצד״י". שי״ן היא שלוש מאות, צד״י היא תשעים, וההפרש הוא מאתיים ועשר. ואכן, במקום ארבע מאות שנה יצאנו אחרי <strong>רד״ו – מאתיים ועשר שנים</strong>.</p>
+<p class="bold-para">לכן שוברים את המצה של יצחק: הוא זה שנתן לנו מעצמו, ובזכותו יצאנו בחצי הזמן.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: פלגא עלי ופלגא עלך ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">פלגא עלי ופלגא עלך</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תשובה שלישית מופיעה בגמרא (שבת פט, ב). לעתיד לבוא אומר הקב״ה לאברהם: "בניך חטאו לי", והוא עונה "ימחו על קדושת שמך". כך גם יעקב. אבל יצחק אומר: "בני ולא בניך?" – כשקיבלו תורה קראת להם "בני בכורי ישראל", ועכשיו הם רק שלי?</p>
+<p>ויצחק עושה חשבון: ימי האדם שבעים שנה. עשרים השנים הראשונות אינן נענשות בשמים, נשארו חמישים. מחציתן הן לילות של שינה, נשארו עשרים וחמש. מחצית מאלה הולכת לתפילה, לאכילה ולצרכי הגוף, נשארו שתים עשרה וחצי. ואז הוא אומר: "אם אתה סובל את כולן – מוטב. ואם לאו – פלגא עלי ופלגא עליך", חצי עלי וחצי עליך.</p>
+<p>יצחק חותך את העוונות לשניים ולוקח חצי על עצמו. <strong>לכן חוצים דווקא את המצה שלו.</strong></p>
+<div class="honey-box">🍯 בספר בן יהוידע יש פירוש יפה שמחבר לכאן את המחלוקת בעירובין (יג, ב) אם נוח לאדם שנברא, שנמשכה שנתיים וחצי: יצחק לקח על עצמו עד גיל שבעים, והוויכוח היה על עשר השנים הנוספות של "ואם בגבורות שמונים שנה". רבע מהן – שנתיים וחצי.</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: כל מספר והקשר שלו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🍷</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">שלוש, ארבע, ותודה</h2></div></div>
+<p class="chapter-intro">המספרים של ליל הסדר אינם מקריים. כל שלוש מתחבר לאבות, כל ארבע לאמהות – וארבע הכוסות הן כוסות של תודה.</p>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כל מספר והקשר שלו</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבי צדוק הכהן מלובלין מלמד: כל פעם שמוצאים את המספר אחד, מחברים אותו לקב״ה. שתיים – לשני לוחות הברית. שלוש – לשלושת האבות. ארבע – לארבע האמהות. כמו ב"אחד מי יודע".</p>
+<p>למשל: "על שלושה דברים העולם עומד – על התורה ועל העבודה ועל גמילות חסדים". תורה – יעקב, "תתן אמת ליעקב". עבודה – יצחק, שהקריב את עצמו על המזבח. גמילות חסדים – אברהם, "חסד לאברהם".</p>
+<p>או שלוש העבירות החמורות: עבודה זרה – מולה עומד אברהם, שביטל את העבודה הזרה. שפיכות דמים – מולה עומד יצחק, שהושיט את צווארו. גילוי עריות – מולו עומד יעקב, שזרעו היה טהור.</p>
+<p>לא כל שלוש בעולם צריך לחבר לאבות, אבל כדאי לנסות. מה שאפשר לחבר – מחברים.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: השי״ן של התפילין ושבט גד ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">השי״ן של התפילין ושבט גד</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>על התפילין של ראש יש שי״ן משני הצדדים: באחד שלושה ראשים, ובשני ארבעה. יש אנשים שמניחים תפילין שבעים שנה ולא שמו לב לזה.</p>
+<p>יש מפרשים שמסבירים זאת בשבט גד. בברכת משה נאמר על גד: "וטרף זרוע אף קדקד" (דברים לג, כ). רש״י מסביר שלוחמי גד היו מכירים בהרוגיהם, שהיו חותכים את הראש עם הזרוע במכה אחת. ומאיפה היה להם הכוח הזה? חז״ל מספרים שהם מעולם לא דיברו בין תפילין של יד לתפילין של ראש. ובגמרא (סוטה מד, ב) מובא שמי שסח בין תפילין לתפילין, חוזר מעורכי המלחמה.</p>
+<p>השי״ן של שלושה ראשים היא כנגד הג׳ של "גד", והשי״ן של ארבעה ראשים כנגד הד׳. ויש שמסבירים פשוט: שלושה ראשים כנגד שלושת האבות, וארבעה ראשים כנגד ארבע האמהות.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: ארבע כוסות כנגד ארבע אמהות ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ארבע כוסות כנגד ארבע אמהות</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ארבע כוסות, ארבע קושיות, ארבעה בנים. בואו נתמקד בכוסות.</p>
+<ul class="story-list"><li><strong>הכוס הראשונה – שרה.</strong> האם הראשונה, ולה בן אחד.</li><li><strong>הכוס השנייה – רבקה.</strong> האם השנייה, ולה שני בנים.</li><li><strong>הכוס השלישית, כוס של ברכה – רחל.</strong> כוס הברכה שייכת לעקרת הבית, ורחל הייתה עקרת הבית של יעקב. כשיעקב אומר "אתם ידעתם כי שנים ילדה לי אשתי", הרמב״ן מסביר: אשתי – זו רחל. בשבילה ירד לחרן ובשבילה עבד.</li><li><strong>הכוס הרביעית – לאה.</strong> עליה גומרים את ההלל. הגמרא (ברכות ז, ב) אומרת שמיום שנברא העולם לא היה אדם שהודה לקב״ה, עד שבאה לאה ואמרה "הפעם אודה את ה'". על שם זה נקראים ישראל "יהודים" – התפקיד שלנו הוא להודות.</li></ul>
+<div class="honey-box">🍯 הכוס האחרונה, כוס ההלל, היא הכוס של לאה – הכוס של מי שלימדה את העולם להגיד תודה.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: ארבעה צריכים להודות ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ארבעה צריכים להודות</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>המהרש״א מביא יסוד נפלא, שחוזר אל קורבן התודה של פרשת צו. הגמרא (ברכות נד, ב) מונה ארבעה שצריכים להודות: יורדי הים, הולכי מדברות, חולה שנתרפא, וחבוש בבית האסורים שיצא.</p>
+<p>כנגדם, אומר המהרש״א, אנחנו שותים ארבע כוסות. ובפסח היה לנו כמעט הכול:</p>
+<ul class="story-list"><li><strong>יצאנו מבית האסורים.</strong> עבד לא ברח ממצרים מעולם. חז״ל מספרים שבבעל צפון עמד פסל ששמר על הגבול, ואף עבד לא הצליח לעבור. והנה, ישראל יוצאים, ואפילו חוזרים ו"חונים לפני בעל צפון" – ואין מי שיעצור.</li><li><strong>עברנו את הים</strong> בשביעי של פסח.</li><li><strong>הלכנו במדבר</strong> חמישה שבועות עד הר סיני.</li></ul>
+<p>מה חסר? <strong>חולה שנתרפא.</strong> זה לא היה ביציאת מצרים, אלא במעמד הר סיני, שם נרפאו כל החולים.</p>
+<p>לכן, אצל בני עדות המזרח, השיר של יום בכל ימי הפסח הוא מזמור קז בתהלים – מזמור התודה. ואילו האשכנזים אינם אומרים "מזמור לתודה" בערב פסח ובפסח, כי קורבן התודה בא עם לחם חמץ.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: מקור אחד בשתי דקות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌾</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">איפה החמץ של קורבן התודה?</h2></div></div>
+<p class="chapter-intro">האברבנאל מפרש את הקושיה הראשונה של "מה נשתנה" באופן מפתיע – וחושף את הקשר בין פסח לשבועות.</p>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מקור אחד בשתי דקות</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פעם, בערב פסח, אחרי בדיקת חמץ, ישב רב אחד להכין דרשה לבית הכנסת. במחברת שלו היה כתוב שאברהם אבינו נזרק לכבשן האש באור כשדים בפסח – אבל לא היה כתוב איפה זה מופיע. ובלי מקור הוא לא אמר דברים.</p>
+<p>הוא חיפש במדרשים ובתורה שלמה ולא מצא. חבר בדק במאגר ממוחשב, וגם הוא לא מצא. כמעט בחצות התקשר לבית של רבי חיים קנייבסקי. רבי חיים עוד היה ער: הוא היה בכור, וכל שנה סיים בערב פסח את כל הש״ס כדי לעשות סיום לתענית בכורות. הנכד שאל אותו, ובתוך שנייה, באמצע הלימוד, ענה רבי חיים: "בהגדה של האברבנאל".</p>
+<p>לא ספר שלומדים כל יום – ובכל זאת ידע בעל פה. <strong>זה היה כתר התורה של עם ישראל.</strong> אין דבר בתורה שלא היה גלוי לפניו.</p>
+<div class="honey-box">🍯 מכל דבר שאומרים – להביא מקור. גם כשהחיפוש לוקח זמן, הוא שומר עלינו מלומר מה שלא נאמר.</div>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: באיזה לילה אוכלים חמץ ומצה? ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">באיזה לילה אוכלים חמץ ומצה?</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הילד שואל: "שבכל הלילות אנו אוכלין חמץ ומצה, הלילה הזה כולו מצה". שואל האברבנאל: באיזה לילה אוכלים חמץ ומצה יחד? אין לילה כזה!</p>
+<p>אולי במוצאי פסח. מי שראה את התורים בבני ברק, באחת בלילה, ליד מאפיות שמוציאות לחמניות חמות מהתנור הראשון אחרי החג, יודע כמה אנשים מתגעגעים לפרוסת חמץ. אבל גם אז אין מצה על השולחן.</p>
+<p>אלא, אומר האברבנאל, הילד מבין שליל הסדר הוא קורבן תודה. אבא אמר לו שארבע הכוסות הן כנגד ארבעה שצריכים להודות. והילד יודע שבקורבן תודה יש שלושה סוגי מצה וסוג אחד של חמץ. על השולחן יש שלוש מצות – כנגד חלות, רקיקים ורבוכה. <strong>אז איפה החמץ?</strong> "בכל הלילות" – בכל סעודת תודה – יש חמץ ומצה. למה הלילה כולו מצה?</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: החמץ מחכה לשבועות ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">החמץ מחכה לשבועות</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האבא עונה: "חמץ אני לא יכול לתת לך הלילה. אבל בעוד שבעה שבועות יגיע חג השבועות, ושם מביאים את שתי הלחם – לחם חמץ".</p>
+<p>למה? כי בפסח אנחנו מודים על שלושה דברים: יציאה מבית האסורים, מעבר הים, והליכה במדבר. החולה שנתרפא שייך להר סיני.</p>
+<p>והנצי״ב בהעמק דבר מסביר את הקשר בין סוגי הלחם לארבעת המודים. שלושה סוגי המצה הם כנגד שלושה שגופם לא נפגע: מי שעבר את הים בשלום, מי שהלך במדבר ולא פגעה בו חיה רעה, ומי שיצא מבית האסורים שלם. אבל החולה – גופו נפגע, כאילו "החמיץ". החמץ שבקורבן התודה הוא כנגד החולה שנתרפא.</p>
+<p><strong>לכן בפסח – רק מצה, ובשבועות – שתי הלחם של חמץ. התודה שהתחילה בליל הסדר נגמרת בהר סיני.</strong> ופרשת צו, פרשת התודה, נקראת לפני פסח כדי שנדע: כל הלילה הזה הוא "תודה רבה" לקב״ה.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: אנוס על פי הדיבור ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👄</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">פה סח: לנקות את הפה לפני פסח</h2></div></div>
+<p class="chapter-intro">בשנה מעוברת קוראים לפני פסח את פרשת מצורע. הסיבה: הגלות התחילה בפה, והגאולה היא תיקון הפה.</p>
+<article class="story-card" id="story-23" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אנוס על פי הדיבור</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מצורע נענש על לשון הרע. והגמרא בערכין מונה שבעה דברים שבגללם באים נגעים, והראשון בהם הוא לשון הרע.</p>
+<p>בהגדה אנחנו אומרים על "וירד מצרימה": "אנוס על פי הדיבור". הפשט הוא שירדנו על פי דבר ה'. אבל אפשר לקרוא כאן רמז: ירדנו למצרים בגלל דיבור פגום. אולי בגלל דברי אברהם "במה אדע", ואולי בגלל יוסף ש"הביא את דיבתם רעה אל אביהם".</p>
+<p>הזוהר הקדוש מלמד שגלות מצרים הייתה גלות של הדיבור. אפילו המנהיג שהוציא אותנו משם היה "כבד פה וכבד לשון".</p>
+<p>והאר״י הקדוש מוסיף רמז נפלא: המלך של מצרים נקרא <strong>פרעה</strong> – פה רע. ירדנו אל "פה רע", ויצאנו ב<strong>פסח</strong> – פה סח, פה שמדבר כראוי.</p>
+</div><div class="story-next"><a href="#story-24">הקטע הבא: אכן נודע הדבר ←</a></div>
+</article>
+<article class="story-card" id="story-24" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">אכן נודע הדבר</h3><button class="copy-link" type="button" data-id="story-24">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>משה רבנו יוצא מבית פרעה לראות בסבלות אחיו. ביום השני הוא רואה שני עברים נצים, ואומר לרשע: "למה תכה רעך?". הלה עונה: "הלהרגני אתה אומר כאשר הרגת את המצרי?". אומר משה: "אכן נודע הדבר" (שמות ב, יד).</p>
+<p>רש״י מביא מדרש: נודע לי הדבר שהייתי תמה עליו – מה חטאו ישראל מכל שבעים האומות להיות נרדים בעבודת פרך. עכשיו אני רואה: יש ביניהם מספרי לשון הרע.</p>
+<p>ומנגד, חז״ל מונים את הזכויות שבגללן נגאלו ישראל: שלא שינו את שמם, את לשונם ואת לבושם, ושלא היה ביניהם לשון הרע. <strong>יצאנו ממצרים כשהפה שלנו מתוקן.</strong></p>
+</div><div class="story-next"><a href="#story-25">הקטע הבא: חד גדיא: הגדי ושתי הזוזים ←</a></div>
+</article>
+<article class="story-card" id="story-25" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">חד גדיא: הגדי ושתי הזוזים</h3><button class="copy-link" type="button" data-id="story-25">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בסוף ליל הסדר שרים "חד גדיא", שיר שנכתבו עליו אינספור פירושים. הנה כיוון אחד.</p>
+<p>הגדי הוא יוסף: "יוסף בן שבע עשרה שנה", ו"גדי" בגימטריה שבע עשרה. "דזבין אבא בתרי זוזי" – הגמרא (שבת י, ב) אומרת שבגלל משקל שני סלעים של מילת שנתן יעקב ליוסף יותר משאר אחיו, התגלגל הדבר וירדו אבותינו למצרים.</p>
+<p>למה דווקא פסים של משי? יש מפרשים שאומרים שיעקב רצה לרמוז ליוסף: "מילה בסלע, משתוקא בתרין" – מילה שווה סלע, שתיקה שווה שניים. המשי בא מתולעת. כשהתולעת מוציאה חוטים מפיה, עושים מהם בגדי מלכות. אבל כשהיא נכנסת לתוך עץ, היא אוכלת אותו מבפנים. כך הפה: הוא יכול לבנות ויכול להרוס.</p>
+<div class="honey-box">🍯 הפה הוא כמו תולעת המשי: אותו כוח יכול לטוות בגדי מלכות או לכרסם בית שלם מבפנים.</div>
+</div><div class="story-next"><a href="#story-26">הקטע הבא: השונרא והכלבא ←</a></div>
+</article>
+<article class="story-card" id="story-26" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">השונרא והכלבא</h3><button class="copy-link" type="button" data-id="story-26">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"ואתא שונרא ואכלה לגדיא". אין בבעלי החיים מקנא יותר מהחתול. מי שראה חתולים ליד פח אשפה של אולם שמחות יודע: יש שם אוכל לכולם, ועדיין כל אחד קופץ על השני. כך האחים קינאו ביוסף – "ויקנאו בו אחיו", "וישנאו אותו".</p>
+<p>"ואתא כלבא". פרעה נקרא בחז״ל כלב. וגם כאן יש קשר ללשון הרע: הגמרא (פסחים קיח, א) אומרת "כל המספר לשון הרע ראוי להשליכו לכלבים". ירדנו לגלות אצל ה"כלב", כי דיברנו לשון הרע.</p>
+<p>לכן בשנה מעוברת קוראים את פרשת מצורע לפני פסח. <strong>ירדנו בגלל דיבורים אסורים, והתיקון שלנו בפסח הוא לצאת עם פה מתוקן.</strong></p>
+</div><div class="story-next"><a href="#story-27">הקטע הבא: הלילה שכולו פה ←</a></div>
+</article>
+<article class="story-card" id="story-27" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הלילה שכולו פה</h3><button class="copy-link" type="button" data-id="story-27">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל ליל הסדר בנוי על הפה: סיפור יציאת מצרים – בפה. אכילת מצה – בפה. מרור – בפה. ארבע כוסות – בפה. הלל – בפה.</p>
+<p>רבי צדוק הכהן מסביר שבגרון יש שני צינורות: הקנה, שבו מדברים, והוושט, שבו אוכלים. אצל בהמה הם נקראים "סימנים", ושחיטה כשרה היא שחיטת הסימנים. ומי נקרא אדם טהור? מי ששני הסימנים שלו כשרים: הוא יודע מה הוא מכניס לפה, ויודע מה הוא מוציא מהפה.</p>
+<p class="bold-para">העבודה שלנו בימים שלפני פסח היא לא רק לנקות את הבית מחמץ, אלא לנקות את הפה.</p>
+<div class="honey-box">🍯 בימים שלפני פסח כדאי לבדוק גם את הפה כמו שבודקים את הבית: מה יוצא ממנו, ועל מי.</div>
+</div><div class="story-next"><a href="#story-28">הקטע הבא: לדאוג שלכולם יהיה סדר ←</a></div>
+</article>
+<article class="story-card" id="story-28" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לדאוג שלכולם יהיה סדר</h3><button class="copy-link" type="button" data-id="story-28">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהלכות פסח, אחת ההלכות הראשונות היא לדאוג לעניים – קמחא דפסחא. פסח הוא החג של אברהם אבינו, אבי הכנסת האורחים. לא כל אחד יכול להכניס אורחים לביתו, אבל כל אחד יכול לדאוג שלכולם יהיה מה לאכול. גם קופת העיר המקומית, שדואגת לכל כך הרבה משפחות לפני החג, היא חלק מליל הסדר.</p>
+<p>וצריך לזכור: יציאת מצרים לא קרתה רק פעם אחת, בשנת ב׳תמ״ח. <strong>"מצרים" הוא מלשון מֵצַר.</strong> מי שאין לו פרנסה נמצא במצר. מי שמחפש שידוך כבר שנים נמצא במצר. מי שזקוק לרפואה נמצא במצר.</p>
+<p>בכוח של הלילה הזה, כשאוצרות השמים פתוחים, כל אחד יכול לצאת מהמצרים שלו. שנזכה כולנו לבריאות, לפרנסה ולשפע, לראות את ילדינו הולכים בדרך התורה, ולראות עוד השנה את הגאולה השלמה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
