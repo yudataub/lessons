@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🥬 ירקות בשנת השמיטה: מה עומד מאחורי כל הכשר</title>
+<meta name="description" content="מדריך ברור לסוגי ההכשרים בשנת השמיטה – היתר מכירה, אוצר בית דין, יבול נכרי והערבה – עם הטעמים, המחלוקות וההבנה למה כל הכשר בוחר בדרך שלו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 29.11.2026 🍯</div>
+  <h1 class="hero-title">🥬 ירקות בשנת השמיטה: מה עומד מאחורי כל הכשר</h1>
+  <p class="hero-subtitle">מדריך ברור לסוגי ההכשרים בשנת השמיטה – היתר מכירה, אוצר בית דין, יבול נכרי והערבה – עם הטעמים, המחלוקות וההבנה למה כל הכשר בוחר בדרך שלו.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/NyFCabilL4k" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🛒 מה יש על המדף</a><ul class="toc-stories"><li><a href="#story-1">ארבע דרכים להביא ירק לשולחן</a></li><li><a href="#story-2">היתר המכירה: בשביל מי הוא נבנה</a></li><li><a href="#story-3">אוצר בית דין: משלמים על ההובלה, לא על הירק</a></li><li><a href="#story-4">סלסלה בתשעה שקלים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🍎 ירקות לחוד, פירות לחוד</a><ul class="toc-stories"><li><a href="#story-5">ירק הולך אחרי לקיטה, פרי אחרי חנטה</a></li><li><a href="#story-6">השקדייה פורחת – זה לא רק שיר</a></li><li><a href="#story-7">מה זה אומר עכשיו, בחודשים הראשונים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🌱 גזירת ספיחין</a><ul class="toc-stories"><li><a href="#story-8">למה גזרו על מה שצמח לבד</a></li><li><a href="#story-9">הגרעין החלק וההיפופוטם</a></li><li><a href="#story-10">שלוש דעות: ממתי חלה הגזירה</a></li><li><a href="#story-11">עגבנייה אחת, שלוש תשובות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🏷️ למה כל הכשר בוחר אחרת</a><ul class="toc-stories"><li><a href="#story-12">&quot;כשר למהדרין מן המהדרין&quot;</a></li><li><a href="#story-13">ובננות? ותפוחים?</a></li><li><a href="#story-14">אוצר הארץ: סומכים על החזון איש</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🗺️ פירות של נכרי וגבולות הארץ</a><ul class="toc-stories"><li><a href="#story-15">קדושת שביעית בקרקע של נכרי</a></li><li><a href="#story-16">מנהג ירושלים ומנהג בני ברק</a></li><li><a href="#story-17">הערבה: ארץ ישראל או לא?</a></li><li><a href="#story-18">&quot;וערבתה כגן ה׳&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">⚖️ היתר המכירה: לכתחילה או בדיעבד?</a><ul class="toc-stories"><li><a href="#story-19">&quot;כי אין ברירה&quot;</a></li><li><a href="#story-20">ההבטחה שמחכה לנו</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🛒</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מה יש על המדף</h2></div></div>
+<p class="chapter-intro">נכנסים לחנות בשנת השמיטה ורואים כמה הכשרים שונים. לפני שנכנסים לטעמים ולמחלוקות, כדאי להכיר את המפה.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ארבע דרכים להביא ירק לשולחן</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שנת השמיטה מגיעה, ופתאום כל ירק בחנות הוא שאלה. מאיפה הוא בא? מי גידל אותו? האם הוא קדוש בקדושת שביעית? כדי לא ללכת לאיבוד, כדאי לסדר את האפשרויות.</p>
+<ul class="story-list"><li><strong>היתר מכירה</strong> – הדרך של הרבנות הראשית: הקרקעות נמכרות לנכרי לשנת השמיטה, והחקלאים ממשיכים לעבוד.</li><li><strong>אוצר בית דין</strong> – קונים רק מחקלאים ששומרים שמיטה, והירקות מגיעים לצרכן דרך שליחי בית הדין.</li><li><strong>יבול נכרי</strong> – ירקות שגדלו בקרקע של נכרי בארץ ישראל.</li><li><strong>הערבה וחוץ לארץ</strong> – ירקות שגדלו במקום שלפי חלק מהדעות אינו נחשב ארץ ישראל לעניין שמיטה, או שיובאו מחוץ לארץ.</li></ul>
+<p>ויש עוד אפשרות, שקיימת בעיקר בתחילת השנה: יבול שישית, ירקות שצמחו לפני השמיטה ונשמרו.</p>
+<p class="bold-para">כל הכשר בוחר דרך אחרת – ולכל דרך יש טעם, מקור ושיטה.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: היתר המכירה: בשביל מי הוא נבנה ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">היתר המכירה: בשביל מי הוא נבנה</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היתר המכירה נבנה קודם כול בשביל הציבור הרחב. רוב החקלאים בארץ אינם שומרי שמיטה, ואי אפשר בשנה אחת להעביר משק שלם של מדינה לשמירת שמיטה מלאה. אם לא יהיה שום פתרון, אלפי חקלאים יעבדו את האדמה באיסור גמור. ההיתר בא להציל את מה שאפשר להציל.</p>
+<p>בנוסח המקורי, שעליו חתם הרב קוק, נכתב שגם אחרי המכירה לא יעשו יהודים מלאכות שאסורות מן התורה. גם היום כתוב כך בטופס שהחקלאי חותם עליו. אבל בפועל, כולם יודעים שקשה מאוד לפקח על כך, והעבודה נמשכת כמעט כרגיל.</p>
+<div class="honey-box">🍯 היתר המכירה הוא פתרון של שעת דחק, כדי שהציבור כולו לא ייכשל. מי שיכול לשמור שמיטה בדרך מהודרת יותר – זוכה.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: אוצר בית דין: משלמים על ההובלה, לא על הירק ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אוצר בית דין: משלמים על ההובלה, לא על הירק</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרעיון של אוצר בית דין מופיע כבר בתוספתא. פירות שביעית הם הפקר, ואסור לסחור בהם – "לאכלה ולא לסחורה". אבל מה יעשה אדם שגר בעיר, רחוק מהשדות? איך יגיעו אליו הפירות?</p>
+<p>הפתרון: בית הדין ממנה שליחים. השליחים קוטפים, אורזים ומובילים את הפירות לעיר, ובית הדין משלם להם שכר על עבודתם. הקונה אינו משלם על הפרי עצמו – הפרי הפקר – אלא רק על ההוצאות: הקטיף, ההובלה והחלוקה.</p>
+<p>החזון איש הוא שהחזיר את הדרך הזו לחיים בדורות האחרונים, והוסיף לה פרטים רבים. חלק מהפרטים האלה אינם כתובים במפורש בתוספתא, ולכן אפשר לדון בהם, אבל העיקרון ברור.</p>
+<p class="bold-para">באוצר בית דין הירק נשאר הפקר – הכסף הוא רק על הדרך שהוא עשה עד הבית.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: סלסלה בתשעה שקלים ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">סלסלה בתשעה שקלים</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>באוצרות בית הדין של פעם הקפידו מאוד על כך שזה לא ייראה כמו מסחר. לא שקלו את הירקות בכלל. לא היה משקל. היו סלסלות, וכל סלסלה עלתה סכום קבוע – למשל תשעה שקלים – כדי לממן את ההוצאות. אתה לא קונה קילו עגבניות; אתה משתתף בעלות ההובלה, ומקבל סלסלה.</p>
+<p>ומי שמכיר את עולם החקלאות יודע עוד דבר: גם בשנה רגילה, החקלאי מקבל רק חלק קטן מהמחיר שהצרכן משלם. רוב הכסף הולך להובלה, לשיווק ולחנות. הובלה של משטח אחד יכולה לעלות מאות שקלים, וחנות קטנה בעיר שמקבלת משטח אחד בלבד משלמת על כל קילו הרבה יותר מסופרמרקט גדול שמקבל כמה משטחים.</p>
+<div class="honey-box">🍯 כשמחירי הירקות בשנת השמיטה נראים גבוהים, כדאי לזכור: לא תמיד זה בגלל השמיטה. לפעמים זה פשוט מחיר הדרך מהשדה אל השולחן.</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: ירק הולך אחרי לקיטה, פרי אחרי חנטה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🍎</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">ירקות לחוד, פירות לחוד</h2></div></div>
+<p class="chapter-intro">אחד היסודות החשובים ביותר בהלכות שביעית – ורבים אינם מכירים אותו.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">ירק הולך אחרי לקיטה, פרי אחרי חנטה</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש הבדל עצום בין ירקות לפירות, ומי שלא מכיר אותו מתבלבל בכל צעד.</p>
+<p>ירק הולך אחרי <strong>לקיטה</strong>: ירק שנלקט בשנת השמיטה – קדוש בקדושת שביעית. מהרגע שהגיע ראש השנה של שנת השמיטה, כל עגבנייה וכל מלפפון שנקטפים מהשדה קדושים.</p>
+<p>פרי הולך אחרי <strong>חנטה</strong>: מה שקובע הוא מתי הפרי התחיל לצמוח על העץ. פרי שחנט בשנה השישית, גם אם ייקטף באמצע שנת השמיטה – אין בו קדושת שביעית.</p>
+<p class="bold-para">לכן בתחילת שנת השמיטה כל השאלות הן על ירקות בלבד. הפירות עוד רגילים לגמרי.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: השקדייה פורחת – זה לא רק שיר ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">השקדייה פורחת – זה לא רק שיר</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"באחד בשבט ראש השנה לאילן כדברי בית שמאי, בית הלל אומרים בחמשה עשר בו" (משנה, ראש השנה א, א). למה ראש השנה לאילנות אינו בתשרי, כמו ראש השנה של כל השנים?</p>
+<p>התשובה פשוטה ומופלאה: בארץ ישראל אין עץ פרי שפורח ומתחיל לחנוט פירות מראש השנה ועד ט״ו בשבט. תעברו על כל פירות הקיץ ועל כל פירות החורף – לא תמצאו. אין למי לחגוג ראש השנה בתשרי, כי שום עץ לא מתחיל עכשיו פרי חדש.</p>
+<p>העצים הראשונים שמתעוררים הם השקדייה, ובעיקר השסק, שבשנים מסוימות מתחיל לפרוח סביב ט״ו בשבט. השיר "השקדייה פורחת" מתאר מציאות אמיתית.</p>
+<div class="honey-box">🍯 התורה והמציאות הולכות יחד: הלוח של חז״ל מכוון בדיוק לטבע של ארץ ישראל.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: מה זה אומר עכשיו, בחודשים הראשונים ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מה זה אומר עכשיו, בחודשים הראשונים</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכיוון שאין פרי שחנט בשנת השמיטה בחודשים הראשונים שלה, כל הפירות שבחנויות עכשיו הם פירות שישית רגילים. אין בהם שום שאלה של שמיטה. מפרישים תרומות ומעשרות כרגיל, וזהו. השאלות על פירות יתחילו רק לקראת הקיץ.</p>
+<p>הירקות, לעומת זאת, קדושים כבר מתחילת השנה. ולכן כל הוויכוחים וכל ההבדלים בין ההכשרים בתחילת השנה נוגעים לירקות.</p>
+<p>כדי לדעת מה מצבו של ירק מסוים – האם הוא קדוש בקדושת שביעית, ומתי מתחיל בו איסור ספיחין לפי כל שיטה – יש היום כלים ממוחשבים פשוטים: כותבים את שם הירק ומקבלים מיד את כל הנתונים. כדאי להשתמש בהם ולא לנחש.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: למה גזרו על מה שצמח לבד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🌱</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">גזירת ספיחין</h2></div></div>
+<p class="chapter-intro">חז״ל גזרו גזירה מיוחדת על ירקות שגדלו בשנת השמיטה, וכאן מתחילות רוב המחלוקות.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה גזרו על מה שצמח לבד</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ספיחין הם ירקות שצמחו מעצמם בשנת השמיטה, בלי שאדם זרע אותם. אדם אכל עגבנייה, גרעין נפל לאדמה, ועבר זמן – והנה צמח שתיל של עגבנייה. לכאורה אין כאן שום עבירה: אף אחד לא זרע, אף אחד לא עבד.</p>
+<p>ובכל זאת חז״ל גזרו: אסור לאכול ירקות שצמחו בשנת השמיטה, גם אם צמחו מעצמם. למה? כי אם נתיר, יבוא אדם וימכור בשוק ירקות שזרע בעצמו באיסור, וכשישאלו אותו מאיפה יש לו ירקות – יענה: "זה צמח לבד!" ואיך תבדוק?</p>
+<p class="bold-para">הגזירה סוגרת את הפתח לרמאות – ושומרת על כבוד השמיטה כולה.</p>
+<p>וגזירת ספיחין חלה גם על מי שסובר שהיתר המכירה אינו מועיל: לשיטתו, כל הירקות שגדלו בשדות ההיתר אסורים באכילה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: הגרעין החלק וההיפופוטם ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">הגרעין החלק וההיפופוטם</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ודרך אגב, יש כאן פלא של הבריאה. למה הגרעינים של העגבנייה כל כך חלקים? מי שניסה לתפוס אחד יודע – הוא בורח מבין האצבעות. הם עשויים כך כדי שיחליקו ויעברו בגוף בשלום, ויגיעו לאדמה ויצמחו.</p>
+<p>ויש גרעינים אחרים, קשים ומחוספסים, כמו גרעין המשמש. היפופוטם יכול לבלוע משמש שלם, עם הגרעין, ולטחון אותו בשיניים העצומות שלו – והגרעין יוצא החוצה שלם. הוא לא הצליח לפתוח אותו.</p>
+<p>אבל האדמה מצליחה. בתוך הגרעין יש חומר מדביק שמחזיק אותו סגור, ובאדמה יש בדיוק החומרים שמפרקים את ההדבקה הזו – והגרעין נפתח ומצמיח.</p>
+<div class="honey-box">🍯 מה שהיפופוטם עם שיניים ענקיות לא מצליח לפתוח, האדמה השקטה פותחת. מי שמתבונן רואה את יד הבורא שתכנן כל פרט.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: שלוש דעות: ממתי חלה הגזירה ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שלוש דעות: ממתי חלה הגזירה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הכול מסכימים שיש גזירת ספיחין. השאלה היא ממתי היא מתחילה.</p>
+<ul class="story-list"><li><strong>הדעה המחמירה</strong> – שיטת הרמב״ם: כל ירק שגדל בשנת השמיטה אסור משום ספיחין, מתחילת השנה.</li><li><strong>דעה אמצעית</strong>: הגזירה חלה רק מהזמן שבו אדם יכול היה לזרוע בשנת השמיטה ולהצמיח ירקות. ירק שנקטף בתחילת השנה ודאי לא נזרע בה, שהרי אין זמן לגדל אותו. לכן הגזירה מתחילה רק אחרי כמה שבועות.</li><li><strong>הדעה המקילה</strong> – שיטת החזון איש: כל ירק שהתחיל לצמוח בשנה השישית, אפילו רק עלה אחד, אין עליו גזירת ספיחין. הגזירה נאמרה רק על ירק שצמח כולו בשביעית.</li></ul>
+<p>ויש בזה חידוש מעשי גדול: בחקלאות של היום יש אמצעים שמאטים את הגידול, וחקלאי יכול לשתול בשנה השישית ולקטוף ירקות עד חנוכה ואפילו עד ט״ו בשבט. לפי החזון איש – הירקות האלה מותרים באכילה, אבל קדושים בקדושת שביעית.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: עגבנייה אחת, שלוש תשובות ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">עגבנייה אחת, שלוש תשובות</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ניקח דוגמה מעשית. עכשיו חודש תשרי של שנת השמיטה, וחקלאי צדיק ששומר שמיטה קוטף עגבנייה. הוא לא עשה שום מלאכה בשנת השמיטה; הכול נעשה בשנה השישית, והעגבנייה פשוט הבשילה עכשיו.</p>
+<p>לפי הרמב״ם – העגבנייה הזו צמחה בשנת השמיטה, ולכן היא בכלל גזירת ספיחין, ואסור לאכול אותה.</p>
+<p>לפי הדעה האמצעית – עדיין אין חשש, כי אף אחד לא יכול היה לזרוע ולהצמיח עגבנייה מתחילת השנה עד עכשיו. מותר.</p>
+<p>לפי החזון איש – העגבנייה התחילה לצמוח בשישית, ולכן ודאי מותרת.</p>
+<p class="bold-para">אותה עגבנייה, אותו יום, אותו חקלאי – ושלוש הכרעות. מכאן נובעים ההבדלים בין ההכשרים.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: &quot;כשר למהדרין מן המהדרין&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🏷️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">למה כל הכשר בוחר אחרת</h2></div></div>
+<p class="chapter-intro">עכשיו, כשמכירים את גזירת ספיחין, אפשר להבין למה בחנויות מסוימות אין ירקות של אוצר בית דין.</p>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;כשר למהדרין מן המהדרין&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הכשרים רבים של הבד״צים אינם עושים אוצר בית דין לירקות. למה? הרי זו דרך נפלאה, של חקלאים ששומרים שמיטה!</p>
+<p>הטעם שלהם: "אין לנו שום בעיה שתאכל את הירקות האלה. החזון איש הכריע להתיר, ומי שסומך עליו – סומך על גדול. אבל אנחנו מבטיחים לציבור 'כשר למהדרין מן המהדרין'. וכאשר הרמב״ם וכמה וכמה ראשונים סוברים שגזירת ספיחין חלה על הכול, איננו יכולים לכתוב על הירקות האלה 'מהדרין מן המהדרין'."</p>
+<p>לכן בירקות הם בוחרים בדרכים אחרות – בעיקר יבול נכרי, ירקות מהערבה ומחוץ לארץ.</p>
+<div class="honey-box">🍯 כשהכשר אחד לא משתמש בדרך מסוימת, אין זה אומר שהיא פסולה. לפעמים פשוט כל אחד הבטיח לציבור שלו רמה אחרת.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: ובננות? ותפוחים? ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ובננות? ותפוחים?</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל באוצר בית דין של בננות – גם ההכשרים המהודרים משתתפים. למה שם כן?</p>
+<p>כי בבננות ובפירות אין גזירת ספיחין בכלל. כל הגזירה נועדה למנוע את התירוץ "זה צמח לבד". אבל מי יאמין לאדם שיאמר שבננה צמחה לו לבד בשנת השמיטה? עץ בננה צריך לפחות שנה כדי לגדול ולתת פרי. ותפוח? עץ תפוח צריך שנים רבות עד שהוא נותן פירות.</p>
+<p>כאן אין חשש לרמאות, ולכן אין גזירה. ולכן גם ההכשרים המהודרים יעשו, בעזרת ה׳, אוצר בית דין לפירות לקראת הקיץ – כשיתחילו להגיע פירות שחנטו בשנת השמיטה.</p>
+<p class="bold-para">הגזירה נאמרה רק במקום שבו יש חשש. במקום שאין חשש – אין גזירה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: אוצר הארץ: סומכים על החזון איש ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">אוצר הארץ: סומכים על החזון איש</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לעומת זאת, אוצר בית הדין של "אוצר הארץ" אומר: החזון איש התיר, ואנחנו סומכים עליו. ולכן הם יצליחו להביא ירקות של שומרי שמיטה – ירקות שהתחילו לצמוח בשישית – כנראה עד חנוכה, ואולי אפילו עד ט״ו בשבט.</p>
+<p>הירקות האלה קדושים בקדושת שביעית, וצריך לנהוג בהם בהתאם: לא לזרוק אותם לפח, לא להפסיד אותם, ולאכול אותם בכבוד. מה יעשו אחר כך, כשיגמרו הירקות שצמחו בשישית – זו כבר שאלה בפני עצמה.</p>
+<p>כך יוצא שבאותה עיר, באותו רחוב, יש חנויות שמוכרות ירקות של שומרי שמיטה, וחנויות שמוכרות ירקות של נכרים – וכל אחת מהן הולכת בדרך מסודרת, על פי פוסקים.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: קדושת שביעית בקרקע של נכרי ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🗺️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">פירות של נכרי וגבולות הארץ</h2></div></div>
+<p class="chapter-intro">מחלוקת של מאות שנים, ושאלה מרתקת: איפה בדיוק נגמרת ארץ ישראל?</p>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">קדושת שביעית בקרקע של נכרי</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האם פירות שגדלו בקרקע של נכרי בארץ ישראל קדושים בקדושת שביעית? זו מחלוקת עתיקה.</p>
+<p>הבית יוסף סבר שקרקע של נכרי אינה קדושה בקדושת שביעית: הפירות רגילים לגמרי. לעומתו המבי״ט סבר שגם בפירות נכרי יש קדושת שביעית. ונחלקו בזה גדולי ישראל לאורך כל הדורות. בדור האחרון החזון איש פסק כמבי״ט.</p>
+<p>ולמחלוקת הזו יש משמעות עצומה. כל היתר המכירה בנוי על כך שבקרקע של נכרי אין קדושת שביעית. מי שסובר שגם בפירות נכרי יש קדושה – לשיטתו, גם אחרי המכירה הירקות קדושים, ואסור לסחור בהם.</p>
+<p class="bold-para">גם מי שמביא ירקות של נכרים, וגם מי שמוכר את הקרקעות – כולם נשענים על אותה שאלה עצמה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: מנהג ירושלים ומנהג בני ברק ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">מנהג ירושלים ומנהג בני ברק</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במשך דורות נהגו בירושלים כבית יוסף: אין קדושת שביעית בפירות נכרי. ההכשר של העדה החרדית ממשיך את מנהג ירושלים, ולכן הוא מביא בשפע ירקות של נכרים בלי שום בעיה.</p>
+<p>בבני ברק נהגו כחזון איש: יש קדושת שביעית בפירות נכרי. לכן שם יבול נכרי אינו פתרון פשוט, ויש כל מיני דרכים מורכבות להתמודד עם זה.</p>
+<p>בהרבה ערים נוהגים כמנהג ירושלים. זו הדרך הפשוטה ביותר: מי שאומר שאין קדושת שביעית בפירות נכרי – יש לו ירקות בשפע, בלי סיבוכים. ולכן חנויות רבות לוקחות את ההכשר הזה. ויש רשתות שבוחרות בהכשר שנוהג כחזון איש, וזו בחירה לגיטימית לגמרי.</p>
+<div class="honey-box">🍯 לפני ששופטים חנות או שכן, כדאי לזכור: כל אחד הולך אחרי מנהג מקומו ואחרי רבותיו.</div>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: הערבה: ארץ ישראל או לא? ←</a></div>
+</article>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הערבה: ארץ ישראל או לא?</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפרשת מסעי התורה מתארת את גבולות הארץ, ומשם עולה שבדרום, אחרי ים המלח ובמרחק מסוים ממנו, נגמר הגבול. לפי זה חלק גדול מהערבה אינו נחשב ארץ ישראל לעניין מצוות התלויות בארץ, ואין בו שמיטה. לכן ירקות מהערבה הם פתרון נפוץ בשנת השמיטה.</p>
+<p>אבל איך יכול להיות? הרי לאברהם אבינו הובטחה ארץ גדולה בהרבה – מנהר מצרים ועד הנהר הגדול נהר פרת!</p>
+<p>התשובה: בתורה יש שני סוגי גבולות. בפרשת לך לך – גבולות ההבטחה. בפרשת מסעי – גבולות החלוקה לשבטים, כלומר המקומות שבהם השבטים התיישבו וגרו. ושם התורה כללה רק את מה שראוי למגורים. בתנאים של אז, בלי מים זורמים ובלי אמצעים של היום, אי אפשר היה לגור בערבה. וכך גם בצפון, באזורי ההרים הגבוהים שלא היו ראויים למגורים.</p>
+<p class="bold-para">מצוות התלויות בארץ חלות במקום שבו ישבו בני ישראל ועבדו את אדמתם.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: &quot;וערבתה כגן ה׳&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;וערבתה כגן ה׳&quot;</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואולי יש בזה גם רמז לעתיד. הנביא מבטיח:</p>
+<blockquote>"כי נחם ה׳ ציון נחם כל חרבתיה וישם מדברה כעדן וערבתה כגן ה׳" (ישעיה נא, ג)</blockquote>
+<p>הערבה, שבזמנם לא הייתה ראויה למגורים, תהיה לעתיד לבוא כגן ה׳. והנה, היום אנחנו רואים יישובים פורחים בערבה, חממות וירקות – התחלה של קיום ההבטחה מול עינינו.</p>
+<p>ויש מי שהלך בכיוון הפוך לגמרי, וטען שכל מקום שבו ישבו יהודים היום ממילא קדוש לכל דבר, עד שהיה הופך את סדרי ההכשרים. אבל כמעט כל הפוסקים לא קיבלו זאת: קדושת הארץ לעניין מצוות התלויות בה נקבעה לפי מקומות ההתיישבות של אז, ולא כל שינוי במציאות משנה אותה מעצמו.</p>
+<div class="honey-box">🍯 האהבה לארץ והשמחה בכל פינה שלה אינן סותרות את ההלכה – הן הולכות יחד איתה.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: &quot;כי אין ברירה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">⚖️</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">היתר המכירה: לכתחילה או בדיעבד?</h2></div></div>
+<p class="chapter-intro">ויכוח שחוזר כל שבע שנים – ומה כתבו עליו גדולי ישראל.</p>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;כי אין ברירה&quot;</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרב קוק, שחתם על היתר המכירה בדורו, לא ראה בו דרך לכתחילה. הוא כתב שסומכים עליו מפני שאין ברירה – מפני שבמצב הכלכלי של היישוב אז, אילו היו שומרים שמיטה בכל הארץ, היו החקלאים מתמוטטים.</p>
+<p>וכך כתבו רבים מגדולי הפוסקים בדורות שאחריו: ההיתר הוא בדיעבד, לשעת הדחק. השאלה שחוזרת כל שמיטה היא: האם היום, כשיש אפשרויות אחרות – אוצר בית דין, יבול נכרי, ערבה ומצעים מנותקים – עדיין נמצאים בשעת דחק?</p>
+<p>מצד אחד, ההיתר מאפשר למשק החקלאי של המדינה כולה להמשיך לחיות, וחוסך מציבור גדול עבירות. מצד שני, מצוות השמיטה היא מצווה גדולה, ולא ראוי שתהיה מצווה שמבטלים אותה דרך קבע.</p>
+<p class="bold-para">כמעט כל גדולי ישראל ראו בהיתר המכירה פתרון של שעת דחק, ולא אידאל.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: ההבטחה שמחכה לנו ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ההבטחה שמחכה לנו</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ולמה באמת כל כך קשה לשמור שמיטה? התורה עצמה שואלת את השאלה ומשיבה עליה:</p>
+<blockquote>"וכי תאמרו מה נאכל בשנה השביעית הן לא נזרע ולא נאסף את תבואתנו. וצויתי את ברכתי לכם בשנה הששית ועשת את התבואה לשלש השנים" (ויקרא כה, כ-כא)</blockquote>
+<p>זו ההבטחה: מי ששומר שמיטה, הקב״ה מברך את השנה השישית שלו, והיא נותנת יבול לשלוש שנים. ויש מי שאומר שהקושי הגדול של היום הוא שעדיין לא זכינו לראות את הברכה הזו בגלוי, ולכן הציבור מתקשה לסמוך עליה בכל המשק.</p>
+<div class="honey-box">🍯 כל מי שקונה ירקות של שומרי שמיטה, כל מי שמכבד פירות קדושים בקדושת שביעית – מחזק את החקלאים שמוסרים את נפשם על המצווה, ומקרב את היום שבו כולנו נראה את הברכה של השנה השישית.</div>
+<p>שנת השמיטה היא לא רק רשימת הכשרים. היא שנה שבה כל עם ישראל אומר: הארץ של הקב״ה, ואנחנו רק אורחים אצלו. ומי שקונה ירק ושואל מאיפה הוא בא – כבר נוגע בקדושה של הארץ.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
