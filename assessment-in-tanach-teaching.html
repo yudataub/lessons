@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🪞 מבחן שהוא מראה: הערכה בהוראת התנ&quot;ך</title>
+<meta name="description" content="איך הופכים משימת הערכה בתנ&quot;ך ממבחן יבש לכלי שמראה למורה מה הילדים יודעים, מה הם אוהבים ומה הם יודעים לעשות לבד – בלי לפגוע בחוויית הקודש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 הרצאה · הרב יאיר ליברמן · 30.11.2026 🍯</div>
+  <h1 class="hero-title">🪞 מבחן שהוא מראה: הערכה בהוראת התנ&quot;ך</h1>
+  <p class="hero-subtitle">איך הופכים משימת הערכה בתנ&quot;ך ממבחן יבש לכלי שמראה למורה מה הילדים יודעים, מה הם אוהבים ומה הם יודעים לעשות לבד – בלי לפגוע בחוויית הקודש.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-14 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/oEOVKYkYUw4" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🎯 שלושה יעדים, ושאלה אחת קשה</a><ul class="toc-stories"><li><a href="#story-1">הוואטסאפים שמגיעים בתחילת השנה</a></li><li><a href="#story-2">המשמרת שלנו: להנחיל את מורשת ישראל סבא</a></li><li><a href="#story-3">ה-DNA של שעת תנ&quot;ך: דעת, לב וספר</a></li><li><a href="#story-4">תחושת בטן איננה תשובה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🕳️ יוסף במנהרה: עד כמה עמוק לימוד יכול לחדור</a><ul class="toc-stories"><li><a href="#story-5">פרשות יוסף: עולם של דעת ועולם של ערכים</a></li><li><a href="#story-6">האיש שצירף את יוסף אל המנהרה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">📏 מבחן הוא שיקוף של היעדים</a><ul class="toc-stories"><li><a href="#story-7">מי שאין לו מבחנים – אין לו יעדים</a></li><li><a href="#story-8">דוגמה: פרק הקורבנות</a></li><li><a href="#story-9">המבחן כעוגן בתוכנית השנתית</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">📝 מה יש בתוך משימת ההערכה</a><ul class="toc-stories"><li><a href="#story-10">שאלות המיומנות נגזרות מהגיל</a></li><li><a href="#story-11">דוגמה מפרשת שמות: ידע, ערך ומיומנות</a></li><li><a href="#story-12">כשהילדים לא יודעים לכתוב בלשונם</a></li><li><a href="#story-13">&quot;לא תוסיפו ולא תגרעו&quot;: שאלה שמלמדת</a></li><li><a href="#story-14">שאלות ערך: למה רצה הרב קוק להיות כהן</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🤝 ממבחן שופט למבחן מנוף</a><ul class="toc-stories"><li><a href="#story-15">ישיבת למידה בעקבות המשימה</a></li><li><a href="#story-16">הערכה בקודש שונה מהערכה בחול</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">❤️ איך יודעים אם הילדים אוהבים תורה?</a><ul class="toc-stories"><li><a href="#story-17">שאלון העמדות: פשוט לשאול</a></li><li><a href="#story-18">מתי מעבירים את השאלון</a></li><li><a href="#story-19">מראה, לא שופט</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🧭 הרכז בשטח: לדעת, להאמין, לאהוב</a><ul class="toc-stories"><li><a href="#story-20">האם בדיקה סותרת את אהבת התורה?</a></li><li><a href="#story-21">להנגיש: טבלת משימות ומייל מסודר</a></li><li><a href="#story-22">האם אתה באמת מגיע לכל מורה?</a></li><li><a href="#story-23">הרכז בין הטכני לפדגוגי</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🎯</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שלושה יעדים, ושאלה אחת קשה</h2></div></div>
+<p class="chapter-intro">לפני שמדברים על מבחנים, צריך לדעת מה בכלל רוצים להשיג. ובעיקר – איך יודעים אם השגנו.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">הוואטסאפים שמגיעים בתחילת השנה</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכל תחילת שנה מגיעות לרכז הארצי לתנ"ך עשרות הודעות דומות. מורה לכיתה ו' כותבת: "קיבלתי כיתה שאמורה ללמוד את ספר שמואל ב', אבל בשנה שעברה הם עצרו בפרק י' של שמואל א'. איך מחברים?" מורה אחרת כותבת: "הכיתה שלי הגיעה רק לפרק י"ב בשמואל א'. איך אני מזכירה להם את מה שלמדו וגם מספיקה את שמואל ב'?"</p>
+<p>התשובה הכנה היא שאין דרך קסם. אי אפשר לקחת שמונה-עשר פרקים של ספר שמואל א', לעבור עליהם בלי זמן, ולחבר אותם בצורה טובה ללימוד של שמואל ב'. ופירוש הדבר הוא שבשנה הקודמת היה כשל בתכנון – והילדים הפסידו אולי את אחת היחידות האהובות, המאירות והמרתקות בתנ"ך כולו: סיפורי שאול ודוד, מלחמת דוד וגלית, ופרקים שלמים מחייו של שאול.</p>
+<p class="bold-para">השאלה האמיתית היא לא "מה עושים עכשיו", אלא: באיזה צומת היינו אמורים לגלות את זה לפני שזה קרה?</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: המשמרת שלנו: להנחיל את מורשת ישראל סבא ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">המשמרת שלנו: להנחיל את מורשת ישראל סבא</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשיושבים עם צוות של מורות בבית ספר ומדברים על הוראת התנ"ך, עולה תחושה עמוקה: הנחלת מורשת ישראל סבא לילדים – זו המשמרת שלנו. זה התפקיד שהופקד בידינו.</p>
+<p>אבל מי שמחזיק משמרת חייב לשאול את עצמו שתי שאלות. הראשונה: האם אני עומד בזה? והשנייה, הקריטית יותר: <strong>האם אני בכלל יודע אם אני עומד בזה או לא?</strong></p>
+<p>מורה יכול לעבוד בהתמסרות שנה שלמה, ובכל זאת לא לדעת אם הילדים באמת יודעים, באמת אוהבים, ובאמת מסוגלים לפתוח חומש לבד. בלי דרך לדעת – גם המסירות הגדולה ביותר הולכת בחושך.</p>
+<div class="honey-box">🍯 מורה שאינו יודע אם הוא עומד ביעד שלו, לא יוכל לתקן את הדרך בזמן.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: ה-DNA של שעת תנ&quot;ך: דעת, לב וספר ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ה-DNA של שעת תנ&quot;ך: דעת, לב וספר</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שלושה יעדים גדולים עומדים מאחורי כל הוראת תורה, וכל מה שנעשה צריך לעבוד לאורם:</p>
+<ul class="story-list"><li><strong>ידיעת התורה</strong> – בניין הדעת. הילד מכיר את יוסף ואחיו, את שמואל ואת דוד. תפקיד המורה הוא לבנות את הידע הזה, לארגן אותו ולהעמיק אותו.</li><li><strong>החיבור אל הלב</strong> – הזהות הפנימית ואהבת התורה. יש שיח, יש דוגמאות, יש ערכים שהילד לוקח איתו הביתה.</li><li><strong>החיבור אל הספר</strong> – אולי הקשה מכולם. לא רק ללמד ולרגש, אלא להזמין את הילדים להיות שותפים: לקרוא בעצמם, לגלות בעצמם, "לחלץ" את הדעת מתוך הפסוקים.</li></ul>
+<p>כשמנהלת אומרת לרכז "אני הולכת לצפות בשעת תנ"ך, במה להסתכל?" – אלה שלושת הדברים. האם יש כאן בניין של דעת? האם יש חיבור ללב? והאם הילדים נוגעים בפסוק בעצמם?</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: תחושת בטן איננה תשובה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">תחושת בטן איננה תשובה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במפגש של כמאה מנהלים נשלח לטלפונים שלהם שאלון קצר, להצבעה "מהבטן": תנו ציון לבית הספר שלכם בשלושת היעדים – ידיעת התורה, אהבת התורה ומיומנויות הלומד. כלומר, האם ילד שסיים כיתה ו' יודע מה עשתה רבקה עם אליעזר, מה זו מצוות מעקה, מה הם קורבנות נדבה וחובה, מי היו שאול ודוד, דואג ואחימלך? האם הוא אוהב ללמוד? והאם, כשנותנים לו קבוצת פסוקים, הוא יודע לעבוד איתה לבד – לשחזר, לצטט, להסביר?</p>
+<p>התוצאות הגיעו בתוך שנייה, והתמונה הייתה די אופטימית: הילדים יודעים, יש חיבור לערכים. אבל אז באה השאלה הפשוטה: <strong>איך אתם יודעים?</strong> והתשובה הייתה – תחושת בטן.</p>
+<p>בשום תחום רציני לא סומכים על תחושת בטן. ואם התורה היא הדבר הרציני ביותר שאנחנו עוסקים בו, מגיע לה יותר מזה. כאן נכנס עולם ההערכה: לא כדי לשפוט, אלא כדי לתת לעצמנו תשובות אמיתיות שאפשר לפעול לפיהן.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: פרשות יוסף: עולם של דעת ועולם של ערכים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🕳️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">יוסף במנהרה: עד כמה עמוק לימוד יכול לחדור</h2></div></div>
+<p class="chapter-intro">דוגמה אחת מספר בראשית מראה מה כל ההשקעה הזאת יכולה ליצור בנפשו של אדם.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">פרשות יוסף: עולם של דעת ועולם של ערכים</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>קחו את פרשות יוסף, שנלמדות בכיתה ב'. יש בהן עולם שלם של דעת: החלומות של יוסף, מכירתו לבור, בית פוטיפר, חלומות שר המשקים ושר האופים בבית הסוהר, חלומות פרעה, ירידת האחים למצרים – פרק אחר פרק, ובכל פרק כמה וכמה שעות לימוד.</p>
+<p>ולצד הדעת יש עולם ערכי מלא: האמונה והביטחון של יוסף, הנאמנות, היכולת לסלוח, האחווה שנבנית מחדש. וכמובן יש גם פסוקים – הילדים קוראים בעצמם ומרחיבים את עולמם.</p>
+<p>כל אלה יחד הם מה שאנחנו מבקשים לבנות. וכשהם נבנים נכון – הם נשארים לכל החיים.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: האיש שצירף את יוסף אל המנהרה ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האיש שצירף את יוסף אל המנהרה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחד מאלה שחזרו מן השבי כתב ספר על הימים הארוכים שעבר במנהרה, עמוק מתחת לאדמה. באחד הקטעים המצמררים בספר הוא מתאר איך, שם למטה בחושך, הוא "צירף אליו" אדם נוסף. מי? יוסף הצדיק.</p>
+<p>הוא לא הראשון שהושלך לבור. יוסף ירד לבור – ויוסף עלה ממנו, ועלה עד למלכות. והמחשבה הזאת ליוותה אותו יום אחרי יום: כמו שיוסף יצא מן הבור, גם אני אצא. יוסף הפך למקור ההשראה והתקווה שלו לאורך כל התקופה.</p>
+<p>ומה שמדהים במיוחד: בתקופה ההיא הוא כבר לא היה אדם דתי. הלימוד על יוסף היה בסך הכול שריד ממה שקיבל בבית אבא ובבית הספר. ובכל זאת – זה מה שהחזיק אותו.</p>
+<p class="bold-para">זה מה שאנחנו רוצים שיקרה: שהפסוקים, האמונה והביטחון ייחרטו בילד עמוק כל כך, שיהיו איתו גם במקום החשוך ביותר.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: מי שאין לו מבחנים – אין לו יעדים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">📏</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">מבחן הוא שיקוף של היעדים</h2></div></div>
+<p class="chapter-intro">מבחן לא קופץ פתאום באמצע השנה. הוא תמיד בודק משהו שרציתי ללמד.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מי שאין לו מבחנים – אין לו יעדים</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההערכה היא תמיד, תמיד, תמיד שיקוף של היעדים. ולכן אפשר לומר כלל פשוט: מי שאין לו מבחנים – כנראה אין לו יעדים ברורים. ומי ששואל "על מה לבחון?" – צריך לשאול את עצמו קודם: מה רציתי ללמד?</p>
+<p>כשמגיעה לקבוצת הוואטסאפ ההודעה "למישהו יש מבחן על פרשה זו וזו?" – יש בה משהו מטריד. מבחן של מישהו אחר בודק את היעדים של מישהו אחר. המבחן שלך צריך לצמוח מתוך מה שאתה ביקשת שהילדים ידעו, ירגישו ויעשו.</p>
+<div class="honey-box">🍯 קודם מגדירים מה רוצים שהילד ידע, ירגיש ויעשה – והמבחן כמעט כותב את עצמו.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: דוגמה: פרק הקורבנות ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">דוגמה: פרק הקורבנות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נניח שלימדתי את נושא הקורבנות בספר ויקרא. יש בו כמה ידיעות שהן "נכסי צאן ברזל": סוגי הקורבנות, קורבנות נדבה וקורבנות חובה. ויש כמה ערכים שהם נכסי צאן ברזל לא פחות: היכולת לתקן, הרצון להתקרב לה', הדרכים שבהן אדם מתקרב אל ה'.</p>
+<p>בסוף פרשת צו אני שואל כמה שאלות: מה הילדים יודעים בעולם הדעת? האם הם יודעים לזהות פסוקים לבד, למשל בפרקי הכהונה? והאם הם יודעים לומר מהו תפקידו של הכהן – שהוא עומד בעבודת המקדש כמתווך בין היהודי שמביא את הקורבן לבין אביו שבשמיים, שליח של הקדוש ברוך הוא ושליח של עם ישראל?</p>
+<p>מכל זה מרכיבים מבחן פשוט יחסית, עם מחוון. מעבירים אותו, מקבלים תמונת מצב – וממשיכים הלאה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: המבחן כעוגן בתוכנית השנתית ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">המבחן כעוגן בתוכנית השנתית</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש למבחן תפקיד נוסף: הוא תחנה שמראה איפה אני עומד בתוכנית הלימודים. אם הגיע זמן המשימה ואני עדיין תקוע בפרק ד' של ספר ויקרא – יש לי בעיה קשה בתכנון.</p>
+<p>כי בהמשך הספר מחכים דברים יסודיים כל כך: פרשת קדושים, עם "לפני עור לא תתן מכשול" (ויקרא יט, יד) ו"ואהבת לרעך כמוך" (ויקרא יט, יח), מורא הורים, מתנות עניים ועוד. מי שנתקע ומגיע לפסח בפרק י' – איבד אותם.</p>
+<p>והמחיר עובר הלאה: המורה של השנה הבאה ישלח את אותה הודעת וואטסאפ – "איך אני מכסה פער של ארבעה חודשים בחודש אחד?"</p>
+<p class="bold-para">משימת הערכה בזמן היא לא עוד מטלה – היא השעון שמוודא שהילדים לא יפסידו את מה שמגיע להם.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: שאלות המיומנות נגזרות מהגיל ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">📝</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">מה יש בתוך משימת ההערכה</h2></div></div>
+<p class="chapter-intro">כל משימה בנויה משלושה סוגי שאלות – ידע, ערך ומיומנות – וכל סוג מלמד את המורה משהו אחר.</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שאלות המיומנות נגזרות מהגיל</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלות המיומנות, אלה שבהן הילדים עובדים לבד מול הפסוקים, נגזרות מיעדים פשוטים וברורים לכל שכבה. בכיתה ד' הן יהיו בעיקר איתור פרטים מתוך הכתוב ויסודות ראשונים בפירוש רש"י. בכיתה ו' כבר מבקשים יותר: זיהוי נושא, הבנת מבנה, סיכום רעיון.</p>
+<p>כך המבחן אינו רק בודק זיכרון. הוא בודק אם הילד מתקדם בדרך להיות לומד עצמאי – מי שיודע לפתוח חומש ולהבין מה כתוב בו בכוחות עצמו.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: דוגמה מפרשת שמות: ידע, ערך ומיומנות ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">דוגמה מפרשת שמות: ידע, ערך ומיומנות</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>משימת הערכה יפה במיוחד בפרשת שמות בודקת את שלושת הדברים יחד.</p>
+<p>את <strong>הידע</strong> היא בודקת כשהילדים כותבים את גזרות פרעה בסדרן, ואחר כך את ההחמרה של פרק ה' – התבן לא יינתן, ואת מכסת הלבנים יש למלא בכל זאת:</p>
+<blockquote>תֶּבֶן אֵין נִתָּן לַעֲבָדֶיךָ וּלְבֵנִים אֹמְרִים לָנוּ עֲשׂוּ (שמות ה, טז)</blockquote>
+<p>הילדים מסדרים ברצף את המאורעות בחייו של משה רבנו ומצמידים לכל אחד פסוק. ויש שאלה על <strong>הערך</strong> – על השגחת הקדוש ברוך הוא על עם ישראל גם בעומק שעבוד מצרים.</p>
+<p>ובתוך כל זה יש שאלת <strong>מיומנות</strong>: לא שאלה אמריקאית, אלא "כתבו בלשונכם". אחרי שלמדו ותרגלו, הילד צריך לתאר במילים שלו מה גזר פרעה על בני ישראל: עבודת הפרך, השלכת הבנים ליאור, וכן הלאה.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: כשהילדים לא יודעים לכתוב בלשונם ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כשהילדים לא יודעים לכתוב בלשונם</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשקוראים את התשובות לשאלה "כתבו בלשונכם", מגלים לפעמים דברים מפתיעים. יש ילדים שכותבים את הסיפור כמו הודעה בטלפון – משפטים קטועים, דיבור מדומה בפי פרעה, בלי סדר ובלי פסוק.</p>
+<p>מה זה מלמד? שיש מורים שרק מספרים את הכתוב בעל פה, ולא מאתגרים את הילדים לאורך זמן לכתוב במילים שלהם. וזה מתגלגל משנה לשנה, עד שהילדים מגיעים למבחן ארצי, נשאלים שאלה פשוטה של "שחזרו בלשונכם" – ולא מצליחים.</p>
+<div class="honey-box">🍯 תשובה חלשה של כיתה שלמה היא לא כישלון של הילדים – היא מידע זהב על דרך ההוראה.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: &quot;לא תוסיפו ולא תגרעו&quot;: שאלה שמלמדת ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;לא תוסיפו ולא תגרעו&quot;: שאלה שמלמדת</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במבחן על ספר דברים יש הרבה שאלות ידע – על פרשת דברים ועל פרשת ואתחנן, שהן מורכבות לילדים כי הן פרקי מוסר ותוכחה. אם כל הכיתה טעתה בשאלה מסוימת, המורה לומד משהו: אולי שם לא הסברתי מספיק טוב. זה קורה לכל מורה.</p>
+<p>אבל יש שם גם שאלה מסוג אחר – שאלת יישום. מבקשים מהילדים לתת דוגמה למצווה:</p>
+<blockquote>לֹא תֹסִפוּ עַל הַדָּבָר אֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם וְלֹא תִגְרְעוּ מִמֶּנּוּ (דברים ד, ב)</blockquote>
+<p>אפשר להביא את הדוגמה מרש"י, ואפשר לחשוב לבד. רש"י שם מפרש: "לא תוסיפו – כגון חמש פרשיות בתפילין, חמשה מינין בלולב וחמש ציציות". ובשאלה שאחריה מבקשים לצטט.</p>
+<p>והנה התגלה דבר מעניין: את "לא תוסיפו" הילדים הבינו, אבל דוגמה ל"לא תגרעו" – הצד ההפוך – התקשו מאוד לתת. זה יופי, כי זה מלמד את המורה בדיוק איפה ההבנה נעצרה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: שאלות ערך: למה רצה הרב קוק להיות כהן ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שאלות ערך: למה רצה הרב קוק להיות כהן</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>במבחן של כיתה ד' יש שאלה מורכבת ויפה: מסופר על הרב קוק שהשתוקק מאוד להיות כהן בבית המקדש. למה? מה הוא ראה בתפקיד הזה?</p>
+<p>זו שאלה שאין לה תשובה אחת להעתיק. מורה שרגיל לנהל עם הילדים שיחה על ערכים – על משמעות קריאת שמע, על ברכת כהנים, על מה זה לעמוד לפני ה' – הרגיל את הילדים לשיח כזה, והם יצליחו לענות.</p>
+<p>וכך גם בכיתה ו': אם נאמר לילדים "ועד הכיתה החליט על מבצע התנדבות; קראו את הפסוקים על מצוות הצדקה והחסד בדברים פרק ט"ו, וכתבו פסקה שתשכנע את חבריכם להצטרף" – מי שרגיל לשיח כזה יצליח הרבה יותר.</p>
+<p>ולכל משימה יש מחוון, שמסמן גם איזו שאלה היא שאלת ידע, איזו שאלת ערך ואיזו שאלת מיומנות. זה לא אמור להיות מסובך.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: ישיבת למידה בעקבות המשימה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🤝</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">ממבחן שופט למבחן מנוף</h2></div></div>
+<p class="chapter-intro">הרכז יכול להפוך את משימת ההערכה ממטלה טכנית לרגע של למידה משותפת של כל הצוות.</p>
+<article class="story-card" id="story-15" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ישיבת למידה בעקבות המשימה</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אנחנו לא רוצים להשתמש במבחן כשופט: עשית – הצלחת, לא עשית – נכשלת. אנחנו רוצים להשתמש בו כמנוף.</p>
+<p>לכן אחרי משימת ההערכה כדאי לכנס את מורי התנ"ך לישיבת למידה בית ספרית, ולעבור יחד על המבחן:</p>
+<ul class="story-list"><li>האם הספקנו את החומר?</li><li>איך המבחן שיקף את היעדים שלנו?</li><li>האם יש שאלה שהפתיעה אתכם?</li><li>באיזו שאלה הילדים הצליחו פחות – ולמה?</li><li>איך הלך בשאלות הידע, בשאלות המיומנות ובשאלות הערך?</li><li>מה למדנו מהשאלה על רש"י?</li><li>האם יש משהו שלמדת על ההוראה של עצמך, ומשהו שתשנה בעקבותיו?</li></ul>
+<p>אלה לא שאלות פילוסופיות. בצוות של ארבעה-חמישה מורים, אחד יביא דוגמה מעניינת, אחר יאמר "אצלי זה היה קשה", ושלישי יגלה משהו שלא ציפה לו – והשיח כולו משתנה.</p>
+<div class="honey-box">🍯 כך הרכז עומד במקומו האמיתי: לא רק מוביל טכני שמעביר טפסים, אלא מוביל פדגוגי.</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: הערכה בקודש שונה מהערכה בחול ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הערכה בקודש שונה מהערכה בחול</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש הבדל בין הערכה בלימודי קודש לבין הערכה במקצועות אחרים. המטרה אינה "תנו מבחן, תנו ציונים, ונשפוט אתכם". המטרה היא לייצר משהו שמקדם אותנו.</p>
+<p>אפשר לצייר את זה כך: חצים אפורים מסמנים את הלמידה, וחצים אדומים את המבחנים. יש דפוס עבודה שבו לומדים, עושים מבחן – והמבחן לא משפיע כלל על ההוראה. שוב לומדים, שוב מבחן, ואין שום משוב חוזר בין המבחן לבין מה שקורה בכיתה.</p>
+<p>אבל המבחן הוא עשרות ילדים שמספרים לך עשרות דברים: מה הם יודעים, מה לימדת טוב, ומה לימדת פחות טוב. <strong>המבחן בודק לא רק את הידע של הילדים – הוא בודק גם את ההוראה שלנו.</strong></p>
+<blockquote>הרבה למדתי מרבותי, ומחבירי יותר מרבותי, ומתלמידי יותר מכולן (תענית ז, א)</blockquote>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: שאלון העמדות: פשוט לשאול ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">❤️</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">איך יודעים אם הילדים אוהבים תורה?</h2></div></div>
+<p class="chapter-intro">את הידע אפשר לבדוק במבחן. את האהבה – פשוט שואלים.</p>
+<article class="story-card" id="story-17" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שאלון העמדות: פשוט לשאול</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"איך אני אדע אם הילדים אוהבים תורה?" – התשובה פשוטה: תשאל אותם. אם השיח הזה קיים בכיתה כל הזמן – מצוין. אבל כשרוצים תחנה מסודרת, יש כלי: שאלון עמדות.</p>
+<p>היום יש כלים מקוונים קלים מאוד: קישור אחד, שתי דקות, ומקבלים תמונה מסודרת עם פילוחים – איך הילדים רואים את לימוד התורה, כמה הוא חשוב בעיניהם, עד כמה הם מרגישים שהם מסוגלים.</p>
+<p>והחלק המעניין ביותר הוא השאלה הפתוחה. שם הילדים מספרים בעצמם מה הם אוהבים, מה מקרב אותם, ולמה הם פחות מתחברים.</p>
+<div class="honey-box">🍯 ילד שעונה על שאלון עונה מליבו, בתמימות – וזו מתנה למורה שמוכן להקשיב.</div>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: מתי מעבירים את השאלון ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מתי מעבירים את השאלון</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>האידאל הוא להעביר את שאלון העמדות בכל צומת של הערכה, דווקא משום שהוא קל כל כך. אם פספסו אותו בתחנה אחת – מעבירים אותו בתחנה הבאה.</p>
+<p>העיקרון הוא שוב היעדים: אם אחד היעדים המרכזיים שלי הוא לקרב את הילדים לתורה ולהשריש בהם אהבה אליה, אני צריך אינדיקציות לכך. השאלון אינו האינדיקציה היחידה – יש שיחות עם הילדים, יש מה שרואים בעיניים בכיתה – אבל הוא אינדיקציה טובה מאוד.</p>
+<p>ומורה שמכיר את הכיתה שלו יודע לקרוא את התשובות בהקשר הנכון, ולהבין מה הן אומרות באמת.</p>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: מראה, לא שופט ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מראה, לא שופט</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>השאלון לא שופט את המורה. הוא נותן לו מראה – משמעותית מאוד.</p>
+<p>אולי קרה משהו באמצע השנה: המורה יצא למילואים ומחליף נכנס במקומו, או ששעות נלקחו והיה צריך לעשות הרבה במעט זמן, והילדים הרגישו לחוצים. זה מובן, וזה קורה. אבל כדאי לדעת שהיה לזה מחיר. הילדים יכתבו: "בתחילת השנה היה מאוד טוב, בסוף פחות".</p>
+<p>ומה עושים עם זה? חושבים איך לא להגיע שוב למצב כזה. הילדים ילמדו אותך מה מקרב אותם ומה מרחיק אותם – <strong>ואם לא תשאל, לא תדע.</strong></p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: האם בדיקה סותרת את אהבת התורה? ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🧭</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">הרכז בשטח: לדעת, להאמין, לאהוב</h2></div></div>
+<p class="chapter-intro">ההערכה והאהבה אינן סותרות זו את זו. ותפקיד הרכז הוא לחבר ביניהן בבית הספר שלו.</p>
+<article class="story-card" id="story-20" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האם בדיקה סותרת את אהבת התורה?</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>רבים שואלים: האם עולם ההערכה, הבדיקה והבחינה, סותר את היעדים הגדולים שלנו – הזהות הפנימית ואהבת התורה?</p>
+<p>אחרי עשרות שנים של הוראה ושל ניהול, התשובה ברורה: לא, בכלל לא. אנחנו רוצים ללמד, ואנחנו רוצים להיות מחויבים ללמידה. אנחנו רוצים שהילדים ידעו – גם את גזרות פרעה, גם את סדר הפרשות. ואנחנו משתמשים בתחנות בדרך כדי לבדוק שאנחנו נמצאים במקום שבו רצינו להיות.</p>
+<p class="bold-para">לדעת, להאמין, לאהוב – ומדי פעם לעצור ולבדוק שאנחנו בדרך הנכונה. הכול משתלב אחד בשני.</p>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: להנגיש: טבלת משימות ומייל מסודר ←</a></div>
+</article>
+<article class="story-card" id="story-21" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">להנגיש: טבלת משימות ומייל מסודר</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חלק פשוט וחשוב מעבודת הרכז הוא להנגיש. יש טבלה מרוכזת של כל משימות ההערכה לפי שכבות – מכיתה ג' עד ו', בתנ"ך ובתורה שבעל פה – לפי הפריסה השנתית: שתי משימות במחצית הראשונה ושתיים בשנייה. המשימות מתוארכות לפי קצב תוכנית הלימודים, ונמצאות גם באתר הפיקוח, יחד עם משימות חלופיות.</p>
+<p>יעד טוב לכל רכז: שכל מורה יכיר את המשימות שמחכות לו. זה גם לטובתו – במקום להכין מבחנים מאפס, הכול כבר מוכן.</p>
+<p>וכדאי לשלוח זאת למורים כמייל מסודר: תוכנית הלימודים לשכבה כקובץ PDF, הקישור למשימות, ומשפט קצר מהמנהל או מהרכזת הפדגוגית על כמה זה חשוב. כשמורה מקבל עד לתיבת המייל שלו משהו מסודר כזה – הוא משתמש בו, ולא פעם גם מודה עליו.</p>
+<div class="honey-box">🍯 לפעמים ההובלה הפדגוגית מתחילה בדבר הפשוט ביותר: להביא את החומר עד למורה.</div>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: האם אתה באמת מגיע לכל מורה? ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">האם אתה באמת מגיע לכל מורה?</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי כל הדברים היפים, השאלה הגדולה נשארת: האם הרכז מגיע באמת לכל מורי התורה בבית הספר – שרובם מחנכות ומחנכים של הכיתות? האם הוא יודע מה קורה בכיתה? האם יש זמן לשבת איתם, לשמוע אותם ולהשמיע להם? והאם המנהל יודע שזה חלק מהתפקיד – או שעד היום רק העבירו להם חומרים?</p>
+<p>מותר לומר בכנות "עוד לא התחלתי". זה בסדר, במיוחד למי שנכנס לתפקיד רק עכשיו. אבל המטרה היא המפגש האישי.</p>
+<p>והנה עצה מעשית: לא צריך שעות קבועות במערכת לאורך כל השנה. אם יש בבית הספר שעות צוות שכבה – אפשר "להתלבש" עליהן ולבקש לפגוש את מורי הקודש בשעות שכבר קבועות במערכת. למשל מפגש סיכום מחצית עם המורים שמלמדים תנ"ך. כשיוזמים – אנשים עוצרים, יושבים יחד, ומתגלים קשיים ואתגרים שלא חלמנו שקיימים.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: הרכז בין הטכני לפדגוגי ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הרכז בין הטכני לפדגוגי</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרכז ימצא את עצמו תמיד במתח בין המקום הטכני – להעביר טפסים, לאסוף ציונים, לשלוח קישורים – לבין המקום הפדגוגי. לוח השנה נותן לו הזדמנויות להיות פדגוג: אספו את הצוות, עשו מפגש, העמיקו בלמידה מתוך המבחן, וחשפו את המורים לרבדים השונים שבו. המבחן הוא סוג של תשקיף לדרך ההוראה שאנחנו רוצים, מול היעדים שלנו.</p>
+<p>ואם יש לבית הספר מדריך תנ"ך מטעם המחוז – כדאי לתאם את ישיבת הלמידה בעקבות משימת ההערכה כך שהמדריך יהיה נוכח. אז המפגש מקבל משמעות אחרת לגמרי. כמה מפגשים כאלה אפשר לקיים? זה תלוי בהיקף ההדרכה שבית הספר רכש, וכדאי לברר זאת מול המנהלת.</p>
+<p>וגם קבוצת וואטסאפ לא מספיקה כדי להוביל את התפקיד. המפגשים החיים, הלמידה המשותפת והשיחה האישית – הם הלב של העבודה.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
