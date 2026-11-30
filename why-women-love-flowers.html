@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌸 למה נשים אוהבות פרחים</title>
+<meta name="description" content="ממרים הנביאה ועד בנות צלפחד: הכוח של נשות ישראל לא להתייאש, לראות טוב ולחכות לישועת ה&#x27; כמו שמחכים לפריחה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 30.11.2026 🍯</div>
+  <h1 class="hero-title">🌸 למה נשים אוהבות פרחים</h1>
+  <p class="hero-subtitle">ממרים הנביאה ועד בנות צלפחד: הכוח של נשות ישראל לא להתייאש, לראות טוב ולחכות לישועת ה&#x27; כמו שמחכים לפריחה.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-7 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/M9-i27qpR7c" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🌸 הנשים שלא נגזר עליהן</a><ul class="toc-stories"><li><a href="#story-1">גזירה על הגברים בלבד</a></li><li><a href="#story-2">מרים – האם של נשות ישראל</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🥁 מרים: לראות טוב כשכולם מתייאשים</a><ul class="toc-stories"><li><a href="#story-3">הנערה שהחזירה את אביה</a></li><li><a href="#story-4">הנבואה שמילאה את הבית אור</a></li><li><a href="#story-5">&quot;ותתצב אחותו מרחוק&quot;</a></li><li><a href="#story-6">תופים מראש</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">💧 באר שמתחדשת</a><ul class="toc-stories"><li><a href="#story-7">באר מרים בכנרת</a></li><li><a href="#story-8">בזכות נשים צדקניות</a></li><li><a href="#story-9">העגל והמרגלים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🌙 ראש חודש ופרחים</a><ul class="toc-stories"><li><a href="#story-10">הלבנה שמתחדשת</a></li><li><a href="#story-11">למה אישה אוהבת פרחים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">💪 קווה אל ה&#x27;</a><ul class="toc-stories"><li><a href="#story-12">תקווה שמחזקת את הלב</a></li><li><a href="#story-13">למה לפעמים קשה</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🌸</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">הנשים שלא נגזר עליהן</h2></div></div>
+<p class="chapter-intro">בפרשת המרגלים נגזרה גזירה קשה על דור שלם. אבל רק על חציו.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">גזירה על הגברים בלבד</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי חטא המרגלים נגזר על כל הדור שיצא ממצרים למות במדבר. כל הגברים, חוץ משניים בלבד: כלב בן יפונה ויהושע בן נון. ארבעים שנה הלכו במדבר, עד שתם הדור.</p>
+<p>אבל חז"ל מדייקים מן הפסוק "וּבְאֵלֶּה לֹא הָיָה אִישׁ" – איש, ולא אישה. על נשות ישראל לא נגזרה הגזירה. כל הנשים שיצאו ממצרים זכו להיכנס לארץ.</p>
+<p>למה? מה היה בהן, בנשים, שלא היה בגברים? כדי להבין, צריך לחזור אחורה, אל האישה שהייתה כמו אם לכל נשות ישראל.</p>
+<div class="honey-box">🍯 מה שמציל דור שלם הוא לפעמים לא כוח ולא גבורה, אלא היכולת לא להתייאש.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: מרים – האם של נשות ישראל ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מרים – האם של נשות ישראל</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמו שיש לנו שלושה אבות, אברהם יצחק ויעקב, יש גם דמות שנשות ישראל הולכות בעקבותיה מאז ועד היום: מרים הנביאה.</p>
+<p>מרים היא אחת הדמויות הבולטות בתורה. כשעם ישראל עבר את הים, היא לקחה את התוף בידה ושרה לה', וכל הנשים יצאו אחריה בתופים ובמחולות:</p>
+<blockquote>וַתִּקַּח מִרְיָם הַנְּבִיאָה אֲחוֹת אַהֲרֹן אֶת הַתֹּף בְּיָדָהּ וַתֵּצֶאןָ כָל הַנָּשִׁים אַחֲרֶיהָ בְּתֻפִּים וּבִמְחֹלֹת (שמות טו, כ)</blockquote>
+<p>מאז ועד היום, כשנשות ישראל שרות לה' בשמחה, הן הולכות בדרך שמרים סללה. אבל השירה הזאת לא התחילה ליד הים. היא התחילה הרבה קודם, בתוך החושך של מצרים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: הנערה שהחזירה את אביה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🥁</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מרים: לראות טוב כשכולם מתייאשים</h2></div></div>
+<p class="chapter-intro">שלוש פעמים כולם הרימו ידיים, ושלוש פעמים מרים ראתה את הטוב שעוד יבוא.</p>
+<article class="story-card" id="story-3" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הנערה שהחזירה את אביה</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פרעה גזר: "כָּל הַבֵּן הַיִּלּוֹד הַיְאֹרָה תַּשְׁלִיכֻהוּ". עמרם, גדול הדור, אמר לעצמו: לשם מה להביא ילדים לעולם, אם הם נידונים למוות? הוא נפרד מאשתו, וכל ישראל הלכו בעקבותיו. העם עמד בפני כליה.</p>
+<p>ואז באה נערה צעירה, מרים, ואמרה לאביה: הגזירה שלך קשה משל פרעה. פרעה גזר רק על הזכרים, ואתה גזרת גם על הנקבות. ולא כל גזירה של פרעה מתקיימת – אבל אתה צדיק, ומה שאתה עושה יתקיים.</p>
+<p>עמרם קיבל את דבריה והחזיר את אשתו, וכל ישראל עשו כמותו. נערה אחת, שידעה לראות שעוד יהיה טוב ושה' לא עוזב את עמו, החזירה את החיים לעם שלם.</p>
+<p class="bold-para">ה' מעולם לא עוזב אותנו – וזו הנקודה שמרים לא שכחה אף פעם.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: הנבואה שמילאה את הבית אור ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הנבואה שמילאה את הבית אור</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מרים לא רק החזירה תקווה. היא גם התנבאה. חז"ל שואלים: למה נקראת מרים בשירת הים "אחות אהרן" ולא אחות משה? ועונים: כי את נבואתה אמרה כשהייתה עדיין רק אחות אהרן, לפני שנולד משה. היא אמרה: עתידה אמי ללדת בן שיושיע את ישראל.</p>
+<p>ובשעה שנולד משה, התמלא הבית כולו אור. עמד אביה ונשק לה על ראשה ואמר לה: בתי, נתקיימה נבואתך.</p>
+<p>ולכן דווקא אחרי קריעת הים מזכירה התורה את התואר הזה. שם ראתה מרים בעיניה איך נבואתה מתקיימת עד הסוף: הבן שעליו התנבאה הוביל את ישראל דרך הים. לבה התמלא הודיה, והיא לקחה את התוף ושרה.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: &quot;ותתצב אחותו מרחוק&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;ותתצב אחותו מרחוק&quot;</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אבל לפני השירה הגיע עוד רגע של חושך. אחרי שלושה חודשים אי אפשר היה עוד להסתיר את התינוק, והיה צריך לשים אותו בתיבה על היאור. שוב נראה היה שהכול אבד. ואז נאמר:</p>
+<blockquote>וַתֵּתַצַּב אֲחֹתוֹ מֵרָחֹק לְדֵעָה מַה יֵּעָשֶׂה לוֹ (שמות ב, ד)</blockquote>
+<p>מרים לא ברחה ולא בכתה בבית. היא עמדה וחיכתה לראות את הנס. היא הייתה בטוחה שנבואתה תתקיים, ורק רצתה לראות איך. ואכן, בת פרעה ירדה לרחוץ, משתה את התינוק – ומרים היא שהציעה להביא לו מינקת מן העבריות, את אמו שלו.</p>
+<div class="honey-box">🍯 מי שבטוח שהישועה תבוא, לא בורח מן המקום הקשה. הוא נשאר לעמוד ולראות איך היא באה.</div>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: תופים מראש ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">תופים מראש</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שאלה פשוטה: מאיפה היו לנשים תופים במדבר? הן יצאו ממצרים בחיפזון, אפילו הבצק לא הספיק להחמיץ.</p>
+<p>רש"י מביא את תשובת חז"ל: מובטחות היו הצדקניות שבדור שה' עושה להן ניסים, והוציאו תופים ממצרים.</p>
+<p>תארו לכם את הרגע: אורזים בלילה, ממהרים, אין מקום לשום דבר מיותר. ומרים אומרת לנשים: קחו תופים. עוד לא נבקע שום ים, עוד לא נראה שום נס. אבל בטוח שיהיה, ובטוח שנצטרך לשיר. אז מכינים את התופים כבר עכשיו.</p>
+<p>זו מהותה של מרים: תמיד לראות שעוד יהיה טוב, שה' אוהב אותנו, ושהשירה כבר בדרך.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: באר מרים בכנרת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">💧</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">באר שמתחדשת</h2></div></div>
+<p class="chapter-intro">בזכות מרים הייתה לישראל באר במדבר. והיא לא סתם באר.</p>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">באר מרים בכנרת</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז"ל אומרים שבזכות מרים הייתה לישראל באר מים כל ארבעים שנה במדבר. למה דווקא מים? כי מים חיים מתחדשים כל הזמן. כך גם השירה של ישראל – היא לא נגמרת, היא נובעת ונובעת.</p>
+<p>ומסורת היא שבאר מרים נגנזה בכנרת, מול טבריה. חז"ל דורשים את השם טבריה: שטובה ראייתה. אין מקום מתאים יותר לבאר של מי שתמיד ראתה טוב מאשר העיר שטובה ראייתה.</p>
+<p>והכנרת עצמה – שמה מזכיר כינור. מקור המים של ארץ ישראל קשור בשמו לכלי הנגינה. כאילו נאמר לנו: מקור השפע של ישראל הוא השירה לה'. מי שמזמר לבורא עולם, מקבל ממנו מים חיים.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: בזכות נשים צדקניות ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">בזכות נשים צדקניות</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מרים לא השפיעה רק על עצמה. היא השפיעה על כל נשות דורה. דרש רבי עקיבא: בשכר נשים צדקניות שהיו באותו הדור נגאלו ישראל ממצרים.</p>
+<p>מה עשו? הגברים חזרו מן העבודה שבורים ועייפים, בלי כוח לחיות. והנשים הלכו והביאו להם אוכל ושתייה, נטלו את המראות שלהן, הסתכלו בהן יחד עם בעליהן, ועודדו אותם: בואו נקים משפחה, בואו נביא ילדים לעולם. הן לא התייאשו.</p>
+<p>ולכן, כשבנו את המשכן, ציווה ה' לקחת דווקא את המראות האלה ולעשות מהן את הכיור. מה שנראה פשוט, אנושי, היה בעיני ה' החביב מכול – כי מתוכו נולד עם ישראל.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: העגל והמרגלים ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">העגל והמרגלים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>גם בהמשך הדרך, בכל משבר, הנשים עמדו איתנות.</p>
+<p>בחטא העגל ביקשו מהן לתת את נזמי הזהב, והן סירבו. הן לא רצו להשתתף בעבודה זרה. וחז"ל אומרים שבשכר זה קיבלו הנשים את ראש חודש כיום טוב מיוחד להן.</p>
+<p>ובחטא המרגלים, כשהגברים אמרו "נִתְּנָה רֹאשׁ וְנָשׁוּבָה מִצְרָיְמָה", הנשים אמרו את ההפך. ממש בסמוך, בפרשת פנחס, באות בנות צלפחד ומבקשות:</p>
+<blockquote>תְּנָה לָּנוּ אֲחֻזָּה בְּתוֹךְ אֲחֵי אָבִינוּ (במדבר כז, ד)</blockquote>
+<p>הגברים מבקשים לחזור למצרים, והנשים מבקשות נחלה בארץ. חז"ל אומרים שבאותו דור הנשים גדרו את מה שהאנשים פרצו.</p>
+<p class="bold-para">ה' הבטיח – ה' יקיים. אין יאוש בעולם.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: הלבנה שמתחדשת ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🌙</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">ראש חודש ופרחים</h2></div></div>
+<p class="chapter-intro">מה הקשר בין הלבנה, ראש חודש ואהבה לפרחים?</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הלבנה שמתחדשת</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה דווקא ראש חודש ניתן לנשים? מה השמחה של ראש חודש?</p>
+<p>בקידוש לבנה אנחנו אומרים: "וְלַלְּבָנָה אָמַר שֶׁתִּתְחַדֵּשׁ, עֲטֶרֶת תִּפְאֶרֶת לַעֲמוּסֵי בָטֶן, שֶׁהֵם עֲתִידִים לְהִתְחַדֵּשׁ כְּמוֹתָהּ".</p>
+<p>הלבנה מלמדת אותנו שיעור: גם כשנראה חושך גמור, כשהירח נעלם לגמרי מן השמיים – אל תדאג. עוד מעט יופיע קו דק של אור, והוא ילך ויגדל עד שיאיר את כל הלילה.</p>
+<p>זו בדיוק מהותה של האישה בישראל. היא יודעת שאחרי החושך בא אור. לכן היא מקבלת את ראש חודש, היום שמסמל את הישועה שבוודאי תגיע.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: למה אישה אוהבת פרחים ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה אישה אוהבת פרחים</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומכאן גם תשובה לשאלה שנשמעת פשוטה: למה נשים אוהבות פרחים?</p>
+<p>כי פרח הוא בדיוק מה שאישה רוצה תמיד להאמין בו. שעוד יהיה טוב. שהחיים יפרחו. שהבית יפרח, שהנישואין יפרחו, שהעולם כולו יתחדש ויפרח. פרח – כשמו: הכול פורח.</p>
+<p>פרח הוא הבטחה קטנה בתוך כד. אתמול היה זרע באדמה, היום יש צבע ויופי וריח. מי שמביא פרחים הביתה, מביא איתו את התקווה שאחרי החורף בא אביב.</p>
+<p>וזה מה שכולנו, גם הגברים, צריכים ללמוד מנשות ישראל: לא להתייאש. לראות את הפריחה שעוד לא הגיעה, ולחכות לה בביטחון.</p>
+<div class="honey-box">🍯 בפעם הבאה שתביא פרחים הביתה, תזכור שאתה מביא הצהרת אמונה: עוד יהיה טוב.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: תקווה שמחזקת את הלב ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">💪</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">קווה אל ה&#x27;</h2></div></div>
+<p class="chapter-intro">פסוק אחד מתהילים שמלמד מה מיוחד בתקווה לה'.</p>
+<article class="story-card" id="story-12" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">תקווה שמחזקת את הלב</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוד המלך אומר:</p>
+<blockquote>קַוֵּה אֶל ה' חֲזַק וְיַאֲמֵץ לִבֶּךָ וְקַוֵּה אֶל ה' (תהילים כז, יד)</blockquote>
+<p>המלבי"ם מסביר שהתקווה לה' שונה מן התקווה לבשר ודם בשני דברים.</p>
+<ul class="story-list"><li><strong>הראשון:</strong> תקווה לאדם, כשהיא נמשכת זמן רב, מחלישה את הלב. כמו שנאמר "תּוֹחֶלֶת מְמֻשָּׁכָה מַחֲלָה לֵב". אבל התקווה לה' – אדרבה, היא נותנת חוזק ואומץ ללב.</li><li><strong>השני:</strong> תקווה לאדם אינה מטרה בפני עצמה. כל ערכה הוא רק בתוצאה, אם השגתי את מבוקשי. אבל התקווה לה' היא תכלית בפני עצמה.</li></ul>
+<p>לכן הפסוק אומר "קוה" פעמיים: קווה, תתחזק, וחזור וקווה שוב.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: למה לפעמים קשה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">למה לפעמים קשה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה התקווה עצמה היא המטרה? כי כשאדם מקווה לה', הוא חי ידיעה נפלאה: יש בורא לעולם שרוצה בהצלחתך, שאוהב אותך, שרוצה להיטיב לך יותר ממה שאתה רוצה בעצמך.</p>
+<p>ואולי זה גם סוד הקושי. אם הכול היה טוב תמיד, היינו עלולים לשכוח את ה', ולא היינו מצפים לו. כשקשה – אנחנו מרימים עיניים ומחכים לישועתו. והציפייה הזאת עצמה מקרבת אותנו אליו, מחזקת את הלב, ומביאה את הישועה.</p>
+<p>זה מה שהנשים ידעו בדור המרגלים. הן לא האמינו לדברי ייאוש. הן קיוו לישועת ה', כי מה שה' הבטיח – ה' יקיים.</p>
+<p class="bold-para">קווה אל ה', חזק ויאמץ לבך – ובסוף הכול יפרח.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
