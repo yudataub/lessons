@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📓 המבט השני: יומן רפלקטיבי למורה</title>
+<meta name="description" content="איך כותבים רשומה שמלמדת אותך משהו חדש על הכיתה, על הילדים ועל עצמך – עם סיפורים אמיתיים מהשטח.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · לירון · 02.12.2026 🍯</div>
+  <h1 class="hero-title">📓 המבט השני: יומן רפלקטיבי למורה</h1>
+  <p class="hero-subtitle">איך כותבים רשומה שמלמדת אותך משהו חדש על הכיתה, על הילדים ועל עצמך – עם סיפורים אמיתיים מהשטח.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-12 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/aP_C-t2fjaQ" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🧭 יומן מלווה: מה כותבים ולמה</a><ul class="toc-stories"><li><a href="#story-1">שתים עשרה רשומות, כל אחת רגע אחד</a></li><li><a href="#story-2">לכתוב כשהלב עוד חם</a></li><li><a href="#story-3">השלד של רשומה</a></li><li><a href="#story-4">שאלות שעוזרות לכתוב</a></li><li><a href="#story-5">איך מעלים רשומה לבלוג הקורס</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🔭 להסתכל שוב: לצאת מהקופסה של המבט הראשון</a><ul class="toc-stories"><li><a href="#story-6">החוויה הסוערת היא רק ההתחלה</a></li><li><a href="#story-7">פרדיגמה: המשקפיים שאנחנו שוכחים שעל האף</a></li><li><a href="#story-8">כמו מקרא עם מפרשים</a></li><li><a href="#story-9">הכיתה ה&quot;מופרעת&quot; שהתחלפה</a></li><li><a href="#story-10">לשאול את הכיתה עצמה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🌱 הענווה של מי שרוצה ללמוד</a><ul class="toc-stories"><li><a href="#story-11">אין מי שכל האמת אצלו</a></li><li><a href="#story-12">למה לימוד דורש צניעות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">👁️ אתה קיים: מבט, שם ואמפתיה</a><ul class="toc-stories"><li><a href="#story-13">שאלה אחת ששינתה ילד</a></li><li><a href="#story-14">להסתכל בעיניים ולקרוא בשם</a></li><li><a href="#story-15">דקה אחת כל שבועיים</a></li><li><a href="#story-16">תעודה עם השם שלי</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">📝 רשומות מהשטח: ארבעה סיפורים ומה לומדים מהם</a><ul class="toc-stories"><li><a href="#story-17">הפלאפון בלילה: הפוך על הפוך</a></li><li><a href="#story-18">כיתה רועשת שלומדת</a></li><li><a href="#story-19">הילדה שכיסתה את ראשה</a></li><li><a href="#story-20">עונש בבית, ומה מעבר לו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🧩 גמישות ותוכנית ב</a><ul class="toc-stories"><li><a href="#story-21">יום חיסונים ושיעור על גבורה</a></li><li><a href="#story-22">מה לומדים מאלתור</a></li><li><a href="#story-23">אין שתי כיתות זהות</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🧭</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">יומן מלווה: מה כותבים ולמה</h2></div></div>
+<p class="chapter-intro">שתים עשרה רשומות קצרות, כל אחת על רגע אחד מהכיתה. נשמע פשוט – וזה באמת פשוט, אם יודעים מה לחפש.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתים עשרה רשומות, כל אחת רגע אחד</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>היומן המלווה הוא אוסף של שתים עשרה רשומות. כל רשומה מספרת על אירוע אחד או על סוגיה חינוכית אחת שפגשתם בשטח: שיעור צפייה, שיחה עם ילד, רגע שהצליח או רגע שהתפרק. האורך – בין 200 ל-400 מילים. לא חיבור ולא עבודה סמינריונית, אלא דף אחד מרוכז.</p>
+<p>אין צורך להמציא נושאים. אלה דברים שאתם חווים בכל יום. האתגר הוא לא למצוא מה לכתוב, אלא לעצור ולהסתכל על מה שכבר קרה.</p>
+<div class="honey-box">🍯 הכנה, פרקטיקה ורפלקציה – שלושה שלבים של כל למידה מקצועית. היומן הוא השלב השלישי, וזה שרוב המורים מדלגים עליו.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: לכתוב כשהלב עוד חם ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">לכתוב כשהלב עוד חם</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מתי כותבים? כמה שיותר קרוב לאירוע. אפשר לכתוב גם אחרי שבוע, ואולי אפילו לנתח טוב יותר מרחוק – אבל כבר לא תרגישו את זה. מי שיצא עכשיו משיעור סוער עדיין מרגיש את הדופק, את העלבון, את ההתלהבות. כשכותבים באותו רגע, הכתיבה קשורה לחוויה ולא רק לזיכרון שלה.</p>
+<p class="bold-para">רשומה טובה נכתבת כשהרגש עדיין שם, ונבחנת כשהראש כבר צלול.</p>
+<p>לכן כדאי להחזיק קובץ פתוח או פתק בטלפון, ולכתוב טיוטה עוד באותו יום. את הליטוש אפשר לעשות אחר כך.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: השלד של רשומה ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">השלד של רשומה</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לכל רשומה יש מבנה קבוע, וכדאי לשמור עליו:</p>
+<ul class="story-list"><li><strong>פתיחה:</strong> תאריך ומספר הרשומה (ראשונה, שנייה...). התאריך אינו פרט טכני – יש הבדל עצום בין אירוע בתחילת ספטמבר, לקראת חנוכה, או אחרי פסח כשכבר אין כוח.</li><li><strong>תיאור ממוקד:</strong> מה קרה, בקצרה ובדיוק. אירוע אחד, לא סיכום של חודש.</li><li><strong>מבט מעמיק:</strong> לא לעצור בסיפור העובדתי. אילו הנחות יסוד פעלו כאן? אילו פרשנויות נוספות אפשריות? מה המשמעות של מה שקרה?</li><li><strong>שאלות פתוחות:</strong> מה עוד לא ברור, ומה כדאי לנסות בהמשך.</li></ul>
+<p>החלק השלישי הוא הלב. בלעדיו יש יומן אירועים; איתו יש יומן רפלקטיבי.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: שאלות שעוזרות לכתוב ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שאלות שעוזרות לכתוב</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשהדף הלבן מפחיד, אפשר להיעזר בשאלות מנחות:</p>
+<ul class="story-list"><li>מה הרעיון המרכזי של מה שקרה?</li><li>מה ריגש אותי, הפתיע אותי או הכעיס אותי?</li><li>אילו תובנות עלו? אילו בעיות וקשיים?</li><li>אילו דרכים ואפשרויות היו לי להתמודד?</li><li>האם יש סיפור מאחורי הסיפור – משהו שלא רואים במבט ראשון?</li></ul>
+<p>בסוף כל השאלות האלה עומדת בקשה אחת: להתבונן על מה שקרה, ולא רק לדווח עליו.</p>
+<div class="honey-box">🍯 אם מערכת ההגשה עושה בעיות – כותבים בינתיים בקובץ Word ומעתיקים אחר כך. העיקר שהרשומה תיכתב בזמן.</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: איך מעלים רשומה לבלוג הקורס ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">איך מעלים רשומה לבלוג הקורס</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הרשומות מתפרסמות בבלוג שבאתר הקורס, כדי שכולם יוכלו לקרוא וללמוד זה מזה. הדרך:</p>
+<ul class="story-list"><li>נכנסים לאתר הקורס וגוללים למטה עד המשימה "יומן מלווה מחקר".</li><li>לוחצים על "פרסום חדש בבלוג".</li><li>בכותרת רושמים את השם ואת מספר הרשומה – למשל "רשומה מספר 1".</li><li>גוללים למטה, מדביקים את גוף הרשומה ולוחצים על הוספה.</li></ul>
+<p>כך כל רשומה נשמרת עם תאריך, ואפשר לראות בבת אחת את כל הרשומות של כל אחד. אם הכפתור לא מופיע – כנראה שהמשימה עוד לא נפתחה לסטודנטים, וכדאי לפנות למנחה במקום להתייאש.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: החוויה הסוערת היא רק ההתחלה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🔭</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">להסתכל שוב: לצאת מהקופסה של המבט הראשון</h2></div></div>
+<p class="chapter-intro">הרגע שבו חבר אומר "אפשר לראות את זה גם אחרת" – זה בדיוק הרגע שהיומן מנסה לייצר לבד.</p>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">החוויה הסוערת היא רק ההתחלה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפעמים החוויות בכיתה מטלטלות. משהו לא הסתדר, מישהו פגע, ואתם מרגישים חלשים באותו רגע ובאותו עניין. זה בסדר גמור. זה מה שאתם מרגישים, ואין צורך להתבייש בזה.</p>
+<p>אבל מה שנראה לנו כרגע כעובדה הוא הרבה פעמים לא עובדה – אלא גישה, פרשנות שמגיעה מכל מיני מקומות: מהניסיון שלנו, מהעייפות, ממה שאמרו בחדר המורים. ואפשר לגשת לאותו דבר בדרך שונה.</p>
+<p class="bold-para">רפלקציה היא להסתכל על עצמי מבחוץ, ולשאול אם המבט הראשון שלי הוא המבט היחיד.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: פרדיגמה: המשקפיים שאנחנו שוכחים שעל האף ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">פרדיגמה: המשקפיים שאנחנו שוכחים שעל האף</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמעט לכל אחד קרה: אתה מספר על התנסות מסוימת, מסביר אותה כך וכך, ופתאום חבר אומר: "כן, אבל אפשר לראות את זה גם אחרת". הוא מביא את אותן עובדות בדיוק – ואתה אומר לעצמך: "וואו, באמת".</p>
+<p>לפעמים אנחנו לא רוצים לשמוע את זה. אנחנו תקועים בחשיבה מסוימת, בפרדיגמה – דרך קבועה להסתכל על העולם. הדרך לצאת ממנה היא לשאול שאלות ולהטיל ספק בהנחה הראשונית. ילד שמפריע, קבוצה שעושה עליך "קטע" – ואחרי זה אתה מבין שיש משהו מאחור. תמיד יש צדדים נוספים.</p>
+<div class="honey-box">🍯 הפירוש שלי הוא פירוש אחד. לא הפירוש.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: כמו מקרא עם מפרשים ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כמו מקרא עם מפרשים</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שלומד חומש עם רש"י מכיר את התחושה: "וואו, לא חשבתי בכלל לכיוון הזה". ואז פותחים פרשן אחר, ושוב: "איך אפשר בכלל לחשוב כך?" על אותה פרשה, על אותו פסוק, על אותה סיטואציה – כמה הבנות שונות, וכולן מאירות משהו.</p>
+<p>זו גם הדרך היהודית לחשוב: לא להסתפק בקריאה אחת. ומי שמתרגל לזה בלימוד, יכול להביא את אותו הרגל לכיתה.</p>
+<p class="bold-para">להיות מורה ומנהיג פירושו להיות בעל ראש גדול – לדעת שלכל דבר יש היבטים נוספים.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: הכיתה ה&quot;מופרעת&quot; שהתחלפה ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">הכיתה ה&quot;מופרעת&quot; שהתחלפה</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מורה של כיתה מורכבת – חלק גדול מהילדים צריכים טיפול תרופתי ולא תמיד מקבלים אותו – סיפר שמתחילת השנה הסתכל עליהם כעל "חבורה של מופרעים". וזה לא היה רק המבט שלו: כך דיברו עליהם כל אנשי הצוות.</p>
+<p>ואז הגיעה השתלמות בית ספרית שהציעה פשוט להסתכל אחרת: מה אנחנו כן יכולים לראות בילדים האלה? תוך שבוע-שבועיים הכול התחיל להשתנות. גם התוצאות בשטח נראו אחרת.</p>
+<p>הילדים לא התחלפו. המבט התחלף – ובעקבותיו גם הילדים.</p>
+<div class="honey-box">🍯 לפעמים הדבר הכי חשוב שעושה בית ספר הוא להוציא את המורה מהמבט הסטטי שהוא רגיל אליו.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: לשאול את הכיתה עצמה ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">לשאול את הכיתה עצמה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמשהו לא עובד, טבעי לחפש את התשובה בספרים או אצל עמיתים. אבל יש מקור שרוב המורים שוכחים: הילדים עצמם.</p>
+<p>אפשר לעצור ולשאול: מה קורה איתכם? מה מפריע לכם? מה הייתם רוצים שיקרה? מה חסר לכם? איך אתם חווים את מה שקורה כאן – מה טוב ומה רע? ילדים יגידו, לפעמים בכנות מפתיעה.</p>
+<p>וחשוב לזכור: הכיתה היא מכלול, אבל המכלול עשוי מפרטים. מי שמבין את הפרטים – כל ילד והסיפור שלו – מבין גם את הכיתה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: אין מי שכל האמת אצלו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🌱</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הענווה של מי שרוצה ללמוד</h2></div></div>
+
+<article class="story-card" id="story-11" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">אין מי שכל האמת אצלו</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נקודת המוצא של כל קבוצת למידה טובה: אין כאן אחד שכל האמת אצלו. גם מי שמנחה ומלמד, עם ניסיון בהוראה ובהדרכה, אינו יודע מה זה לנהל פנימייה של מאה בנות, או לעמוד מול כיתה של בנים בלבד. כל אחד מביא עולם שלם של ניסיון שאין לאחרים.</p>
+<p>לכן כדאי לא לעבור שבועיים-שלושה בלי להתייעץ עם מישהו: לבקש משוב, לשמוע מה רואים מבחוץ. זו לא חולשה – זה כלי עבודה.</p>
+<p class="bold-para">אתם לומדים ממני, ואני לומד מכם.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: למה לימוד דורש צניעות ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה לימוד דורש צניעות</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שחושב שהכול אצלו – אינו פנוי לפתוח את האוזניים ולהקשיב, ולכן הוא מפסיד את כל מה שהיה יכול ללמוד. כדי ללמוד, אני חייב להניח בצניעות שאין לי את כל הידע, ושההתנסות שלי מוגבלת.</p>
+<p>זה נכון גם מול ילד. מורה ותיק עלול לחשוב שכבר ראה הכול. אבל אצל בני אדם תמיד יש הפתעות: ילד יכול להגיד משהו שלא חשבתם עליו מעולם.</p>
+<div class="honey-box">🍯 שווה לומר את זה גם לילדים עצמם: מי שרוצה ללמוד, צריך קודם לפנות מקום.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: שאלה אחת ששינתה ילד ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">👁️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">אתה קיים: מבט, שם ואמפתיה</h2></div></div>
+<p class="chapter-intro">הדבר הקטן ביותר שמורה יכול לתת – ואולי החשוב ביותר.</p>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">שאלה אחת ששינתה ילד</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי סימולציה שבה תרגלו לבוא באמפתיה ולשאול שאלות, ניסה מורה את זה מול כיתה שהיה לו קשה איתה. הוא ניגש לאחד הילדים ופשוט שאל אותו שאלה אמיתית, מתעניינת. והילד השתנה מול עיניו: ענה, היה איתו, השתתף.</p>
+<p>למה? כי הוא הרגיש שהמורה איתו. כשאני מתעניין במישהו ושואל אותו – זה סימן שהוא חשוב לי. וילד שמרגיש חשוב מתנהג כמו מי שחשוב.</p>
+<p class="bold-para">אמפתיה היא לא טכניקה להשקטת כיתה. היא הודעה: אתה חשוב.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: להסתכל בעיניים ולקרוא בשם ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">להסתכל בעיניים ולקרוא בשם</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשעומדים מול כיתה רואים "כיתה" – גוש אחד שתופס המון מקום. מדברים אל הכיתה, אבל אף ילד לא מרגיש שמדברים אליו. לא תמיד אפשר אחרת, כשמלמדים הרבה מאוד ילדים, ובכל זאת: להסתכל לילד בעיניים ולקרוא לו בשם עושה משהו שהדיבור הכללי אינו עושה.</p>
+<p>גם קרבה פיזית קטנה – יד על הכתף, במקום ובאופן שמותר ומתאים – יכולה לעשות לילד את היום, בלי שתדעו בכלל.</p>
+<p>שאלה טובה לבדוק את עצמכם: כמה פעמים מתחילת השנה קראתי בשמו לכל אחד מהילדים שלי? יש כאלה שדואגים שתקראו להם. ויש כאלה שלא, ודווקא הם צריכים את זה.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: דקה אחת כל שבועיים ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">דקה אחת כל שבועיים</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מנהל פנימייה של יותר ממאה בנות – רובן עולות מאתיופיה ומבני מנשה מהודו – מצא דרך מעשית לפגוש כל אחת. כבר כשהתחיל לעבוד קיבל על עצמו שהוא, ורק הוא, מחלק לבנות את דמי הכיס ואת כרטיסי הנסיעה. כך הוא יודע איפה כל אחת גרה, מה המרחק, מה הצרכים בבית.</p>
+<p>כל בת יודעת שפעם בשבועיים יש דקה אחת שבה היא נכנסת אליו לחתום ולקבל. דקה קצרה – אבל אם יש משהו, יש סיכוי טוב שהוא יישמע. הוא גם מבקש מהמורות לספר לו קודם על האירועים החיוביים, כדי שיוכל לשבח, ורק אחר כך על השליליים.</p>
+<div class="honey-box">🍯 לא צריך שעה עם כל ילד. צריך מנגנון קבוע שמבטיח שאף אחד לא נשכח.</div>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: תעודה עם השם שלי ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">תעודה עם השם שלי</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בסרט אמריקאי על נער ממשפחה קשה שאומץ, ביקש הנער מאמו המאמצת שתעזור לו להוציא רישיון נהיגה. למה? "כי אז סוף סוף תהיה לי תעודה עם השם שלי עליה".</p>
+<p>כשבני אדם רוצים למחוק אדם – הם לוקחים לו את השם. בתקופת העבדות באמריקה נלקחו מאנשים השם, התאריך, ההורים, המסורת – כל מה שנקרא זהות. והכיוון ההפוך הוא מה שאנחנו רוצים לתת: להגיד לאדם "אתה קיים".</p>
+<p>זה נכון גם למנהלים: מספר המורים קטן ממספר התלמידים, ומנהל שזוכר את שמות המורים שלו נותן להם בדיוק את אותה הרגשה.</p>
+<p class="bold-para">שם הוא הדרך הפשוטה ביותר להגיד לאדם: אתה קיים.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: הפלאפון בלילה: הפוך על הפוך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">📝</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">רשומות מהשטח: ארבעה סיפורים ומה לומדים מהם</h2></div></div>
+<p class="chapter-intro">כך נראות רשומות אמיתיות – ואיך שאלה אחת נוספת הופכת סיפור לתובנה.</p>
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הפלאפון בלילה: הפוך על הפוך</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בשנה שעברה, אחרי פורים, בימי המלחמה מול איראן, הצליחה פנימייה לקבל אישור מיוחד להחזיר את הבנות – מחשש שבבתים לא תהיה אווירה של לימוד. אבל בנות רבות לא רצו לחזור: בבית היה חופש, ולזומים הן לא התחברו. נשלחו הסעות לאזורי המגורים, והן חזרו כמעט ריקות. רק כשלושים בנות הגיעו, מבואסות מהשינה במקלטים.</p>
+<p>אז אמר להן המנהל, כמעט בבדיחה: "כל אחת שמצליחה להחזיר לי בת לפנימייה – מקבלת לישון עם הפלאפון בלילה". בפנימייה שבה זה עניין רציני, זה עבד מעל לכל ציפייה: בתוך יומיים התמלאה הפנימייה, ובסוף השבוע היו בה כמעט מאה בנות.</p>
+<p>המסקנה: לפעמים צריך לחשוב מחוץ לקופסה – להציע משהו שאינו קשור ללימודים כדי להשיג דווקא תוצאה לימודית. ילד רגיל לשמוע איומים וציונים; כשבאים אליו מכיוון אחר לגמרי, זה מה שיכול לקנות אותו.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: כיתה רועשת שלומדת ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">כיתה רועשת שלומדת</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מורה לכיתה ו' כתב: "כמה שלמדתי וניסיתי – לא הצלחתי להשליט משמעת". הוא קנה קורס, לקח שיעורים, ביקש עזרה. אחר כך הגיעו לכיתה מחשבים ניידים, והילדים כל כך אהבו את החידות ואת משחקי הלמידה, שקרה דבר מוזר: משמעת אין, אבל אהבה יש. יש רעש, קמים, מדברים – וכולם רוצים לענות, כי כשעונים כולם רואים את זה על המסך. ובסוף השיעור כמעט כל הכיתה יודעת את החומר.</p>
+<p>כאן נכנסת השאלה הרפלקטיבית: הבלגן מפריע לי באופן אישי, או מפריע למהלך הלמידה? אם יש התקדמות, עניין ומוטיבציה – אולי זה פשוט שיעור בווליום אחר.</p>
+<p>בשורה התחתונה כתב המורה: "חיפשתי משמעת ומצאתי אוצר". בלי הבעיה הוא לא היה מגיע ללמוד איך עובדים עם מחשבים בכיתה כך שכולם משתתפים. ועכשיו יש לו משימה חדשה: להסביר למנהלים שרגילים לשקט שגם ווליום גבוה יכול להיות למידה.</p>
+<div class="honey-box">🍯 מה שנראה ברגע הראשון כקטסטרופה, יכול להתברר כפתח לדרך חדשה.</div>
+</div><div class="story-next"><a href="#story-19">הקטע הבא: הילדה שכיסתה את ראשה ←</a></div>
+</article>
+<article class="story-card" id="story-19" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הילדה שכיסתה את ראשה</h3><button class="copy-link" type="button" data-id="story-19">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בפנימייה הגיעו שתי תלמידות חדשות לכיתה ז'. אחת קיללה את השנייה בגסות, והשנייה היכתה אותה. המנהל קרא לילדה שהיכתה ושאל אותה, בפנים כועסות ובקול שקט ונוקב, אם היא חושבת שמותר לה להתנהג באלימות. תגובתה הפתיעה אותו: מבט מבוהל, והיא מיד כיסתה את ראשה בידיה – כמו מי שמתגוננת ממכה שהיא עומדת לחטוף.</p>
+<p>באותו רגע הבין שאלימות היא חלק מהחיים שהיא מכירה. אצלה: הרבצת, סיפרו להורים, חטפת – ונגמר. אם יגיב בכעס, רק יאשר לה שבאלימות מטפלים באלימות. הוא שינה כיוון: עבר מכעס לדיבור, והסביר לה שאם קיללו אותה – תבוא ותספר, והוא יטפל. אבל מי שמרים יד ראשון, ידו על התחתונה. זה לא שווה.</p>
+<p>אחרי עשר דקות של שיחה ועוד שתיים לניגוב דמעות, ביקשה הילדה לקרוא לחברתה כדי להתנצל. וכשנכנסה השנייה, עוד לפני שדיברו, אמרה בעצמה שהיא מבינה שטעתה: שתי בנות ותיקות כבר דיברו איתה והסבירו לה. בנות שהיה להן פעם עבר של אלימות – והן שהעבירו את המסר הלאה.</p>
+<p class="bold-para">התגובה של הילד היא חלון לחיים שלו. מי שרואה את החלון, יכול לשנות את התגובה שלו עצמו.</p>
+</div><div class="story-next"><a href="#story-20">הקטע הבא: עונש בבית, ומה מעבר לו ←</a></div>
+</article>
+<article class="story-card" id="story-20" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">עונש בבית, ומה מעבר לו</h3><button class="copy-link" type="button" data-id="story-20">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מאבטח בבית ספר שמע שני אחים, שיצאו מוקדם בהסכם קבוע עם בית הספר, מדברים ביניהם בדאגה: "נקבל עונש בבית". כל פעם שהם עושים בלגן ומוציאים אותם – מחכה להם עונש. גם ילדים קטנים יודעים בדיוק מה מחכה להם, וזה משפיע על כל מה שהם עושים בכיתה.</p>
+<p>זו שאלה גדולה שכל מורה צריך לשאול: איך לא להפוך לעוד מישהו שכל מה שהוא יודע לעשות זה להעניש? יש ילדים שכל חייהם עונשים, ולפעמים גם מכות. אם גם בבית הספר הם יפגשו רק את זה, לא נלמד אותם שום דבר חדש.</p>
+<div class="honey-box">🍯 לפני שמענישים, כדאי לשאול: מה הילד הזה כבר קיבל היום, ומה הוא עוד לא קיבל מאף אחד?</div>
+</div><div class="story-next"><a href="#story-21">הקטע הבא: יום חיסונים ושיעור על גבורה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🧩</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">גמישות ותוכנית ב</h2></div></div>
+
+<article class="story-card" id="story-21" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">יום חיסונים ושיעור על גבורה</h3><button class="copy-link" type="button" data-id="story-21">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סטודנט להוראה הגיע לבית הספר בבוקר כרגיל, והמורה המאמנת הודיעה לו: "היום יום חיסונים" – יום שבו כל בית הספר משתבש. לשעה שאחרי החיסונים לא היה שום תכנון. הוא הציע לאלתר שיעור לחנוכה ולקחת את הכיתה, והיא שמחה.</p>
+<p>הוא בנה את השיעור מהסיפור של חנוכה אל המשנה:</p>
+<blockquote>בֶּן זוֹמָא אוֹמֵר... אֵיזֶהוּ גִבּוֹר, הַכּוֹבֵשׁ אֶת יִצְרוֹ (אבות ד, א)</blockquote>
+<p>ומשם אל גיבור של ימינו – רועי קליין, הקצין שזינק על רימון כדי להציל את חייליו. באמצע הסיפור ראה שהסייעת שבכיתה מתרגשת, ואז היא אמרה: "רועי קליין היה הקצין של אח שלי". מאותו רגע כל הכיתה הייתה בתוך השיעור.</p>
+<p>הסוף התחבר לחיים של הילדים עצמם: מה זה גבורה היום, בקבוצת הוואטסאפ הכיתתית? לספור עד עשר, לא להגיב על כל דבר, לא להיגרר אחרי כל אחד.</p>
+</div><div class="story-next"><a href="#story-22">הקטע הבא: מה לומדים מאלתור ←</a></div>
+</article>
+<article class="story-card" id="story-22" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">מה לומדים מאלתור</h3><button class="copy-link" type="button" data-id="story-22">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תחילת אותו שיעור הייתה קשה: היה קשה להושיב את הילדים, והסייעת, שניסתה לעזור, רק הוסיפה רעש. הוא ביקש ממנה בנימוס לתת לו להסתדר לבד – ובפעם הראשונה הרגיש כמי שעומד מול כיתה בעצמו. הוא הרים את הקול רק כדי לעצור רגע את כולם, ומשם השיעור זרם.</p>
+<p>מה הוא למד? קודם כל, שהוא בא לעזור למורה. ושני – שכדאי להכין תוכניות מגירה. הוא אמר למורה: "תני לי מראש נושאים מהחומר, למשל שמואל ב' בתנ"ך, ואני אדע להעביר שיעור בכל רגע".</p>
+<p class="bold-para">גמישות ויצירתיות הן תכונות שאפשר ללמוד. ומי שאין לו כישרון לאלתר – צריך תוכנית ב מוכנה מראש.</p>
+</div><div class="story-next"><a href="#story-23">הקטע הבא: אין שתי כיתות זהות ←</a></div>
+</article>
+<article class="story-card" id="story-23" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אין שתי כיתות זהות</h3><button class="copy-link" type="button" data-id="story-23">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שמאלתר בקלות – מצוין. אבל מי שנתקע כשהתוכנית משתבשת, עלול לשקוע בתסכול. לשניהם התשובה זהה: תוכנית ב היא תמיד רצויה.</p>
+<p>וחשוב לקחת בחשבון: מה שעבד בכיתה אחת, יכול שלא לעבוד בכיתה אחרת. מה שהצליח בשעה הראשונה, לא בהכרח יצליח בשעה השישית. חינוך הוא מרוץ ארוך שאין בו שני ימים זהים, ויהיו בו הרבה קשיים.</p>
+<p>בדיוק בשביל זה יש יומן: כדי שכל אירוע, גם זה שלא הצליח, יהפוך לשיעור – ולא רק לזיכרון.</p>
+<div class="honey-box">🍯 כל רשומה ביומן היא תוכנית ב לפעם הבאה.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
