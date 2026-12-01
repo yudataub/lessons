@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✂️ ראשֶׁך או ראשְׁך: נקודה אחת בין חיים למוות</title>
+<meta name="description" content="מה הסתתר מאחורי המילים הזהות שאמר יוסף לשר המשקים ולשר האופים, מהי &quot;צורת הפסק&quot; בתנ&quot;ך, ואיך כותבים פרק בעבודה סמינריונית שמוביל את הקורא בקו מחשבה אחד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · הרב יהודה טאוב · 01.12.2026 🍯</div>
+  <h1 class="hero-title">✂️ ראשֶׁך או ראשְׁך: נקודה אחת בין חיים למוות</h1>
+  <p class="hero-subtitle">מה הסתתר מאחורי המילים הזהות שאמר יוסף לשר המשקים ולשר האופים, מהי &quot;צורת הפסק&quot; בתנ&quot;ך, ואיך כותבים פרק בעבודה סמינריונית שמוביל את הקורא בקו מחשבה אחד.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 4 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-8 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/kN1uizJk7Lc" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🍷 שני שרים, אותן מילים</a><ul class="toc-stories"><li><a href="#story-1">החלום של שר האופים</a></li><li><a href="#story-2">יוסף בוחר באותן מילים</a></li><li><a href="#story-3">&quot;נשיאת ראש&quot; בשני מובנים</a></li><li><a href="#story-4">וגם בניקוד יש רמז</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">⏸️ צורת הפסק: הרצאה של דקה</a><ul class="toc-stories"><li><a href="#story-5">מתי מילה &quot;נחה&quot;</a></li><li><a href="#story-6">שני דברים שקורים למילה</a></li><li><a href="#story-7">&quot;אנכי עשו בכרך&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🎵 שיר על שר המשקים ושר האופים</a><ul class="toc-stories"><li><a href="#story-8">השיר</a></li><li><a href="#story-9">למה שיר?</a></li><li><a href="#story-10">אל תתקנו ילד שקרא &quot;בהמתך&quot;</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">✍️ איך כותבים פרק בעבודה סמינריונית</a><ul class="toc-stories"><li><a href="#story-11">לוח הזמנים: פרק ראשון לפני סוף חנוכה</a></li><li><a href="#story-12">כתיבה &quot;על פי כל הכללים&quot;</a></li><li><a href="#story-13">לא &quot;וכן כתוב, וכן כתוב&quot;</a></li><li><a href="#story-14">&quot;נמצאנו למדים&quot;: איך נראה דף טוב</a></li><li><a href="#story-15">ראשון ראשון ואחרון אחרון</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🍷</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">שני שרים, אותן מילים</h2></div></div>
+<p class="chapter-intro">בבית הסוהר במצרים יושבים שני שרים של פרעה, וכל אחד מהם חלם חלום. יוסף פותר לשניהם - ובוחר לפתוח את שני הפתרונות באותן מילים בדיוק.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">החלום של שר האופים</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שר המשקים סיפר את חלומו ושמע בשורה טובה. שר האופים ראה שהפתרון טוב, והתעודד לספר גם הוא:</p>
+<blockquote>"אף אני בחלומי והנה שלשה סלי חרי על ראשי. ובסל העליון מכל מאכל פרעה מעשה אפה, והעוף אכל אתם מן הסל מעל ראשי" (בראשית מ, טז-יז)</blockquote>
+<p>הוא מחכה לשמוע את מה ששמע חברו: בעוד שלושה ימים תחזור לגדולתך. גם בחלום שלו יש מספר שלוש, גם אצלו יש דבר שהוא מגיש לפרעה. נדמה לו שהכול דומה. אבל הקורא כבר מרגיש שמשהו כאן שונה: בחלום של שר המשקים הוא עצמו נותן את הכוס ביד פרעה, ובחלום של שר האופים העוף אוכל את הלחם מעל ראשו, ופרעה לא נוגע בו בכלל.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: יוסף בוחר באותן מילים ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">יוסף בוחר באותן מילים</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עכשיו נשים את שני הפתרונות זה מול זה. לשר המשקים אמר יוסף:</p>
+<blockquote>"בעוד שלשת ימים ישא פרעה את ראשך והשיבך על כנך, ונתת כוס פרעה בידו כמשפט הראשון אשר היית משקהו" (בראשית מ, יג)</blockquote>
+<p>ולשר האופים הוא אומר:</p>
+<blockquote>"בעוד שלשת ימים ישא פרעה את ראשך מעליך ותלה אותך על עץ, ואכל העוף את בשרך מעליך" (בראשית מ, יט)</blockquote>
+<p>אותה פתיחה בדיוק: "בעוד שלשת ימים ישא פרעה את ראשך". אפשר לדמיין את שר האופים שומע את חצי המשפט הראשון ופניו מאירות - הנה, גם אני חוזר! ורק אז מגיעה המילה "מעליך", והכול מתהפך.</p>
+<p class="bold-para">אותן מילים בדיוק - ושני גורלות הפוכים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: &quot;נשיאת ראש&quot; בשני מובנים ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">&quot;נשיאת ראש&quot; בשני מובנים</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>"ישא את ראשך" יכול להתפרש בשתי דרכים. אחת - להרים את הראש, לפקוד ולמנות מחדש, כמו "שאו את ראש כל עדת בני ישראל". השנייה - להסיר את הראש מעל הגוף.</p>
+<p>השד"ל על הפסוק כותב בדיוק את זה:</p>
+<blockquote>"רצה להתחיל באותו לשון עצמו שאמר לשר המשקים, ואח"כ הוסיף מלת מעליך, להורות שאין הכוונה ענין פקידה אלא ענין הריגה"</blockquote>
+<p>יוסף בונה את המשפט כך שהמילה האחרונה משנה את הכול. מי שקורא את הפסוקים לאט שומע כאן כמעט נימה של אירוניה: אותו לשון, אותו מבנה, ורק תוספת קטנה אחת שמכריעה בין חיים למוות.</p>
+<div class="honey-box">🍯 מילה אחת בסוף משפט יכולה להפוך את כל משמעותו - לכן כדאי תמיד להקשיב עד הסוף לפני ששמחים, ולפני שנבהלים.</div>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: וגם בניקוד יש רמז ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">וגם בניקוד יש רמז</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מי שמסתכל בניקוד של שני הפסוקים מגלה הבדל נוסף, זעיר: אצל שר המשקים כתוב "את ראשֶׁך" - בסגול, ואצל שר האופים "את ראשְׁך" - בשווא.</p>
+<p>הצורה הראשונה נראית כמו מה שקוראים לו "צורת הפסק" - צורה שבדרך כלל מופיעה רק כשהפסוק עוצר. כאילו הקריאה נחה על המילה "ראשך", והמשפט שלם ומסתיים בטוב: ראשך יורם. אצל שר האופים אין מנוחה: "ראשְׁך" ממהר הלאה אל ה"מעליך" המר.</p>
+<p class="bold-para">הבדל קטן מאוד בעין - ועולם שלם במשמעות.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: מתי מילה &quot;נחה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">⏸️</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">צורת הפסק: הרצאה של דקה</h2></div></div>
+<p class="chapter-intro">כדי להבין את הרמז שבניקוד צריך להכיר תופעה מוכרת לכל קורא בתורה: איך מילה משנה את צורתה כשהפסוק עוצר עליה.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מתי מילה &quot;נחה&quot;</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתנ"ך יש טעמי מקרא, וחלקם מפסיקים - הם עוצרים את הקריאה. החזקים שבהם הם האתנחתא, שמחלקת את הפסוק לשני חצאים, והסוף פסוק, שחותם אותו. מילה שעומדת במקום כזה נקראת "מילה בהפסק", ולעיתים קרובות היא מקבלת צורה אחרת מזו שהיא מקבלת באמצע המשפט.</p>
+<p>אפשר לחשוב על זה כמו על אדם שהולך מהר ואז נעצר ונושם: הקול מתארך, הצליל משתנה. גם המילה, כשהיא עומדת בסוף, "נחה" ונשמעת אחרת.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: שני דברים שקורים למילה ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">שני דברים שקורים למילה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בצורת הפסק קורים בדרך כלל שני שינויים:</p>
+<ul class="story-list"><li><strong>התנועה משתנה</strong> - שווא או תנועה קטנה הופכים לתנועה מלאה יותר, לרוב סגול או קמץ.</li><li><strong>הטעם זז</strong> - מילה שבדרך כלל מוטעמת בסופה (מלרע) מוטעמת בהפסק לפני הסוף (מלעיל).</li></ul>
+<p>כך "בִּנְךָ" נעשה בהפסק "בְּנֶךָ", "בֵּיתְךָ" נעשה "בֵּיתֶךָ", "בְּהֶמְתְּךָ" נעשה "בְּהֶמְתֶּךָ", "אֲמָתְךָ" נעשה "אֲמָתֶךָ". המשמעות לא משתנה כלל - הבן הוא אותו בן, הבית הוא אותו בית. רק המנגינה של המילה מתרחבת.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: &quot;אנכי עשו בכרך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אנכי עשו בכרך&quot;</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דוגמה יפה נמצאת בדברי יעקב כשהוא נכנס אל יצחק אביו:</p>
+<blockquote>"ויאמר יעקב אל אביו אנכי עשו בכרך" (בראשית כז, יט)</blockquote>
+<p>המילה "בכורך" עומדת כאן באתנחתא, ולכן היא נקראת "בְּכֹרֶךָ" ולא "בְּכֹרְךָ". זו צורת הפסק במלוא יופייה: הסגול במקום השווא, והטעם שעבר אחורה.</p>
+<p>מי שמתרגל לשים לב לתופעה מתחיל לראות אותה בכל מקום - בכל אתנחתא ובכל סוף פסוק. ומכאן אפשר לחזור ליוסף: ה"ראשֶׁך" שנאמר לשר המשקים נשמע כמו מילה שנחה, משפט שהגיע אל מנוחתו.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: השיר ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🎵</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">שיר על שר המשקים ושר האופים</h2></div></div>
+<p class="chapter-intro">כללי דקדוק נזכרים הכי טוב כשהם מתנגנים. הנה שיר קטן שמספר את הסיפור כולו דרך הנקודה האחת.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">השיר</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<blockquote>שניים הם החשובים, חטאו,</blockquote>
+<blockquote>עוו באדונם ולדין יחדיו באו,</blockquote>
+<blockquote>והוא חרץ דינם.</blockquote>
+<blockquote>שמע הראשון "ישא ראשֶׁך" -</blockquote>
+<blockquote>שמח, הבין וגם נרגע:</blockquote>
+<blockquote>אף שזו צורת הפסק,</blockquote>
+<blockquote>בי הוא לא יפגע.</blockquote>
+<blockquote>שמע השני "את ראשְׁך",</blockquote>
+<blockquote>חשב שגם לו הטוב קרוב,</blockquote>
+<blockquote>אך לא הבין את הבדיחה:</blockquote>
+<blockquote>לא הייתה זו צורת הפסק.</blockquote>
+<blockquote>המלך בדינו החמיר,</blockquote>
+<blockquote>את ראשו מעליו נשאו</blockquote>
+<blockquote>ותלוהו בחוצות העיר.</blockquote>
+<blockquote>על כן אומר לכם, רעיי,</blockquote>
+<blockquote>עמדו ושמעו הסוד:</blockquote>
+<blockquote>בין שר משקים לשר אופים</blockquote>
+<blockquote>הבדל קטן מאוד.</blockquote>
+<blockquote>"ישא פרעה ראשֶׁך" - טוב משמע,</blockquote>
+<blockquote>שלעבודתך תחזור;</blockquote>
+<blockquote>אך אצל שר האופים - חבל,</blockquote>
+<blockquote>שבשווא נמצאה הצרה.</blockquote>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: למה שיר? ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">למה שיר?</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כלל דקדוקי יבש נשכח אחרי שבוע. סיפור עם חרוז, עם דמויות ועם קצת הומור - נשאר לשנים. מי ששר פעם את השיר הזה לא ישכח מהי צורת הפסק: הוא יזכור את שר המשקים ששמע סגול ונרגע, ואת שר האופים ששמע שווא ולא הבין מה מחכה לו.</p>
+<p>זו גם דרך יפה ללמד ילדים ובוגרים כאחד: לקחת פרט טכני מתוך התורה, ולמצוא בו סיפור. התורה מלאה ברמזים כאלה, ומי שמחפש אותם בשמחה מגלה שגם נקודה קטנה מתחת לאות מדברת.</p>
+<div class="honey-box">🍯 מה שנלמד בשמחה ובחיוך נשאר בלב - לא פחות ממה שנלמד ברצינות גמורה.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: אל תתקנו ילד שקרא &quot;בהמתך&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">אל תתקנו ילד שקרא &quot;בהמתך&quot;</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומכאן הוראה מעשית חשובה מאוד: צורת הפסק <strong>אינה משנה את המשמעות</strong>. ילד או בעל קורא שקרא "בְּהֶמְתֶּךָ" במקום "בְּהֶמְתְּךָ", או להפך - לא שינה את התוכן. הבהמה היא אותה בהמה.</p>
+<p>לכן אין להחזיר ילד שקרא כך. ילד שעומד לפני הציבור וקורא בתורה או בהפטרה עושה דבר גדול; עצירה ותיקון על דבר שאינו משנה דבר רק מביישים אותו ומכבים את השמחה שלו בתורה. ואם כך לגבי ילדים - קל וחומר לגבי מבוגרים.</p>
+<p class="bold-para">מי שמתקן בלי צורך פוגע בכבודו של הקורא, ולא מוסיף כלום לכבוד התורה.</p>
+<p>תיקון שייך רק למקום שבו המשמעות משתנה. בכל השאר - לחייך, להקשיב, ולתת לקורא לגמור בשמחה.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: לוח הזמנים: פרק ראשון לפני סוף חנוכה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">✍️</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">איך כותבים פרק בעבודה סמינריונית</h2></div></div>
+<p class="chapter-intro">מן הדקדוק אל הכתיבה: עבודה סמינריונית בתורה שבעל פה היא לא אוסף ציטוטים, אלא קו מחשבה אחד שמוביל את הקורא מן השאלה אל המסקנה.</p>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לוח הזמנים: פרק ראשון לפני סוף חנוכה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>סמסטר עובר מהר יותר משנדמה. אחרי חנוכה נכנסים לישורת האחרונה של הסמסטר הראשון, ובסוף הסמסטר השני מגישים את העבודה כולה. מי שמחכה לסוף - ימצא את עצמו כותב הכול בלחץ.</p>
+<p>לכן המטרה הקרובה ברורה: בשבועיים הקרובים, עד סוף חנוכה, לכתוב פרק אחד, או לפחות חלק מפרק, כבר בצורתו הסופית. לא צריך הרבה. שניים-שלושה עמודים כתובים כראוי הם מעל ומעבר.</p>
+<div class="honey-box">🍯 שני עמודים טובים שנכתבו עכשיו שווים יותר מעשרים עמודים של חומר גולמי שמחכה לסוף השנה.</div>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: כתיבה &quot;על פי כל הכללים&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">כתיבה &quot;על פי כל הכללים&quot;</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כבר מהעמוד הראשון כדאי לכתוב בדיוק כמו בעבודה הגמורה, ולא לדחות את העיצוב לסוף. הכללים הם כללים טכניים פשוטים, אבל מי שמתרגל אותם מההתחלה חוסך לעצמו עבודה רבה:</p>
+<ul class="story-list"><li>מרווח בין השורות ושוליים כנדרש</li><li>הערות שוליים כתובות בצורה מסודרת ואחידה</li><li>ציטוט מדויק, עם מראה מקום מלא לכל מקור</li></ul>
+<p>מי שכותב כך מהיום הראשון - כשיגיע לסוף, העבודה כבר תיראה כמו עבודה.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: לא &quot;וכן כתוב, וכן כתוב&quot; ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לא &quot;וכן כתוב, וכן כתוב&quot;</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הטעות הנפוצה ביותר בעבודה סמינריונית היא לחשוב שאיסוף חומר הוא כתיבה. אדם מוצא מקור, ועוד מקור, ועוד מקור, ומעתיק אותם לדף אחד אחרי השני: "וכן כתוב בספר פלוני, וכן כתוב בספר אלמוני". הדף מתמלא - אבל עבודה אין כאן.</p>
+<p>בשלב הראשון באמת אוספים חומרים. אבל כל החוכמה היא לדעת מה עיקר ומה טפל, לדלות מתוך הכול את הנקודות החשובות. זה מה שמכונה "סקירת ספרות": לא רשימה של כל מה שנכתב, אלא מפה שמראה לקורא את הגישות המרכזיות ואת היחס ביניהן.</p>
+<p class="bold-para">לא תפקידך לצטט את כל הספרים. תפקידך להראות לקורא מה הם אומרים, ובמה הם נחלקים.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: &quot;נמצאנו למדים&quot;: איך נראה דף טוב ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">&quot;נמצאנו למדים&quot;: איך נראה דף טוב</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>דף טוב בעבודה נשמע אחרת. במקום רשימת ציטוטים, הוא מסכם ומארגן. למשל (דוגמאות להמחשה בלבד):</p>
+<blockquote>"נמצאנו למדים שיש מחלוקת עקרונית בין חכמי ארץ ישראל בירושלמי לבין חכמי בבל בבבלי. המחלוקת היא בשאלה כך וכך: לדעת הבבלי - כך, ולדעת הירושלמי - כך."</blockquote>
+<p>או:</p>
+<blockquote>"נמצאנו למדים שיש שתי גישות עיקריות בביאור הסוגיה. גישה אחת מבארת אותה כך וכך. לעומתה, גישה אחרת שמה את הדגש על..."</blockquote>
+<p>או בנושא הלכתי: יש מחלוקת עקרונית האם יאוש נובע מדין הפקר, או שהוא פועל בדרך אחרת. הכותב לא מעתיק - הוא מגדיר את השאלה, מציג את הצדדים, ומראה במה הם נחלקים.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: ראשון ראשון ואחרון אחרון ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ראשון ראשון ואחרון אחרון</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עבודה טובה היא קו מחשבה רציף שמוביל את הקורא. הדברים צריכים להיות נהירים ומסודרים, כך שקורא שאינו מכיר את הנושא יבין לאן הוא הולך ולמה.</p>
+<p>הכלל הפשוט ביותר: אם הצבת בפתח העבודה שלוש שאלות שבהן תדון - דון בהן לפי הסדר. על ראשון ראשון ועל אחרון אחרון. פרק לכל שאלה, ובכל פרק: מה השאלה, מה הגישות, ומה נמצאנו למדים.</p>
+<p>כך נראית גם עבודה משותפת טובה: כל אחד מהשותפים יודע לומר בכל רגע מה הנושא, מה השאלות, ואיפה העבודה עומדת. מי שיכול לומר את שלושת הדברים האלה בשני משפטים - כבר נמצא בדרך הנכונה.</p>
+<div class="honey-box">🍯 לפני שכותבים פסקה, לשאול: על איזו מהשאלות שלי היא עונה? אם אין תשובה - היא כנראה לא שייכת לכאן.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
