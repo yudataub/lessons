@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🙏 ידיים בתפילה: האם הידיים המשולבות הן מנהג נוצרי?</title>
+<meta name="description" content="בירור קצר וברור: מה עושים בידיים ובעיניים בזמן התפילה, מה באמת נמצא במקורות שלנו, ואיזו תמונה של אדם מתפלל אפשר לצייר בלב שלם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 14.12.2026 🍯</div>
+  <h1 class="hero-title">🙏 ידיים בתפילה: האם הידיים המשולבות הן מנהג נוצרי?</h1>
+  <p class="hero-subtitle">בירור קצר וברור: מה עושים בידיים ובעיניים בזמן התפילה, מה באמת נמצא במקורות שלנו, ואיזו תמונה של אדם מתפלל אפשר לצייר בלב שלם.</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 6 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-7 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/ldmWtgdlYrE" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🖼️ השאלה: תמונה של אדם מתפלל</a><ul class="toc-stories"><li><a href="#story-1">התנוחה שכולם מכירים</a></li><li><a href="#story-2">שתי שאלות ולא אחת</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">👀 עיניים אל השמיים: שלנו מאז ומעולם</a><ul class="toc-stories"><li><a href="#story-3">&quot;אל א-ל בשמים&quot;</a></li><li><a href="#story-4">עיניו למטה ולבו למעלה</a></li><li><a href="#story-5">המסקנה על העיניים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🤲 פריסת כפיים: איך התפללו בימי התנ&quot;ך</a><ul class="toc-stories"><li><a href="#story-6">משה רבינו ושלמה המלך</a></li><li><a href="#story-7">ידיים פתוחות - לב שמבקש לקבל</a></li><li><a href="#story-8">השתחוויה על הארץ</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🕍 מה נשאר היום מן התנוחות הקדומות</a><ul class="toc-stories"><li><a href="#story-9">ברכת כהנים ויום הכיפורים</a></li><li><a href="#story-10">למה הפסיקו?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">📜 הידיים בתפילה לפי ההלכה</a><ul class="toc-stories"><li><a href="#story-11">&quot;כעבדא קמי מריה&quot;</a></li><li><a href="#story-12">ימין על שמאל</a></li><li><a href="#story-13">ומה עם ידיים צמודות?</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">🎨 מאיפה הגיעו הידיים הצמודות - ומה מותר לצייר</a><ul class="toc-stories"><li><a href="#story-14">שבועת האמונים של ימי הביניים</a></li><li><a href="#story-15">אז זו חוקת הגויים?</a></li><li><a href="#story-16">איזו תמונה של מתפלל לצייר</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🖼️</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">השאלה: תמונה של אדם מתפלל</h2></div></div>
+<p class="chapter-intro">הכול התחיל מתמונה. ציור של אדם מתפלל, שתי כפות ידיו צמודות זו לזו מול החזה ועיניו נשואות לשמיים. האם זו תמונה של תפילה יהודית?</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">התנוחה שכולם מכירים</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כמעט כל מי שיחפש היום תמונה של "אדם מתפלל" ימצא את אותה תנוחה: שתי כפות הידיים צמודות זו לזו, האצבעות פונות למעלה, הידיים מונחות מול החזה, והמבט מופנה אל השמיים. היא מופיעה באיורים, בסמלים קטנים בטלפון ובציורים רבים.</p>
+<p>וכאן עולה שאלה חשובה למי שמכין תמונות לספרים ולמשחקים של ילדים יהודים: האם זו תנוחה יהודית? או שאולי זו תנוחה שנולדה בכנסייה, ואין לה מקום בתמונה של יהודי שעומד לפני בוראו?</p>
+<p class="bold-para">השאלה איננה רק על ציור. היא שאלה על איך נראית תפילה של יהודי.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: שתי שאלות ולא אחת ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שתי שאלות ולא אחת</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמסתכלים היטב על התמונה, מגלים שיש בה בעצם שני דברים נפרדים, וכל אחד צריך בירור לעצמו.</p>
+<ul class="story-list"><li><strong>העיניים</strong> - מבט שנשוא כלפי מעלה, אל השמיים.</li><li><strong>הידיים</strong> - שתי כפות צמודות זו לזו מול החזה.</li></ul>
+<p>את שני הדברים האלה רואים בציורים נוצריים רבים. אבל זה שגם הנוצרים עושים משהו, עדיין לא אומר שהוא שלהם. צריך לבדוק כל דבר בפני עצמו: מה כתוב בתורה, בנביאים ובחז"ל, ומה פסקו גדולי ההלכה.</p>
+<div class="honey-box">🍯 לפני שפוסלים מנהג כ"נוצרי", שואלים קודם: מה אומרים המקורות שלנו על הדבר הזה עצמו?</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: &quot;אל א-ל בשמים&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">👀</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">עיניים אל השמיים: שלנו מאז ומעולם</h2></div></div>
+<p class="chapter-intro">על המבט כלפי מעלה התשובה פשוטה: אין בו שום שאלה של נצרות. הוא כתוב בתנ"ך ובחז"ל.</p>
+<article class="story-card" id="story-3" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">&quot;אל א-ל בשמים&quot;</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הנביא ירמיהו, במגילת איכה, קורא לעם ישראל לשוב ולהתפלל, ותיאור התפילה שלו הוא בדיוק מבט ולב שעולים כלפי מעלה:</p>
+<blockquote>"נִשָּׂא לְבָבֵנוּ אֶל כַּפָּיִם אֶל א-ל בַּשָּׁמָיִם" (איכה ג, מא)</blockquote>
+<p>הלב עולה למעלה, הכפיים עולות למעלה, והכול פונה אל השמיים. זו תפילה יהודית במלוא מובן המילה, אלפי שנים לפני שהתחילו לצייר אנשים מתפללים בכנסיות.</p>
+<p class="bold-para">כשיהודי נושא את עיניו לשמיים, הוא עושה בדיוק מה שהנביאים תיארו.</p>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: עיניו למטה ולבו למעלה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">עיניו למטה ולבו למעלה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חז"ל לימדו כלל חשוב על העמידה בתפילה: "המתפלל צריך שיתן עיניו למטה ולבו למעלה" (יבמות קה ע"ב). העיניים מושפלות בענווה, כמו עבד שעומד לפני המלך, והלב פונה אל השמיים.</p>
+<p>מכאן אפשר היה לחשוב שאסור להרים את העיניים. אבל זה לא כך. הכלל הזה מלמד מה הדרך הרגילה, ואין בו שום פסול במבט כלפי מעלה. אדרבה, גם הוא מבטא את אותה כוונה עצמה: שהלב יהיה למעלה.</p>
+<p>ומי שקשה לו להתרכז, ומרגיש שהתפילה בורחת לו, יכול להרים את עיניו לשמיים כדי לעורר את הלב. המבט למעלה מזכיר לאדם לפני מי הוא עומד.</p>
+<div class="honey-box">🍯 העיניים יכולות להיות למטה או למעלה. מה שחשוב הוא שהלב יהיה תמיד למעלה.</div>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: המסקנה על העיניים ←</a></div>
+</article>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">המסקנה על העיניים</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכל זה ברור: אדם שמתפלל ועיניו נשואות לשמיים אינו עושה שום דבר נוצרי. זו תנוחה שמופיעה בנביאים, שנאמרה בחז"ל, ושיהודים עשו בכל הדורות.</p>
+<p>גם אם יבוא מישהו ויאמר שזו תנוחה ש"מזכירה" ציורים של כנסיות, התשובה פשוטה: הם למדו את זה מאיתנו, לא אנחנו מהם. ציור של יהודי שמביט לשמיים בזמן התפילה הוא ציור כשר לגמרי.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: משה רבינו ושלמה המלך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🤲</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">פריסת כפיים: איך התפללו בימי התנ&quot;ך</h2></div></div>
+<p class="chapter-intro">בתנ"ך מתפללים בידיים פתוחות ופרושות כלפי השמיים. זו התנוחה המקורית של התפילה העברית.</p>
+<article class="story-card" id="story-6" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">משה רבינו ושלמה המלך</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשמחפשים בתנ"ך איך עמדו גדולי ישראל בתפילה, מגלים תנוחה ברורה: הידיים פרושות, פתוחות, כלפי מעלה.</p>
+<p>משה רבינו אומר לפרעה, כשהוא מבקש להפסיק את מכת הברד:</p>
+<blockquote>"כְּצֵאתִי אֶת הָעִיר אֶפְרֹשׂ אֶת כַּפַּי אֶל ה'" (שמות ט, כט)</blockquote>
+<p>ושלמה המלך, ביום חנוכת בית המקדש, עומד לפני כל ישראל ומתפלל:</p>
+<blockquote>"וַיִּפְרֹשׂ כַּפָּיו הַשָּׁמָיִם" (מלכים א ח, כב)</blockquote>
+<p class="bold-para">התפילה של התנ"ך היא תפילה בידיים פתוחות, שפונות אל השמיים.</p>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: ידיים פתוחות - לב שמבקש לקבל ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">ידיים פתוחות - לב שמבקש לקבל</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש עומק גדול בתנוחה הזו. אדם שפורש את כפיו פתוחות כלפי מעלה, נראה כמו מי שמחכה לקבל מתנה. הידיים הפתוחות אומרות: "ריבונו של עולם, אין לי כלום משלי, כל מה שיש לי ממך, ואני עומד ומחכה לשפע שלך".</p>
+<p>ידיים פתוחות הן כלי לקבלת השפע. ידיים סגורות, אגרוף קפוץ, הן היפוכו של דבר: מי שסוגר את ידו אינו מקבל, וגם אינו נותן.</p>
+<div class="honey-box">🍯 כשאתה מבקש משהו בתפילה, אפשר לדמיין את הידיים הפתוחות: אני כלי פתוח, ואבא שבשמיים ממלא אותו.</div>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: השתחוויה על הארץ ←</a></div>
+</article>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">השתחוויה על הארץ</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לצד פריסת הכפיים, בתנ"ך מופיעה הרבה גם ההשתחוויה: אפיים ארצה, הפנים על הקרקע, הידיים והרגליים פשוטות. הביטוי "וישתחו אפים ארצה" חוזר שוב ושוב בספרי התנ"ך.</p>
+<p>בימי בית המקדש, כשהכהן הגדול היה מזכיר ביום הכיפורים את השם המפורש, כל העם שעמד בעזרה היה כורע ומשתחווה על פניו. זו הייתה תנוחה של ביטול מוחלט לפני מלך מלכי המלכים.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: ברכת כהנים ויום הכיפורים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🕍</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">מה נשאר היום מן התנוחות הקדומות</h2></div></div>
+<p class="chapter-intro">אם כך התפללו בתנ"ך, למה היום כמעט אף אחד לא פורש כפיים בתפילה? זו שאלה מעניינת, והתשובה עליה איננה כתובה במפורש.</p>
+<article class="story-card" id="story-9" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">ברכת כהנים ויום הכיפורים</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מכל התנוחות הגדולות של התפילה העתיקה נשארו לנו בעיקר שתיים:</p>
+<ul class="story-list"><li><strong>נשיאת כפיים של הכהנים</strong> - כשהכהנים מברכים את העם, הם פורשים את ידיהם. זו הפעם היחידה בתפילה הרגילה שבה רואים ידיים פרושות.</li><li><strong>ההשתחוויה ביום הכיפורים</strong> - בתפילת מוסף, כשאומרים את סדר העבודה ומזכירים את מה שהיה בבית המקדש, כורעים ונופלים על הפנים. בשאר ימות השנה זה כמעט לא נעשה.</li></ul>
+<p>כל השאר - פריסת הכפיים של היחיד, ההשתחוויה הגמורה - כמעט נעלם מהתפילה שלנו.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: למה הפסיקו? ←</a></div>
+</article>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">למה הפסיקו?</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אין מקור שאומר במפורש: "מהיום אל תפרשו כפיים בתפילה". אף אחד מגדולי ההלכה לא כתב שזה אסור. ובכל זאת, המנהג נעלם.</p>
+<p>יש שרצו לומר שהפסיקו כדי להתרחק ממנהגי הנוצרים. אבל זה רחוק. הנוצרים לא פרשו כפיים בתפילה; התנוחה שלהם היא דווקא הידיים הצמודות.</p>
+<p>הסבר סביר הרבה יותר: התנוחות האלה נקשרו בעיני הדורות לעבודת בית המקדש. פריסת הכפיים של הכהנים, ההשתחוויה בעזרה - כל אלה היו חלק מהמקדש. מאז שחרב, נשארו רק במקומות שבהם אנחנו מזכירים במפורש את המקדש: בברכת כהנים, ובסדר העבודה של יום הכיפורים.</p>
+<div class="honey-box">🍯 העובדה שמנהג נעלם, עדיין לא אומרת שהוא אסור. היא רק אומרת שהוא כבר לא חלק מהמנהג הרגיל.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: &quot;כעבדא קמי מריה&quot; ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">📜</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הידיים בתפילה לפי ההלכה</h2></div></div>
+<p class="chapter-intro">חז"ל וגדולי ההלכה לימדו בכל זאת משהו על הידיים: תנוחה של עבד שעומד לפני רבו.</p>
+<article class="story-card" id="story-11" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">&quot;כעבדא קמי מריה&quot;</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>הגמרא במסכת שבת (י ע"א) מספרת על רבא, שבזמנים קשים, כשהיו צרות בעולם, היה מוריד את גלימתו, משלב את ידיו ומתפלל, ואומר: "כעבדא קמי מריה" - כמו עבד לפני אדונו.</p>
+<p>זו תנוחה של מי שאין לו כלום לעשות בעצמו, ועומד בידיים כפותות ומחכה לחסדי אדונו.</p>
+<p>מכאן למדו הרמב"ם והשולחן ערוך שהמתפלל מניח את ידיו על ליבו, כפותות, הימנית על השמאלית, ועומד כעבד לפני רבו, באימה, ביראה ובפחד.</p>
+<p class="bold-para">התנוחה היהודית של הידיים בתפילה היא תנוחה של ענווה: עבד קטן לפני מלך גדול.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: ימין על שמאל ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ימין על שמאל</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>למה דווקא הימנית על השמאלית? בספרי הקבלה מבואר שהיד הימנית רומזת למידת החסד, והשמאלית למידת הדין. כשאדם מניח את ימינו על שמאלו, הוא מבקש בכך שהחסד ישלוט על הדין, שהרחמים יכסו על הדין.</p>
+<p>כך גם התנוחה הקטנה של הידיים הופכת לתפילה בפני עצמה: "ריבונו של עולם, שימינך תגבר, שהרחמים שלך יכבשו את הכעס".</p>
+<div class="honey-box">🍯 גם בלי מילים, הידיים יכולות להתפלל: ימין על שמאל - חסד על דין.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: ומה עם ידיים צמודות? ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">ומה עם ידיים צמודות?</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ובכל זאת, ידיים צמודות זו לזו, הכפות נוגעות, האצבעות פונות למעלה - אין לזה מקור בספרות שלנו. לא בתנ"ך, לא בחז"ל ולא בפוסקים. אין זו תנוחה יהודית מסורתית.</p>
+<p>אבל גם אין מקור שאוסר אותה. לא נמצא שום איסור בהלכה על עמידה כזו בתפילה. מי שעושה כך, אין בידו עבירה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: שבועת האמונים של ימי הביניים ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🎨</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">מאיפה הגיעו הידיים הצמודות - ומה מותר לצייר</h2></div></div>
+<p class="chapter-intro">מי שחקרו את תולדות האומנות הציעו הסבר מפתיע למקור התנוחה הזו, והוא עוזר להבין למה אין בה באמת בעיה.</p>
+<article class="story-card" id="story-14" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שבועת האמונים של ימי הביניים</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>חוקרי אומנות מספרים שהתנוחה של שתי ידיים צמודות כמעט שלא נראית בציורים קדומים, והיא התפשטה רק בימי הביניים, בערך במאה השלוש עשרה.</p>
+<p>ההסבר שהם מציעים: באותם ימים, כשאדם היה נשבע אמונים לאדון שלו, הוא היה כורע לפניו על ברכיו, מצמיד את שתי כפות ידיו זו לזו, והאדון היה סוגר את ידיו שלו מסביב לידיים שלו. זה היה הסימן: אני שלך, נתון לרשותך.</p>
+<p>משם, כך נראה, עברה התנוחה לציורי הכנסייה: האדם עומד לפני האדון העליון כמו משרת שנשבע לו אמונים. כך היא הפכה לסמל של "תפילה" באומנות של העמים.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: אז זו חוקת הגויים? ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">אז זו חוקת הגויים?</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש מנהגים שגדולי ישראל לחמו בהם בכל הכוח כי נלקחו מן הגויים. כך למשל כשרצו המשכילים להתפלל בגילוי ראש, בטענה שבמקום חשוב מורידים את הכובע כמו אצל הגויים - גדולי ישראל עמדו נגד זה. שם הייתה כוונה ברורה להעתיק מנהג של גויים לבית הכנסת.</p>
+<p>אבל הידיים הצמודות שונות. אין בהן שום סמל דתי של אמונה אחרת. במקור הן היו מנהג של כבוד בין עבד לאדונו, ולא פולחן. גם היום אנשים מצמידים ידיים כשהם מבקשים משהו מאוד - "נו, בבקשה, בבקשה" - בלי לחשוב לרגע על כנסייה.</p>
+<p><strong>ההשוואה בין התנוחה הזו לבין עבודה זרה רחוקה מאוד.</strong> אין מקור יהודי לתנוחה, אבל גם אין בה שום דבר שאוסר אותה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: איזו תמונה של מתפלל לצייר ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">איזו תמונה של מתפלל לצייר</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ומה עושים בפועל, כשמכינים איור של יהודי מתפלל? כמה הצעות שאפשר לעמוד מאחוריהן בלב שלם:</p>
+<ul class="story-list"><li><strong>אדם עומד או יושב עם סידור פתוח</strong> - הידיים מחזיקות את הסידור, או מונחות על הלב. זו התמונה היהודית הטבעית ביותר.</li><li><strong>ידיים פתוחות כלפי השמיים</strong> - כמו שכתוב על משה רבינו "אפרש את כפי אל ה'". הכפות פתוחות כלפי מעלה, כמו מי שמחכה לקבל שפע.</li><li><strong>עיניים נשואות לשמיים</strong> - אין בזה שום בעיה, וכך תיאר הנביא: "נשא לבבנו אל כפים אל א-ל בשמים".</li></ul>
+<p>גם ידיים צמודות אפשר לצייר אם רוצים, ואין בכך איסור. אבל כשיש בחירה, עדיף לצייר את מה שבאמת שלנו: סידור פתוח, לב פתוח וידיים פתוחות.</p>
+<div class="honey-box">🍯 תמונה טובה של תפילה יהודית מראה אדם שמדבר עם אבא שלו שבשמיים - בענווה, בפתיחות ובשמחה.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
