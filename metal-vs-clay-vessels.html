@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔥 מתכת או חרס? ההבדלים בטומאת כלים</title>
+<meta name="description" content="חמישה הבדלים בין כלי מתכת לכלי חרס במסכת כלים, ומפתח להבין כל משנה בהמשך">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 שיעור · 18.12.2026 🍯</div>
+  <h1 class="hero-title">🔥 מתכת או חרס? ההבדלים בטומאת כלים</h1>
+  <p class="hero-subtitle">חמישה הבדלים בין כלי מתכת לכלי חרס במסכת כלים, ומפתח להבין כל משנה בהמשך</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 7 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-5 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+<a class="video-btn" href="https://youtu.be/RKOjTdKnJL4" target="_blank" rel="noopener">🎬 לצפייה בהרצאה המלאה ביוטיוב</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🔥 תנור שהוא כלי מתכת</a><ul class="toc-stories"><li><a href="#story-1">כותרת חדשה במסכת כלים</a></li><li><a href="#story-2">למה צריך להכיר את ההבדלים</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">🐭 הבדל ראשון: אוויר הכלי</a><ul class="toc-stories"><li><a href="#story-3">השרץ שנכנס ולא נגע</a></li><li><a href="#story-4">כלי מתכת: צריך לגעת</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">💧 הבדל שני: איך מטהרים</a><ul class="toc-stories"><li><a href="#story-5">כלי מתכת: טובלים וטהור</a></li><li><a href="#story-6">כלי חרס: רק שבירה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🔄 הבדל שלישי: מבפנים או מבחוץ</a><ul class="toc-stories"><li><a href="#story-7">הטומאה נכנסת מהצד שנוגעים בו</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">⚔️ הבדל רביעי וחמישי: מת וקרקע</a><ul class="toc-stories"><li><a href="#story-8">חלל חרב</a></li><li><a href="#story-9">הבדל אחרון: חיבור לקרקע</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-6" style="background:#d62828">❓ למה זה כך? שאלה גדולה</a><ul class="toc-stories"><li><a href="#story-10">שאלת למה</a></li><li><a href="#story-11">עולם הקבלה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-7" style="background:#f6aa1c">🧩 סיכום וחידה לדרך</a><ul class="toc-stories"><li><a href="#story-12">חמשת ההבדלים בקצרה</a></li><li><a href="#story-13">החידה: חור שנסתם בחרס</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🔥</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">תנור שהוא כלי מתכת</h2></div></div>
+<p class="chapter-intro">עד עכשיו כל התנורים היו עשויים חרס. מכאן והלאה נכנסים לעולם חדש: תנור של אבן ותנור של מתכת.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">כותרת חדשה במסכת כלים</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>עד עכשיו עסקנו בתנורי חרס, ובשאלה אחת שחוזרת שוב ושוב: האם התנור הזה נחשב כלי או לא נחשב כלי. עכשיו נפתחת כותרת חדשה: <strong>תנור של אבן ושל מתכת</strong>.</p>
+<p>המשנה פותחת בפסק קצר: התנור הזה <strong>טהור מטומאת כלי חרס</strong>, אבל <strong>טמא משום כלי מתכות</strong>. כלומר, תנור שעשוי מתכת, כמו התנורים שיש לנו במטבח, לא מקבל את הדינים של כלי חרס, אלא את הדינים של כלי מתכת.</p>
+<div class="honey-box">🍯 תנור של אבן אף פעם לא מקבל טומאה. תנור של מתכת מקבל, אבל לפי הכללים של כלי מתכת ולא לפי הכללים של חרס.</div>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: למה צריך להכיר את ההבדלים ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">למה צריך להכיר את ההבדלים</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בדרך כלל המשנה לא מפרטת את כל ההבדלים בין שני סוגי הכלים. היא פשוט מניחה שהלומד כבר מכיר אותם. ולכן, לפני שממשיכים, כדאי לעצור ולהכיר את ההבדלים אחד אחד. זה כמו להכיר את הכללים של שני משחקים שונים לפני שמסתכלים על משחק שמערבב ביניהם.</p>
+<p>בסך הכול יש חמישה הבדלים מרכזיים. הברטנורא מזכיר כמה מהם כבר בשורה הראשונה שלו, והשאר נלמדים מהכללים של הפרקים הקודמים.</p>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: השרץ שנכנס ולא נגע ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🐭</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">הבדל ראשון: אוויר הכלי</h2></div></div>
+<p class="chapter-intro">הבדל אחד מפתיע: כלי חרס נטמא בלי שאף אחד נגע בו.</p>
+<article class="story-card" id="story-3" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">השרץ שנכנס ולא נגע</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נדמיין כלי חרס פתוח, ושרץ נכנס פנימה אל החלל שלו. השרץ לא נוגע בדפנות ולא בתחתית, הוא פשוט נמצא באוויר של הכלי. מה קורה? הכלי <strong>נטמא</strong>.</p>
+<p>כך כתוב בתורה, וזה הכלל של כלי חרס: <strong>הוא מקבל טומאה מאווירו</strong>.</p>
+<blockquote>וְכׇל כְּלִי חֶרֶשׂ אֲשֶׁר יִפֹּל מֵהֶם אֶל תּוֹכוֹ כֹּל אֲשֶׁר בְּתוֹכוֹ יִטְמָא (ויקרא י״א, ל״ג)</blockquote>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: כלי מתכת: צריך לגעת ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">כלי מתכת: צריך לגעת</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בכלי מתכת הדבר הפוך. אם שרץ נכנס לאוויר הכלי ולא נגע בו, הכלי נשאר טהור. כדי שכלי מתכת יטמא צריך מגע ממשי.</p>
+<p>זו הסיבה שהמשנה מדגישה שהתנור של מתכת "טהור מטומאת כלי חרס". הוא לא מקבל טומאה מהאוויר שלו. ואם בכל זאת נגע בו דבר טמא, הוא כן נטמא, אבל זה כבר דין של כלי מתכת.</p>
+<p class="bold-para">חרס: מטמא מאוויר. מתכת: רק במגע.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: כלי מתכת: טובלים וטהור ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">💧</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">הבדל שני: איך מטהרים</h2></div></div>
+<p class="chapter-intro">שני הכלים נטמאו. אחד חוזר לטהרה בטבילה, והשני רק בשבירה.</p>
+<article class="story-card" id="story-5" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כלי מתכת: טובלים וטהור</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כלי מתכת שנטמא אפשר לטהר בקלות יחסית: מכניסים אותו למקווה, והוא חוזר להיות טהור. כך גם נוהגים היום: מי שקונה סיר או כלי מתכת שיוצר אצל גויים מטביל אותו במקווה לפני השימוש.</p>
+<p>המקווה הוא הדרך של כלי מתכת לחזור לטהרה, והיא פשוטה וברורה.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: כלי חרס: רק שבירה ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">כלי חרס: רק שבירה</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כלי חרס לא מתטהר במקווה. הדרך היחידה לטהר אותו היא <strong>לשבור אותו</strong>. והתורה אומרת זאת במפורש בדיני התנור:</p>
+<blockquote>תַּנּוּר וְכִירַיִם יֻתָּץ (ויקרא י״א, ל״ה)</blockquote>
+<p>אחרי השבירה הטומאה בורחת, ואם בונים את הכלי מחדש הוא כלי חדש, ויש לדון מחדש אם הוא מקבל טומאה. זה מה שלמדנו שוב ושוב: שבר גדול מדי לא מועיל והטומאה נשארת, וצריך לשבור לחתיכות קטנות, פחות מהשיעור שנקבע.</p>
+<div class="honey-box">🍯 מתכת: טבילה. חרס: שבירה.</div>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: הטומאה נכנסת מהצד שנוגעים בו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🔄</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">הבדל שלישי: מבפנים או מבחוץ</h2></div></div>
+<p class="chapter-intro">גם כאן שני הכלים הפוכים זה מזה.</p>
+<article class="story-card" id="story-7" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">הטומאה נכנסת מהצד שנוגעים בו</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נניח שעכבר טמא נוגע בכלי מתכת מבחוץ. הכלי נטמא. כלי מתכת מקבל טומאה <strong>מגבו</strong>, כלומר גם ממגע בצד החיצוני.</p>
+<p>בכלי חרס זה לא עובד כך. אם נגעו בו מבחוץ הוא נשאר טהור. כלי חרס מקבל טומאה רק מבפנים, מהחלל שלו. וזה מתחבר להבדל הראשון: החלל הוא המקום שבו כלי החרס מקבל טומאה, ולכן אוויר הכלי מטמא אותו.</p>
+<p>אלה שלוש המילים בברטנורא: "שמקבל טומאה מגבו".</p>
+<p class="bold-para">חרס: מבפנים בלבד. מתכת: גם מבחוץ.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: חלל חרב ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">⚔️</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">הבדל רביעי וחמישי: מת וקרקע</h2></div></div>
+<p class="chapter-intro">כלי מתכת שנוגע במת מקבל דרגת טומאה גבוהה מאוד, ובחיבור לקרקע התמונה מתהפכת.</p>
+<article class="story-card" id="story-8" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">חלל חרב</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כלי מתכת שנגע במת נעשה <strong>אבי אבות הטומאה</strong>, בדיוק כמו המת עצמו. הלימוד הוא מן הפסוק שעוסק בחרב ובמת, ודרשו: חרב שנגעה בחלל נעשית כמו החלל.</p>
+<blockquote>וְכֹל אֲשֶׁר יִגַּע עַל פְּנֵי הַשָּׂדֶה בַּחֲלַל חֶרֶב אוֹ בְמֵת (במדבר י״ט, ט״ז)</blockquote>
+<p>כלומר: כלי מתכת שנגע באב הטומאה נעשה בעצמו אב הטומאה. בכלי חרס אין דבר כזה. כלי חרס שנגע במת נעשה רק <strong>ראשון לטומאה</strong>, ואין בכלי חרס בכלל דרגה של אב הטומאה.</p>
+<p>אותו רעיון של דרגות הטומאה מופיע גם במסכת פסחים, ושם נשלים את התמונה.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: הבדל אחרון: חיבור לקרקע ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">הבדל אחרון: חיבור לקרקע</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ההבדל החמישי נוגע לכלי שמחובר לקרקע. <strong>כלי מתכת שמחובר לקרקע לא מקבל טומאה.</strong> לעומתו, <strong>כלי חרס שמחובר לקרקע כן מקבל טומאה</strong>.</p>
+<p>המשנה בהמשך אומרת: כל שהוא מחובר לקרקע הרי הוא כקרקע, חוץ מתנור וכירים של חרס. כלומר, התנור והכירים של חרס הם יוצאי דופן וכן מקבלים טומאה גם כשהם מחוברים.</p>
+<p>את הטעם העמוק לא נמציא. הכלל הוא הכלל, והוא נלמד מן הפסוקים.</p>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: שאלת למה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-6">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">❓</div><div><div class="chapter-num">פרק 6</div><h2 class="chapter-title">למה זה כך? שאלה גדולה</h2></div></div>
+<p class="chapter-intro">כל לומד שואל: מה ההגיון בכל זה? ויש דרכים לענות.</p>
+<article class="story-card" id="story-10" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">שאלת למה</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מול הכללים האלה עולה שאלה טבעית: <strong>למה?</strong> למה חרס מקבל מהאוויר ומתכת לא? למה מתכת מקבלת מגבה וחרס לא? למה המידות הן דווקא אלה ולא אחרות?</p>
+<p>השאלה הזאת מותרת, והיא מעידה על רצון אמיתי להבין. בדרך הפשט מסבירים איך הדין נלמד מן הפסוקים, אבל לא מסבירים למה הוא כזה. לפי התשובה המוכרת של הרמב״ם בעניין חוקי התורה, אילו הכלל היה הפוך היינו שואלים גם אז למה, ולכן אין סוף לשאלה: הדין הוא כפי שנצטווינו.</p>
+<div class="honey-box">🍯 לשאול למה זו לא חולשה. זה סימן שמבינים שיש עומק.</div>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: עולם הקבלה ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">עולם הקבלה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש גם דרך שנייה: חכמת הקבלה, שם מנסים לגלות את הטעמים הפנימיים. למשל מדוע כלי המשכן נבנו במידות מדויקות כל כך, ואיך כל מידה מתאימה לסדר רוחני ולגוף האדם. כך גם בשאלה למה אסור לאכול בשר בחלב: שם מדברים על התכונה הרוחנית של הבשר והחלב ועל נזק רוחני שנוצר כשהם מתחברים.</p>
+<p>זה לימוד עמוק שדורש הכנה, ואין להסתפק בניחושים. מי שרוצה להעמיק צריך ללמוד את הספרים הרלוונטיים, צעד אחר צעד. בינתיים ממשיכים במסכת כלים בדרך הפשט, ושומרים את השאלות הגדולות לעתיד.</p>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: חמשת ההבדלים בקצרה ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-7">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">🧩</div><div><div class="chapter-num">פרק 7</div><h2 class="chapter-title">סיכום וחידה לדרך</h2></div></div>
+<p class="chapter-intro">חמישה הבדלים, ושאלה אחת מרתקת שנשארת פתוחה.</p>
+<article class="story-card" id="story-12" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">חמשת ההבדלים בקצרה</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<ul class="story-list"><li><strong>אוויר הכלי:</strong> כלי חרס נטמא מהאוויר שלו. כלי מתכת לא.</li><li><strong>טהרה:</strong> כלי מתכת מטהרים במקווה. כלי חרס רק בשבירה.</li><li><strong>גב הכלי:</strong> כלי מתכת נטמא גם מבחוץ. כלי חרס רק מבפנים.</li><li><strong>נגיעה במת:</strong> כלי מתכת נעשה אב הטומאה. כלי חרס רק ראשון לטומאה.</li><li><strong>חיבור לקרקע:</strong> כלי מתכת מחובר לא נטמא. כלי חרס מחובר כן נטמא.</li></ul>
+<p>ההכרות עם ההבדלים האלה חשובה מאוד, כי היא עוזרת להבין כל משנה בהמשך.</p>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: החידה: חור שנסתם בחרס ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">החידה: חור שנסתם בחרס</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>נניח כלי מתכת שיש לו חור בתחתית, ולכן אי אפשר להשתמש בו. סותמים את החור בחרס. עכשיו שואלים: האם הכלי הזה נחשב כלי מתכת, או שהסתימה הפכה אותו לכלי חרס?</p>
+<p>התשובה הראשונה שעולה: הכלי הוא ברובו מתכת, ולכן הוא כלי מתכת. אבל השאלה לא כל כך פשוטה, ויש בה סברה מרתקת שמופיעה גם אצל המפרשים. איזה היגיון יש בכך שחלק קטן יכריע?</p>
+<p>וכדי להרחיב את החשבון: עוגה שנעשתה כמעט כולה מחומרים כשרים, ובה חומר אחד קטן שבלעדיו העוגה לא הייתה קיימת, והוא אסור. האם הרוב קובע, או שהחומר החיוני קובע? זו חידה להמשך.</p>
+<p class="bold-para">לא תמיד הרוב מכריע. לפעמים מה שהכלי תלוי בו הוא מה שקובע.</p>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
