@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧭 המורה המתחיל: מיחידת הוראה ועד השעה האחרונה</title>
+<meta name="description" content="איך מתכננים ומגישים יחידת הוראה בהתנסות, ואיך מחזיקים כיתה עייפה בסוף היום בלי לאבד את השמחה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* ═══ CANDY POP — תפוח בדבש ═══════════════════════════════════════════════ */
+:root {
+  --apple: #d62828; --apple-dark: #9d0208;
+  --honey: #f6aa1c; --honey-dark: #c77d00;
+  --leaf: #6a994e;  --leaf-dark: #386641;
+  --cream: #fff8e7; --brown: #5a3210;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe1e1 35%, #fff8e7 65%, #ffe9b3 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: var(--brown); direction: rtl; line-height: 1.85;
+}
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti span { position: absolute; font-size: 1.6rem; opacity: .55; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(20deg); } }
+
+.hero {
+  position: relative; z-index: 1; text-align: center; overflow: hidden;
+  background: linear-gradient(135deg, #d62828 0%, #f77f00 45%, #f6aa1c 80%, #ffd166 100%);
+  padding: 3rem 1.2rem 3.6rem; border-radius: 0 0 48px 48px;
+  box-shadow: 0 10px 30px rgba(157,2,8,.25);
+}
+.hero-badge { display: inline-block; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50px; padding: .25rem 1rem; color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.hero-title { font-family: 'Secular One', 'Heebo', sans-serif; font-size: clamp(1.7rem, 5vw, 3.2rem);
+  color: #fff; line-height: 1.3; text-shadow: 3px 3px 0 var(--apple-dark), 6px 6px 0 rgba(0,0,0,.12); }
+.hero-subtitle { font-size: 1.15rem; color: #fff; margin: .9rem auto 0; max-width: 760px; font-weight: 500; }
+.hero-stats { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.video-btn { display: inline-block; margin-top: 1.4rem; background: #fff; color: var(--apple-dark); text-decoration: none;
+  font-weight: 900; font-size: 1.1rem; padding: .7rem 1.6rem; border-radius: 50px; box-shadow: 0 6px 0 var(--apple-dark), 0 10px 20px rgba(0,0,0,.18);
+  transition: transform .12s; }
+.video-btn:hover { transform: translateY(-2px); }
+.stat-bubble { background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.55); border-radius: 50px;
+  padding: .4rem 1.1rem; color: #fff; font-weight: 700; font-size: .95rem; }
+
+.layout { position: relative; z-index: 1; display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
+  background: #fff; border-radius: 26px; padding: 1.1rem; box-shadow: 0 8px 24px rgba(214,40,40,.12);
+  border: 3px solid #ffe1a8; }
+.sidebar h2 { font-family: 'Secular One', sans-serif; color: var(--apple); font-size: 1.25rem; margin-bottom: .6rem; }
+.search-box { width: 100%; padding: .65rem 1rem; border-radius: 50px; border: 3px solid var(--honey);
+  font: inherit; font-size: 1rem; color: var(--brown); background: var(--cream); outline: none; }
+.search-box:focus { border-color: var(--apple); }
+.search-results { margin-top: .6rem; }
+.search-results a { display: block; padding: .5rem .7rem; border-radius: 14px; text-decoration: none; color: var(--brown);
+  background: #fff4dc; margin-bottom: .4rem; font-size: .9rem; line-height: 1.5; }
+.search-results a b { color: var(--apple-dark); display: block; }
+.search-results mark { background: #ffd166; color: inherit; border-radius: 4px; }
+.search-empty { color: #a0703a; font-size: .9rem; padding: .4rem; }
+.toc { list-style: none; margin-top: .8rem; }
+.toc > li { margin-bottom: .5rem; }
+.toc-chapter { display: flex; gap: .5rem; align-items: center; padding: .5rem .8rem; border-radius: 16px;
+  text-decoration: none; color: #fff; font-weight: 700; line-height: 1.4; }
+.toc-stories { list-style: none; margin: .3rem 1.2rem 0 0; }
+.toc-stories a { display: block; padding: .2rem .4rem; color: var(--brown); text-decoration: none; font-size: .92rem;
+  border-right: 3px solid #ffe1a8; padding-right: .7rem; line-height: 1.5; }
+.toc-stories a:hover { border-color: var(--apple); color: var(--apple-dark); }
+.toc-toggle { display: none; }
+
+.chapter { margin-bottom: 2.4rem; }
+.chapter-head { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.4rem; border-radius: 26px;
+  color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.12); margin-bottom: 1.1rem; }
+.chapter-icon { font-size: 2.3rem; background: rgba(255,255,255,.3); width: 3.6rem; height: 3.6rem; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0; }
+.chapter-num { font-size: .9rem; font-weight: 700; opacity: .9; }
+.chapter-title { font-family: 'Secular One', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.3; }
+.story-card { background: #fff; border-radius: 24px; padding: 1.5rem 1.6rem 1.2rem; margin-bottom: 1.1rem;
+  box-shadow: 0 6px 18px rgba(199,125,0,.13); border-top: 6px solid var(--card, var(--honey)); scroll-margin-top: 1rem; }
+.story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; }
+.story-title { font-family: 'Secular One', sans-serif; font-size: 1.35rem; color: var(--card-dark, var(--apple-dark)); line-height: 1.4; }
+.copy-link { flex-shrink: 0; border: 2px solid var(--card, var(--honey)); background: var(--cream); color: var(--brown);
+  border-radius: 50px; padding: .25rem .8rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-link:hover { background: var(--card, var(--honey)); color: #fff; }
+.copy-link.done { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.story-body p { margin-bottom: .9rem; font-size: 1.1rem; }
+.story-body .bold-para { font-weight: 700; color: var(--apple-dark); background: #fff4dc; border-right: 5px solid var(--honey);
+  padding: .6rem 1rem; border-radius: 12px; }
+.story-body blockquote { background: #fff8e7; border-right: 5px solid var(--apple); border-radius: 12px;
+  padding: .7rem 1rem; margin-bottom: .9rem; font-size: 1.12rem; font-weight: 500; }
+.honey-box { background: linear-gradient(135deg, #ffe9a8, #ffd166); border-radius: 18px; padding: .8rem 1.1rem;
+  margin-bottom: .9rem; font-weight: 700; font-size: 1.08rem; box-shadow: inset 0 -4px 0 rgba(199,125,0,.25); }
+.chapter-intro { background: rgba(255,255,255,.75); border-radius: 20px; padding: .9rem 1.3rem; margin: -.3rem 0 1.1rem;
+  font-size: 1.12rem; font-style: italic; border: 2px dashed #f6aa1c; }
+.story-body ul { margin: 0 1.4rem .9rem 0; }
+.story-body li { margin-bottom: .3rem; font-size: 1.08rem; }
+.story-next { text-align: left; margin-top: .4rem; }
+.story-next a { color: var(--card-dark, var(--apple-dark)); font-weight: 700; text-decoration: none; font-size: .92rem; }
+
+.kol-box { max-width: 1200px; margin: 1rem auto 0; padding: 0 16px; position: relative; z-index: 1; }
+.kol-box div { background: linear-gradient(135deg, #fff4dc, #ffe1e1); border: 3px solid var(--honey); border-radius: 24px;
+  padding: 1.1rem 1.4rem; text-align: center; font-weight: 500; }
+.kol-box a { color: var(--apple-dark); font-weight: 700; }
+footer { text-align: center; padding: 1.6rem 16px 2.4rem; color: #a0703a; font-size: .9rem; position: relative; z-index: 1; }
+footer a { color: var(--apple-dark); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .toc-toggle { display: block; width: 100%; margin-top: .7rem; border: none; border-radius: 50px; padding: .55rem;
+    background: var(--apple); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .toc.collapsed { display: none; }
+  .story-card { padding: 1.2rem 1.1rem 1rem; }
+  .story-top { flex-direction: column; }
+}
+@media print {
+  .confetti, .sidebar, .copy-link, .story-next { display: none !important; }
+  .layout { display: block; }
+  .story-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true">
+<span style="top:6%;left:8%">🍎</span><span style="top:14%;left:88%;animation-delay:1s">🍯</span><span style="top:32%;left:4%;animation-delay:2s">🐝</span><span style="top:48%;left:93%;animation-delay:.5s">🍏</span><span style="top:66%;left:6%;animation-delay:1.5s">✨</span><span style="top:80%;left:90%;animation-delay:2.5s">🌼</span>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🍎 סדנה · 27.12.2026 🍯</div>
+  <h1 class="hero-title">🧭 המורה המתחיל: מיחידת הוראה ועד השעה האחרונה</h1>
+  <p class="hero-subtitle">איך מתכננים ומגישים יחידת הוראה בהתנסות, ואיך מחזיקים כיתה עייפה בסוף היום בלי לאבד את השמחה</p>
+  <div class="hero-stats">
+    <div class="stat-bubble">📚 5 פרקים</div>
+    <div class="stat-bubble">⏱️ כ-8 דקות קריאה</div>
+    <div class="stat-bubble">🔗 קישור ישיר לכל קטע</div>
+  </div>
+
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>🍯 תוכן העניינים</h2>
+    <input class="search-box" id="search" type="search" placeholder="🔍 חיפוש בספר..." aria-label="חיפוש בספר">
+    <div class="search-results" id="results"></div>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false">📖 הצג את תוכן העניינים</button>
+    <ul class="toc collapsed" id="toc">
+<li><a class="toc-chapter" href="#chapter-1" style="background:#d62828">🧱 מהי יחידת הוראה</a><ul class="toc-stories"><li><a href="#story-1">חמישה שיעורים שהם מהלך אחד</a></li><li><a href="#story-2">איך בוחרים נושא</a></li><li><a href="#story-3">ומה אם אני בא רק פעם בשבוע?</a></li><li><a href="#story-4">זכות, לא טובה</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-2" style="background:#f6aa1c">📂 מה יש בתוך התיק</a><ul class="toc-stories"><li><a href="#story-5">מבוא וסקירת ספרות</a></li><li><a href="#story-6">התכנון ומערכי השיעור</a></li><li><a href="#story-7">סיכום, נספחים ודוחות</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-3" style="background:#6a994e">🗓️ לוח הדרך להגשה</a><ul class="toc-stories"><li><a href="#story-8">שלב אחר שלב</a></li><li><a href="#story-9">מגישים במערכת, לא במייל</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-4" style="background:#a4133c">🌇 השעה האחרונה ביום</a><ul class="toc-stories"><li><a href="#story-10">לעצור ולשאול את עצמנו</a></li><li><a href="#story-11">קודם כול המורה</a></li><li><a href="#story-12">חידון וסוכריות</a></li><li><a href="#story-13">לתת אחריות ומטרה</a></li><li><a href="#story-14">לשבור שגרה</a></li><li><a href="#story-15">לגעת בדברים בידיים</a></li><li><a href="#story-16">תיקייה שתציל אתכם</a></li></ul></li>
+<li><a class="toc-chapter" href="#chapter-5" style="background:#f77f00">🌈 כל מקצוע אפשר ללמד בשמחה</a><ul class="toc-stories"><li><a href="#story-17">לא מה מלמדים אלא איך</a></li><li><a href="#story-18">אנגלית בשעה האחרונה</a></li></ul></li>
+    </ul>
+  </aside>
+  <main>
+<section class="chapter" id="chapter-1">
+<div class="chapter-head" style="background:linear-gradient(135deg,#d62828,#9d0208)"><div class="chapter-icon">🧱</div><div><div class="chapter-num">פרק 1</div><h2 class="chapter-title">מהי יחידת הוראה</h2></div></div>
+<p class="chapter-intro">בסמסטר המסכם של ההכשרה ההתנסות משתנה: לא עוד שיעורים בודדים, אלא מהלך שלם שמתוכנן מראש.</p>
+<article class="story-card" id="story-1" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">חמישה שיעורים שהם מהלך אחד</h3><button class="copy-link" type="button" data-id="story-1">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יחידת הוראה היא רצף של כמה שיעורים, לפחות חמישה, סביב נושא אחד. כל שיעור עומד בפני עצמו, ובכל זאת קשור לקודם וממשיך אל הבא. תלמיד שנכנס רק לשיעור הרביעי צריך להבין את הנושא ולהיות מסוגל להשתתף.</p>
+<p>השיעורים יכולים להמשיך זה את זה, או להאיר פנים שונות של אותו נושא.</p>
+<p>מתוך ארבעה עשר שיעורי ההתנסות בסמסטר, לפחות חמישה שייכים ליחידה, והמדריך הפדגוגי צופה בשניים מהם. הוא לא יכול להחליף אותם בשיעורים אחרים.</p>
+<p>זו עבודת הסיכום של כל שנות ההכשרה, ולכן מצופה בה מערכי שיעור ברמה הגבוהה ביותר. את הכלים והתיאוריה לומדים ומתרגלים בסדנה, ואת הביצוע עושים בהתנסות. ציון ניתן לכל אחד מהם בנפרד.</p>
+</div><div class="story-next"><a href="#story-2">הקטע הבא: איך בוחרים נושא ←</a></div>
+</article>
+<article class="story-card" id="story-2" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">איך בוחרים נושא</h3><button class="copy-link" type="button" data-id="story-2">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>שלושה תנאים לנושא טוב:</p>
+<ul class="story-list"><li><strong>אתם מתחברים אליו.</strong> אי אפשר להדליק אחרים במה שלא מדליק אתכם.</li><li><strong>הוא משתלב בתוכנית הלימודים</strong> של הכיתה. לא יחידה מנותקת שנוחתת משום מקום. זה יכול להיות גמרא, תנ"ך, או היסטוריה ושפה שקשורות למורשת ישראל. במקצוע שיש ספק לגביו, שואלים במייל את מי שמוסמך לאשר.</li><li><strong>יש בו בשר.</strong> רמות חשיבה גבוהות, שאילת שאלות, אסטרטגיות הוראה ודרכי עיבוד מגוונות.</li></ul>
+<p>מתייעצים עם המורה המאמן ומשתפים את המדריך הפדגוגי, ושניהם צריכים לאשר.</p>
+<div class="honey-box">🍯 המערכת עוד לא נסגרה? אין צורך לחכות לשעות ולימים. מספיק לדעת איזה מקצוע ואיזו שכבה, ולשאול אילו נושאים עומדים על הפרק.</div>
+</div><div class="story-next"><a href="#story-3">הקטע הבא: ומה אם אני בא רק פעם בשבוע? ←</a></div>
+</article>
+<article class="story-card" id="story-3" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">ומה אם אני בא רק פעם בשבוע?</h3><button class="copy-link" type="button" data-id="story-3">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>קושי אמיתי: המורה המאמן מלמד גמרא חמישה ימים בשבוע, ואתם מגיעים פעם אחת. עד השיעור הבא של היחידה הדף כבר נשכח, או שעברו לסוגיה אחרת שאינה קשורה.</p>
+<p>דווקא כאן יש הזדמנות. אומרים למורה המאמן: "תשמור לי את הסוגיה הזאת, בוא נבנה אותה יחד". הוא ממשיך הלאה עם הכיתה, ואתם לוקחים סוגיה אחת ופורשים אותה על חמישה שיעורים: מרמת הידע אל רמת ההבנה ומעלה.</p>
+<p>כדי שהחוט לא ייקרע:</p>
+<ul class="story-list"><li>אומרים לכיתה מראש שאת הסוגיה הזאת לומדים אתכם פעם בשבוע, חמישה שבועות.</li><li>משאירים בסוף כל שיעור דף חזרה.</li><li>פותחים כל שיעור בחזרה קצרה על הקודם.</li></ul>
+</div><div class="story-next"><a href="#story-4">הקטע הבא: זכות, לא טובה ←</a></div>
+</article>
+<article class="story-card" id="story-4" style="--card:#d62828;--card-dark:#9d0208">
+<div class="story-top"><h3 class="story-title">זכות, לא טובה</h3><button class="copy-link" type="button" data-id="story-4">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כשהכיתה מתכוננת לבגרות, המורה המאמן עלול להתקמצן על כל שעה שהוא מוסר. חשוב לדעת: זה לא תלוי ברצונו הטוב. בית הספר החליט לקבל מתמחים להתנסות, ההנהלה הסכימה, והשילוב הזה הוא דבר מוכר שמשרד החינוך מסדיר.</p>
+<p>וגם ביקור המדריך הפדגוגי ביום קבוע לא חייב להגביל. פעמיים בסמסטר אפשר להחליף שעות, כך ששיעור של יום רביעי יילמד ביום שהמדריך מגיע, ולהפך. זה שינוי קטן שכל בית ספר מסתדר איתו.</p>
+</div><div class="story-next"><a href="#story-5">הקטע הבא: מבוא וסקירת ספרות ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-2">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f6aa1c,#c77d00)"><div class="chapter-icon">📂</div><div><div class="chapter-num">פרק 2</div><h2 class="chapter-title">מה יש בתוך התיק</h2></div></div>
+<p class="chapter-intro">למה שנקרא עד עכשיו "תלקיט" קוראים כעת "יחידת הוראה". כדאי לקרוא את ההנחיות בעיון, מילה במילה.</p>
+<article class="story-card" id="story-5" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">מבוא וסקירת ספרות</h3><button class="copy-link" type="button" data-id="story-5">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>אחרי שער ותוכן עניינים בא <strong>המבוא</strong>: הצגת הנושא, הרציונל ולמה נבחר, מטרות העבודה, מושגים מרכזיים וקהל היעד. את המבוא כותבים בלשון עתיד ובגוף ראשון. "הנושא נמצא בתוכנית הלימודים" הוא שיקול לגיטימי לגמרי לכתוב.</p>
+<p>אחריו <strong>סקירת הספרות</strong>, והיא מרוכזת, אחת לכל היחידה:</p>
+<ul class="story-list"><li>לפחות שלושה מקורות מידע.</li><li>מתוכם לפחות שני מאמרים אקדמיים.</li><li>מקורות תורניים בהחלט אפשריים.</li></ul>
+<p>אין צורך לצרף מאמרים לכל מערך שיעור בנפרד. ומי שצריך יותר מקורות, וכמעט תמיד צריך, תבוא עליו ברכה.</p>
+</div><div class="story-next"><a href="#story-6">הקטע הבא: התכנון ומערכי השיעור ←</a></div>
+</article>
+<article class="story-card" id="story-6" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">התכנון ומערכי השיעור</h3><button class="copy-link" type="button" data-id="story-6">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p><strong>הפרק הדידקטי</strong> כולל את תכנון היחידה (נושאי השיעורים) וחמישה מערכים מלאים.</p>
+<p>בכל מערך:</p>
+<ul class="story-list"><li>מטרה כללית אחת, לא יותר.</li><li>לפחות ארבע מטרות אופרטיביות, ברמות חשיבה שונות.</li><li>פתיחה, גוף וסיום, ולכל חלק הקצבת זמן ואסטרטגיה.</li><li>רפלקציה אישית מעמיקה אחרי כל שיעור.</li></ul>
+</div><div class="story-next"><a href="#story-7">הקטע הבא: סיכום, נספחים ודוחות ←</a></div>
+</article>
+<article class="story-card" id="story-7" style="--card:#f6aa1c;--card-dark:#c77d00">
+<div class="story-top"><h3 class="story-title">סיכום, נספחים ודוחות</h3><button class="copy-link" type="button" data-id="story-7">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p><strong>סיכום וערכת יישום:</strong> מבט על היחידה כולה, המרכיבים המשמעותיים ביותר שעלו בהוראה, תרומת הנושא, המלצות, עמדה וקול אישי.</p>
+<p><strong>נספחים:</strong> כל מה שהשתמשתם בו מעבר למה שכתוב במערכים, ותוצרי התלמידים: צילומי מחברות, עבודות, כל מה שמראה שהיחידה הצליחה. זה תורם מאוד לציון.</p>
+<p><strong>דוחות יומיים:</strong> כמספר ימי ההתנסות, ארבעה עשר, כולל דוחות צפייה במורה המאמן. גם את התיק של הסמסטר הנוכחי, עם הדוחות שלו, מגישים בסופו.</p>
+</div><div class="story-next"><a href="#story-8">הקטע הבא: שלב אחר שלב ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-3">
+<div class="chapter-head" style="background:linear-gradient(135deg,#6a994e,#386641)"><div class="chapter-icon">🗓️</div><div><div class="chapter-num">פרק 3</div><h2 class="chapter-title">לוח הדרך להגשה</h2></div></div>
+<p class="chapter-intro">העבודה מלווה בהדרכה אישית של המדריך הפדגוגי ושל המורה המאמן, ומתקדמת בשלבים.</p>
+<article class="story-card" id="story-8" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">שלב אחר שלב</h3><button class="copy-link" type="button" data-id="story-8">🔗 העתק קישור</button></div>
+<div class="story-body">
+<ul class="story-list"><li><strong>עד סוף הסמסטר הראשון:</strong> כותרת הנושא בלבד, למשל "סיפור חייו של רבי עקיבא" או סוגיה מסוימת בבבא מציעא, עם כחצי עמוד של רציונל. בלי פירוט שיעורים. זה מוגש בסדנה.</li><li><strong>עד סוף ינואר:</strong> ראשי פרקים מעודכנים לסקירת הספרות ורשימה ביבליוגרפית.</li><li><strong>עד סוף פברואר:</strong> סקירת ספרות מלאה.</li><li><strong>עד אמצע מרץ:</strong> טבלת התכנון הדידקטי.</li><li><strong>עד סוף יוני:</strong> יישום היחידה בכיתה.</li><li><strong>בסוף הסמסטר:</strong> הצגת היחידה בפני הקבוצה, עם מצגת והפעלה.</li></ul>
+<p>טבלת התכנון אינה מערך שיעור. לכל אחד מחמשת השיעורים כותבים נושא, מטרה כללית, מושגים, ערכים, תהליכים וקישורים, כדי שהמדריך יראה שאתם יודעים לאן אתם הולכים ויאשר.</p>
+<p>התאריכים המדויקים מופיעים בהנחיות הקורס, ושם בודקים אותם.</p>
+</div><div class="story-next"><a href="#story-9">הקטע הבא: מגישים במערכת, לא במייל ←</a></div>
+</article>
+<article class="story-card" id="story-9" style="--card:#6a994e;--card-dark:#386641">
+<div class="story-top"><h3 class="story-title">מגישים במערכת, לא במייל</h3><button class="copy-link" type="button" data-id="story-9">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>כל עבודה מוגשת בתיבת ההגשה שבמערכת הקורסים, ולעולם לא באופן פרטי למייל של מרצה או מדריך.</p>
+<p>הסיבה פשוטה: במערכת יש תיעוד. רואים מתי הגשתם ומה הגשתם. כשעבודה נמצאת רק בתיבת מייל, אין הוכחה מה נשלח ומה לא, ובמקרה של ערעור או טענה אין על מה להישען.</p>
+<p>לא נפתחה תיבת הגשה? פונים למדריך ומבקשים: "צריך להגיש, ואין תיבה". לפעמים שוכחים, ולפעמים פותחים אותה רק לקראת סוף הסמסטר. ואם הדבר לא מסתדר, פונים לרכז ההדרכה.</p>
+<div class="honey-box">🍯 איחרתם מסיבה מוצדקת, מילואים או לידה בבית? שולחים בקשה במייל לפתוח את התיבה, ואת העבודה עצמה מעלים למערכת.</div>
+</div><div class="story-next"><a href="#story-10">הקטע הבא: לעצור ולשאול את עצמנו ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-4">
+<div class="chapter-head" style="background:linear-gradient(135deg,#a4133c,#6a040f)"><div class="chapter-icon">🌇</div><div><div class="chapter-num">פרק 4</div><h2 class="chapter-title">השעה האחרונה ביום</h2></div></div>
+<p class="chapter-intro">המקרה: כיתה ז', שיעור "עין יעקב", אגדות חז"ל, בסוף יום ארוך. הנושא יפה ולא קשה, אבל חלק מהילדים תוססים ומפריעים, וגם מי שרוצה ללמוד מאבד קשב.</p>
+<article class="story-card" id="story-10" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לעצור ולשאול את עצמנו</h3><button class="copy-link" type="button" data-id="story-10">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בתחילת הדרך כדאי לכתוב קושי אחד והצלחה אחת, ולחזור אליהם אחרי כמה חודשים:</p>
+<ul class="story-list"><li>האם הקושי עדיין מעסיק אותי? איך אני מתמודד איתו?</li><li>האם ההצלחה נעשתה שגרה, חלק ממני כמורה? אם לא, מה מונע?</li></ul>
+<p>גם מי שעבר בית ספר יכול לשאול אם הקושי עבר איתו. ומי שנפל לכיתה לא מוכרת אחרי תקופה ארוכה של היעדרות יכול לשאול מה יעשה אחרת בפעם הבאה. והצלחה יש לשים לב אליה: כשילדים שעושים בלגן לאחרים מקשיבים דווקא לכם, זה שווה בדיקה למה.</p>
+<p>ארבעה תחומים חוזרים אצל מורים מתחילים: ניהול כיתה וקשר עם תלמידים, כיתה הטרוגנית ופערים, מוטיבציה ומעורבות, וזהות מקצועית וביטחון. כדאי לבנות בחבורה "מדריך למורה המתחיל": מקרה אחד, שתי דרכי פעולה מעשיות, ואיך מיישמים אותן.</p>
+</div><div class="story-next"><a href="#story-11">הקטע הבא: קודם כול המורה ←</a></div>
+</article>
+<article class="story-card" id="story-11" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">קודם כול המורה</h3><button class="copy-link" type="button" data-id="story-11">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>לפני ששואלים מה לעשות עם התלמידים, שואלים מה קורה למורה. גם הוא עייף. אין לו אולי אפילו הפסקה לשתות, והוא מחכה לצלצול לא פחות מהם, ואולי יותר. אם הוא נכנס כבוי ומנסה להעביר שיעור רגיל, יוצאים כולם מתוסכלים.</p>
+<p>לכן:</p>
+<ul class="story-list"><li>לבחור לשעה הזאת תוכן שמעניין אתכם באמת, שיש לכם חשק לדבר עליו.</li><li>לדבר פחות ולהפעיל יותר. שיעור כזה יכול להיות שיעור של חזרה פעילה, שגם היא התקדמות.</li><li>להיכנס לכיתה כאילו זה השיעור הראשון של היום. זו קצת הצגה, והיא לא קלה, אבל התלמידים לא צריכים לראות מורה שכבר בדרך הביתה.</li></ul>
+</div><div class="story-next"><a href="#story-12">הקטע הבא: חידון וסוכריות ←</a></div>
+</article>
+<article class="story-card" id="story-12" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">חידון וסוכריות</h3><button class="copy-link" type="button" data-id="story-12">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>פטנט שעובד: נכנסים לשעה האחרונה עם פחית קולה אחת, סוכריות ומסטיקים, ורוב השיעור הוא חידון. מי שעונה נכון מקבל מיד ממתק. וכולם יודעים שהפחית שמורה לשאלה האחרונה, הקשה מכולן.</p>
+<p>ולפעמים אומרים: "היום היה קצת קשה, אז אין שאלה אחרונה". ואז רודפים אחריכם במסדרון: "בבקשה!"</p>
+<p>אפשר ללכת צעד נוסף: התלמידים מכינים את השאלות ושואלים בעצמם, ומנהלים את השיעור. ותלמיד ששאל שאלה טובה, שלא חזרה על קודמותיה, זוכה בפרס משודרג. וגם לומדים לשאול.</p>
+<div class="honey-box">🍯 ככל שהמורה מדבר פחות מהלוח והתלמידים עושים יותר, השעה עוברת טוב יותר לשני הצדדים.</div>
+</div><div class="story-next"><a href="#story-13">הקטע הבא: לתת אחריות ומטרה ←</a></div>
+</article>
+<article class="story-card" id="story-13" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לתת אחריות ומטרה</h3><button class="copy-link" type="button" data-id="story-13">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>את התלמידים המאתגרים כדאי לשתף: שיקראו, יסבירו, יענו. אפשר לדבר איתם לפני השיעור ולהציע תפקיד, למשל לחלק ולאסוף את הספרים. מי שמחזיק אחריות פחות מחפש במה להפריע.</p>
+<p>גם לימוד בחברותא עובד היטב בשעות כאלה: הוא מעורר, וכל אחד נעשה שותף.</p>
+<p>ולילד צריכה להיות סיבה לשאוף. חובה להגיע, זה ברור. אבל להיות נוכח כדי לקבל וי איננו ללמוד. התפקיד שלנו הוא לענות על השאלה למה כדאי להשקיע. לגייס ללמידה זה קשה, וזו בדיוק המלאכה.</p>
+</div><div class="story-next"><a href="#story-14">הקטע הבא: לשבור שגרה ←</a></div>
+</article>
+<article class="story-card" id="story-14" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לשבור שגרה</h3><button class="copy-link" type="button" data-id="story-14">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>מורה אחת ראתה שהשיעור האחרון הוא תמיד סיוט, והוציאה את הכיתה עם כיסאות ודפי עבודה החוצה. התלמידים עדיין היו עייפים, ובכל זאת האווירה הייתה אחרת לגמרי.</p>
+<p>ואפשר גם הבטחה: אם עוברים את המבחן, או אחרי חמישה שיעורים טובים כמו שצריך, השיעור השישי הוא כדורגל.</p>
+</div><div class="story-next"><a href="#story-15">הקטע הבא: לגעת בדברים בידיים ←</a></div>
+</article>
+<article class="story-card" id="story-15" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">לגעת בדברים בידיים</h3><button class="copy-link" type="button" data-id="story-15">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>תלמידים שנלחצים מתרגיל במתמטיקה עוד לפני שהבינו את השאלה? מוציאים אותם החוצה: כמה חלונות יש בבניין? כמה בניינים? כמה דלתות?</p>
+<p>פתאום השאלה שעל הדף נעשית מציאות שרואים בעיניים. הילד משווה בין הדימוי שבשטח לשאלה שבספר, נרגע, ומבין לעומק. זה נכון במיוחד לתלמידים מתקשים ולכיתות חינוך מיוחד.</p>
+<p>העיקרון: שיעור שהוא פחות תיאוריה על הלוח, ויותר חוויה שנוגעים בה.</p>
+</div><div class="story-next"><a href="#story-16">הקטע הבא: תיקייה שתציל אתכם ←</a></div>
+</article>
+<article class="story-card" id="story-16" style="--card:#a4133c;--card-dark:#6a040f">
+<div class="story-top"><h3 class="story-title">תיקייה שתציל אתכם</h3><button class="copy-link" type="button" data-id="story-16">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>בהתחלה כל זה דורש מחשבה. אבל הרגלים טובים נהפכים לאוטומטיים.</p>
+<p>פתחו במחשב תיקייה קטנה לכל מקצוע, ובשנה-שנתיים הראשונות אספו בה פעילויות לשעות אחרונות ולכל מיני מצבים: חידונים, משחקים, דפי עבודה, רעיונות ללמידה בחוץ. כשמגיעה השעה הקשה, הדבר כבר מוכן. מי שלא נערך מראש, לאורך זמן יהיה לו קשה מאוד.</p>
+<p class="bold-para">לעמוד מול כיתה בשיעור שלא מצליח זה סבל. כשמכינים מראש, גם התלמידים נהנים וגם המורה.</p>
+</div><div class="story-next"><a href="#story-17">הקטע הבא: לא מה מלמדים אלא איך ←</a></div>
+</article>
+</section>
+<section class="chapter" id="chapter-5">
+<div class="chapter-head" style="background:linear-gradient(135deg,#f77f00,#b85c00)"><div class="chapter-icon">🌈</div><div><div class="chapter-num">פרק 5</div><h2 class="chapter-title">כל מקצוע אפשר ללמד בשמחה</h2></div></div>
+
+<article class="story-card" id="story-17" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">לא מה מלמדים אלא איך</h3><button class="copy-link" type="button" data-id="story-17">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>יש מקצועות תבניתיים יותר, כמו חשבון או נגינה, ויש פתוחים יותר, כמו היסטוריה. האם יש מקצועות שבהם אי אפשר להפעיל?</p>
+<p>מי ששאל את רבו איזה מקצוע ללמד שמע תשובה: <strong>פחות חשוב מה אתה מלמד, חשוב איך אתה מלמד.</strong> את המקצוע היבש ביותר אפשר ללמד באופן מעניין ומפעיל. יש מקצועות מאתגרים יותר, אבל בכולם זה אפשרי.</p>
+<p>כדאי לחפש: יש מורים שהמציאו שיטות נפלאות במקצוע שלהם.</p>
+</div><div class="story-next"><a href="#story-18">הקטע הבא: אנגלית בשעה האחרונה ←</a></div>
+</article>
+<article class="story-card" id="story-18" style="--card:#f77f00;--card-dark:#b85c00">
+<div class="story-top"><h3 class="story-title">אנגלית בשעה האחרונה</h3><button class="copy-link" type="button" data-id="story-18">🔗 העתק קישור</button></div>
+<div class="story-body">
+<p>ואיך מלמדים שפה כשכולם שבורים מעייפות? דרך מה שהתלמידים אוהבים.</p>
+<p>מחלקים לקבוצות לפי תחומי עניין: חובבי כדורגל מקבלים טקסט על כדורגל, וקבוצה אחרת טקסט בתחום שלה. אפשר להוסיף כרטיסי קריאה, דפי עבודה, או שיחה קצרה באנגלית שכל קבוצה מכינה על הנושא שלה.</p>
+<p>זו למידה דיפרנציאלית: כל אחד נכנס אל השפה מהדלת שמושכת אותו. ויש עוד דרכים רבות, לפי הכיתה ולפי המטרה של אותו רגע.</p>
+<div class="honey-box">🍯 שאלו כל תלמיד מה הוא אוהב. שם נמצא המפתח שלו.</div>
+</div>
+</article>
+</section>
+  </main>
+</div>
+
+<div class="kol-box"><div>
+📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a>
+</div></div>
+<footer>🍎 <a href="./">כל ספרי השיעורים</a> 🍯</footer>
+
+<script>
+(function () {
+  // ── קישור "שקט" (27.10, בקשת המשתמש): ?text בסוף הכתובת מסתיר את כפתור השמיעה ביוטיוב, למשל
+  //    כשיש בהקלטה רעש של כיתה. "העתק קישור" שומר על ה-?text, כך שגם קטע שתלמיד מעביר נשאר שקט ──
+  try {
+    if (/[?&]text\b/.test(location.search)) {
+      document.querySelectorAll('.video-btn').forEach(function (a) { a.remove(); });
+    }
+  } catch (e) {}
+
+  // ── נחיתה על #story-N מקישור ששותף: בלי האנימציה החלקה של הדפדפן, ועד שהיעד מתייצב ──
+  var root = document.documentElement;
+  if (location.hash) {
+    root.style.scrollBehavior = 'auto';
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      var last = null, still = 0, frames = 0;
+      (function settle() {
+        target.scrollIntoView({ block: 'start' });
+        var top = Math.round(target.getBoundingClientRect().top);
+        still = (top === last) ? still + 1 : 0; last = top;
+        if (still < 6 && ++frames < 120) requestAnimationFrame(settle);
+        else root.style.scrollBehavior = '';
+      })();
+    } else root.style.scrollBehavior = '';
+  }
+
+  // ── תוכן עניינים מתקפל בטלפון ──
+  var toc = document.getElementById('toc'), tg = document.getElementById('tocToggle');
+  if (window.matchMedia('(min-width: 901px)').matches) toc.classList.remove('collapsed');
+  tg.addEventListener('click', function () {
+    var open = toc.classList.toggle('collapsed') === false;
+    tg.setAttribute('aria-expanded', open);
+    tg.textContent = open ? '📕 הסתר את תוכן העניינים' : '📖 הצג את תוכן העניינים';
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !window.matchMedia('(min-width: 901px)').matches) {
+      toc.classList.add('collapsed'); tg.textContent = '📖 הצג את תוכן העניינים';
+    }
+  });
+
+  // ── העתקת קישור: בתוך iframe הכתובת האמיתית היא של הדף העוטף ──
+  function pageUrl() {
+    var framed = false;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    var base = (framed && document.referrer) ? document.referrer : location.href;
+    return base.split('#')[0];
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('העתיקו את הקישור:', text);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  document.querySelectorAll('.copy-link').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copyText(pageUrl() + '#' + b.dataset.id, function () {
+        var t = b.textContent; b.textContent = '✅ הועתק'; b.classList.add('done');
+        setTimeout(function () { b.textContent = t; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // ── חיפוש: בלי ניקוד, ובמעבר שני גם בלי ו/י (כתיב מנוקד חסר) ──
+  var POINTS = /[֑-ׇ]/g;
+  function strip(s) { return s.replace(POINTS, '').replace(/["'״׳]/g, ''); }
+  function noVY(s) { return s.replace(/[וי]/g, ''); }
+  var cards = Array.prototype.map.call(document.querySelectorAll('.story-card'), function (c) {
+    var title = c.querySelector('.story-title').textContent;
+    var text = strip(c.querySelector('.story-body').textContent.replace(/\s+/g, ' '));
+    return { id: c.id, title: title, plain: text, ptitle: strip(title) };
+  });
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function find(hay, q) {
+    var i = hay.indexOf(q);
+    if (i >= 0) return { i: i, n: q.length, direct: true };
+    var h2 = noVY(hay), q2 = noVY(q);
+    if (!q2 || h2.indexOf(q2) < 0) return null;
+    return { i: -1 };
+  }
+  var input = document.getElementById('search'), out = document.getElementById('results');
+  input.addEventListener('input', function () {
+    var q = strip(input.value.trim());
+    if (q.length < 2) { out.innerHTML = ''; return; }
+    var html = '', count = 0;
+    cards.forEach(function (c) {
+      var m = find(c.ptitle + ' ' + c.plain, q);
+      if (!m || count >= 30) return;
+      count++;
+      var hay = c.ptitle + ' ' + c.plain, snip;
+      if (m.i >= 0) {
+        var a = Math.max(0, m.i - 40), z = Math.min(hay.length, m.i + m.n + 60);
+        snip = (a ? '…' : '') + esc(hay.slice(a, m.i)) + '<mark>' + esc(hay.slice(m.i, m.i + m.n)) + '</mark>' + esc(hay.slice(m.i + m.n, z)) + '…';
+      } else snip = esc(c.plain.slice(0, 90)) + '…';
+      html += '<a href="#' + c.id + '"><b>' + esc(c.title) + '</b>' + snip + '</a>';
+    });
+    out.innerHTML = html || '<div class="search-empty">לא נמצא — נסו מילה אחרת 🍯</div>';
+  });
+})();
+</script>
+</body>
+</html>
